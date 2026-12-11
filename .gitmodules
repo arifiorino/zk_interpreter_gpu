@@ -1,0 +1,21 @@
+[submodule "FlashProve"]
+	path = FlashProve
+	url = https://github.com/anthropics/FlashProve.git
+[submodule "MegaZK"]
+	path = MegaZK
+	url = https://github.com/THU-HAS/MegaZK.git
+[submodule "cuZK"]
+	path = cuZK
+	url = https://github.com/Tao-Lu-123/cuZK.git
+[submodule "halo2"]
+	path = halo2
+	url = https://github.com/zcash/halo2.git
+[submodule "halo2-gpu"]
+	path = halo2-gpu
+	url = https://github.com/axiom-crypto/halo2-gpu.git
+[submodule "icicle"]
+	path = icicle
+	url = https://github.com/ingonyama-zk/icicle.git
+[submodule "sxt-proof-of-sql"]
+	path = sxt-proof-of-sql
+	url = https://github.com/spaceandtimefdn/sxt-proof-of-sql.git
