@@ -1,0 +1,254 @@
+# Sparse CopyCatch: integer timestamps, floor means, and deterministic Page-ID ties.
+# Certifies this seeded detector run finds no final cluster of min_users users.
+verifier n = public_uint("n")
+verifier p = public_uint("p")
+verifier m = public_uint("m")
+verifier h = public_uint("h")
+verifier g = public_uint("g")
+verifier hc = public_uint("hc")
+verifier iterations = public_uint("iterations")
+verifier clusters = public_uint("clusters")
+verifier pages = public_uint("pages")
+verifier min_users = public_uint("min_users")
+verifier delta = public_uint("delta")
+verifier rho_num = public_uint("rho_num")
+verifier rho_den = public_uint("rho_den")
+verifier timestamp_bits = public_uint("timestamp_bits")
+verifier time_cmp_bits = public_uint("time_cmp_bits")
+verifier rank_window = public_uint("rank_window")
+verifier limb_bits = public_uint("limb_bits")
+verifier assert(0 <= n < 32 and 0 <= p < 32 and n+p < 63 and 0 <= m < 63)
+verifier assert(0 <= h <= 10 and iterations == (1 << h) and 0 <= g <= 16 and clusters == (1 << g) and hc == h+1+g)
+verifier assert(0 < pages <= (1 << p) and 0 < min_users < (1 << 63) and 0 < rho_num <= rho_den < (1 << 32))
+verifier assert(8 <= timestamp_bits <= 32)
+verifier assert(0 <= delta < (1 << timestamp_bits) and timestamp_bits < time_cmp_bits <= 64 and time_cmp_bits == 2*timestamp_bits)
+verifier assert(rank_window == (1 << m)*delta*delta+1 and rank_window < (1 << 64) and m+timestamp_bits < 64 and ((1 << m)*rank_window+1)*(1 << p) < pow2(128))
+verifier assert(rho_den*(1 << m) < (1 << 64) and rho_num*(1 << p) < (1 << 64) and 8 <= limb_bits <= 16 and limb_bits <= timestamp_bits)
+
+# One sparse simple graph. Trace rows pack (iteration, search seed); unused rows are ignored.
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover Time = input("Time", [m], "u64")
+prover c_A = input("c_A", [n], "u64")
+prover c_B = input("c_B", [p], "u64")
+prover KeyGap = input("KeyGap", [m], "u64")
+prover Center = input("Center", [hc,p], "u64")
+prover Selected = input("Selected", [hc,p], "binary")
+prover Score = input("Score", [hc,n], "u64")
+prover Member = input("Member", [hc,n], "binary")
+prover Count = input("Count", [hc,p], "u64")
+prover Sum = input("Sum", [hc,p], "u64")
+prover Variance = input("Variance", [hc,p], "u64")
+prover Remainder = input("Remainder", [hc,p], "u64")
+prover MeanGap = input("MeanGap", [hc,p], "u64")
+prover Zero = input("Zero", [hc,p], "binary")
+prover Match = input("TimeMatch", [hc,m], "binary")
+prover TimeGap = input("TimeGap", [hc,m], "u64")
+prover ThresholdGap = input("ThresholdGap", [hc,n], "u64")
+prover Cut = input("Cut", [hc,0], "field")
+prover RankGap = input("RankGap", [hc,p], "field")
+prover FinalGap = input("FinalGap", [g], "field")
+commit C_A A
+commit C_B B
+commit C_Time Time
+commit C_c_A c_A
+commit C_c_B c_B
+commit C_KeyGap KeyGap
+commit C_Center Center
+commit C_Selected Selected
+commit C_Score Score
+commit C_Member Member
+commit C_Count Count
+commit C_Sum Sum
+commit C_Variance Variance
+commit C_Remainder Remainder
+commit C_MeanGap MeanGap
+commit C_Zero Zero
+commit C_Match Match
+commit C_TimeGap TimeGap
+commit C_ThresholdGap ThresholdGap
+commit C_Cut Cut
+commit C_RankGap RankGap
+commit C_FinalGap FinalGap
+
+# This gadget expands to digit commitments, recomposition sumchecks, pooled LogUp, and openings.
+verifier range_check([Time,Center,KeyGap,Score,Count,Sum,Variance,Remainder,MeanGap,TimeGap,ThresholdGap,Cut,RankGap,FinalGap], [timestamp_bits,timestamp_bits,64,64,64,64,64,64,64,time_cmp_bits,64,128,128,64], limb_bits)
+verifier q_selected $= F^(hc+p)
+sumcheck 0 [p_selected_bit] lambda k: eq(q_selected,k)*Selected(k)*(1-Selected(k))
+open C_Selected(p_selected_bit.point) = pi_selected_bit.value
+
+# Endpoint ranges and multiplicities; increasing packed keys also prohibit duplicate Likes.
+verifier beta_a $= F
+verifier beta_b $= F
+verifier mix_b $= F
+fractional_sumcheck [p_a,p_ca,p_b,p_cb] [m,n,m,p] [lambda e: 1,lambda u: -c_A(u),lambda e: mix_b,lambda v: -mix_b*c_B(v)] [lambda e: beta_a-A(e),lambda u: beta_a-id(u),lambda e: beta_b-B(e),lambda v: beta_b-id(v)]
+open C_A(p_a.point) = pi_a.value
+open C_c_A(p_ca.point) = pi_ca.value
+open C_B(p_b.point) = pi_b.value
+open C_c_B(p_cb.point) = pi_cb.value
+prover Key = (1 << p)*A+B
+verifier C_Key = (1 << p)*C_A+C_B
+prover KeyNext = next(Key,1 << (n+p))
+verifier q_key $= F^m
+sumcheck 0 [p_key_next,p_key,p_key_gap] lambda e: eq(q_key,e)*(KeyNext(e)-Key(e)-1-KeyGap(e))
+open C_Key(p_key.point) = pi_key.value
+open C_KeyGap(p_key_gap.point) = pi_key_gap.value
+sumcheck p_key_next.value-last_eq(p_key_next.point)*(1 << (n+p)) [p_key_shift] lambda e: shift_eq(p_key_next.point,e)*Key(e)
+open C_Key(p_key_shift.point) = pi_key_shift.value
+
+# Initialize each search from a public seed edge and the seed user's timestamp row.
+for s in range(clusters):
+    verifier seed_edge = public_uint(key("seed_edge",s))
+    verifier seed_user = public_uint(key("seed_user",s))
+    verifier seed_page = public_uint(key("seed_page",s))
+    verifier assert(seed_edge < (1 << m) and seed_user < (1 << n) and seed_page < (1 << p))
+    verifier frame = bit_point(s,hc)
+    verifier seed_u = bit_point(seed_user,n)
+    verifier seed_v = bit_point(seed_page,p)
+    open C_A(bit_point(seed_edge,m)) = seed_a
+    open C_B(bit_point(seed_edge,m)) = seed_b
+    verifier assert(seed_a == seed_user and seed_b == seed_page)
+    verifier q_init $= F^p
+    sumcheck 0 [p_init_selected] lambda v: eq(q_init,v)*(Selected(frame,v)-eq(seed_v,v))
+    open C_Selected(p_init_selected.point) = pi_init_selected.value
+    prover Init = indicator(A,seed_user)
+    prover InitTime = Init*Time
+    verifier b_init_a $= F
+    verifier a_init $= F
+    verifier b_init_b $= F
+    verifier init_mix $= F
+    fractional_sumcheck [p_init_a,p_init,p_init_ca,p_init_time,p_init_b,p_init_center] [m,n,m,p] [lambda e: 1,lambda u: -c_A(u),lambda e: init_mix*InitTime(e),lambda v: -init_mix*Center(frame,v)] [lambda e: b_init_a-A(e)-a_init*Init(e),lambda u: b_init_a-id(u)-a_init*eq(seed_u,u),lambda e: b_init_b-B(e),lambda v: b_init_b-id(v)]
+    verifier assert(p_init.point == p_init_time.point)
+    verifier gamma_init $= F
+    sumcheck p_init.value+gamma_init*p_init_time.value [p_init_mask,p_init_t] lambda e: eq(p_init.point,e)*Init(e)*(1+gamma_init*Time(e))
+    open C_Time(p_init_t.point) = pi_init_t.value
+    prover H_init = routing_histogram(A,p_init_mask.point,n)
+    commit C_H_init H_init
+    verifier b_h_init $= F
+    fractional_sumcheck [p_init_route_a,p_init_h] [m,n] [lambda e: eq(p_init_mask.point,e),lambda u: -H_init(u)] [lambda e: b_h_init-A(e),lambda u: b_h_init-id(u)]
+    open C_A(p_init_route_a.point) = pi_init_route_a.value
+    open C_H_init(p_init_h.point) = pi_init_h.value
+    sumcheck p_init_mask.value [p_init_h_seed] lambda u: eq(seed_u,u)*H_init(u)
+    open C_H_init(p_init_h_seed.point) = pi_init_h_seed.value
+    open C_A(p_init_a.point) = pi_init_a.value
+    open C_c_A(p_init_ca.point) = pi_init_ca.value
+    open C_B(p_init_b.point) = pi_init_b.value
+    open C_Center(p_init_center.point) = pi_init_center.value
+end
+
+# Exact temporal predicates and mapper/reducer accumulations, including the final mapper.
+for t in range(iterations+1):
+    for s in range(clusters):
+        verifier frame = bit_point(t*clusters+s,hc)
+        prover CE = gather(Center,frame,B)
+        prover SE = gather(Selected,frame,B)
+        prover ME = gather(Member,frame,A)
+        prover M = contract(Match,frame)
+        prover WScore = M*SE
+        prover WCount = M*ME
+        prover WTime = WCount*Time
+        prover Difference = Time-CE
+        prover Squared = Difference*Difference
+        prover WVariance = WCount*Squared
+        verifier b_user $= F
+        verifier a_member $= F
+        verifier b_page $= F
+        verifier a_center $= F
+        verifier a_selected $= F
+        verifier w_score $= F
+        verifier w_count $= F
+        verifier w_time $= F
+        verifier w_variance $= F
+        verifier mix_page $= F
+        fractional_sumcheck [p_ws,p_flow_a,p_me,p_flow_ca,p_score,p_member,p_wc,p_wt,p_wv,p_flow_b,p_ce,p_se,p_flow_cb,p_count,p_sum,p_variance,p_center,p_selected] [m,n,m,p] [lambda e: 1+w_score*WScore(e),lambda u: -c_A(u)-w_score*Score(frame,u),lambda e: mix_page*(1+w_count*WCount(e)+w_time*WTime(e)+w_variance*WVariance(e)),lambda v: -mix_page*(c_B(v)+w_count*Count(frame,v)+w_time*Sum(frame,v)+w_variance*Variance(frame,v))] [lambda e: b_user-A(e)-a_member*ME(e),lambda u: b_user-id(u)-a_member*Member(frame,u),lambda e: b_page-B(e)-a_center*CE(e)-a_selected*SE(e),lambda v: b_page-id(v)-a_center*Center(frame,v)-a_selected*Selected(frame,v)]
+        verifier z = p_ws.point
+        verifier assert(p_wc.point == z and p_wt.point == z and p_wv.point == z and p_ce.point == z and p_se.point == z and p_me.point == z)
+        verifier j_count $= F
+        verifier j_time $= F
+        verifier j_variance $= F
+        verifier j_center $= F
+        verifier j_selected $= F
+        verifier j_member $= F
+        verifier j_time_gap $= F
+        verifier j_match_bit $= F
+        sumcheck p_ws.value+j_count*p_wc.value+j_time*p_wt.value+j_variance*p_wv.value+j_center*p_ce.value+j_selected*p_se.value+j_member*p_me.value [p_match,p_se_check,p_me_check,p_time,p_ce_check,p_time_gap] lambda e: eq(z,e)*(Match(frame,e)*(SE(e)+ME(e)*(j_count+j_time*Time(e)+j_variance*(Time(e)-CE(e))*(Time(e)-CE(e))))+j_center*CE(e)+j_selected*SE(e)+j_member*ME(e)+j_time_gap*(TimeGap(frame,e)-delta*delta+(Time(e)-CE(e))*(Time(e)-CE(e))-(1-Match(frame,e))*pow2(time_cmp_bits))+j_match_bit*Match(frame,e)*(1-Match(frame,e)))
+        open C_Match(p_match.point) = pi_match.value
+        open C_Time(p_time.point) = pi_time.value
+        open C_TimeGap(p_time_gap.point) = pi_time_gap.value
+        prover H_A = routing_histogram(A,p_ce_check.point,n)
+        prover H_B = routing_histogram(B,p_ce_check.point,p)
+        commit C_H_A H_A
+        commit C_H_B H_B
+        verifier b_ha $= F
+        verifier b_hb $= F
+        verifier mix_h $= F
+        fractional_sumcheck [p_ha_a,p_ha,p_hb_b,p_hb] [m,n,m,p] [lambda e: eq(p_ce_check.point,e),lambda u: -H_A(u),lambda e: mix_h*eq(p_ce_check.point,e),lambda v: -mix_h*H_B(v)] [lambda e: b_ha-A(e),lambda u: b_ha-id(u),lambda e: b_hb-B(e),lambda v: b_hb-id(v)]
+        open C_A(p_ha_a.point) = pi_ha_a.value
+        open C_H_A(p_ha.point) = pi_ha.value
+        open C_B(p_hb_b.point) = pi_hb_b.value
+        open C_H_B(p_hb.point) = pi_hb.value
+        verifier j_gather $= F
+        sumcheck p_ce_check.value+j_gather*p_se_check.value [p_hb_gather,p_center_gather,p_selected_gather] lambda v: H_B(v)*(Center(frame,v)+j_gather*Selected(frame,v))
+        open C_H_B(p_hb_gather.point) = pi_hb_gather.value
+        open C_Center(p_center_gather.point) = pi_center_gather.value
+        open C_Selected(p_selected_gather.point) = pi_selected_gather.value
+        sumcheck p_me_check.value [p_ha_gather,p_member_gather] lambda u: H_A(u)*Member(frame,u)
+        open C_H_A(p_ha_gather.point) = pi_ha_gather.value
+        open C_Member(p_member_gather.point) = pi_member_gather.value
+        open C_A(p_flow_a.point) = pi_flow_a.value
+        open C_c_A(p_flow_ca.point) = pi_flow_ca.value
+        open C_Score(p_score.point) = pi_score.value
+        open C_Member(p_member.point) = pi_member.value
+        open C_B(p_flow_b.point) = pi_flow_b.value
+        open C_c_B(p_flow_cb.point) = pi_flow_cb.value
+        open C_Count(p_count.point) = pi_count.value
+        open C_Sum(p_sum.point) = pi_sum.value
+        open C_Variance(p_variance.point) = pi_variance.value
+        open C_Center(p_center.point) = pi_center.value
+        open C_Selected(p_selected.point) = pi_selected.value
+        verifier selected_count = pages-(pages-1)*eq(bit_point(0,h+1),bit_point(t,h+1))
+        sumcheck selected_count [p_cardinality] lambda v: Selected(frame,v)
+        open C_Selected(p_cardinality.point) = pi_cardinality.value
+        verifier q_member $= F^n
+        verifier j_member_bit $= F
+        sumcheck 0 [p_threshold_gap,p_score_threshold,p_member_threshold] lambda u: eq(q_member,u)*(ThresholdGap(frame,u)-rho_den*Score(frame,u)+rho_num*selected_count-(1-Member(frame,u))*pow2(64)+j_member_bit*Member(frame,u)*(1-Member(frame,u)))
+        open C_ThresholdGap(p_threshold_gap.point) = pi_threshold_gap.value
+        open C_Member(p_member_threshold.point) = pi_member_threshold.value
+        open C_Score(p_score_threshold.point) = pi_score_threshold.value
+    end
+end
+
+# Reducer: floor means, old-center squared-distance tie-breaks, and exact top-m selection.
+for t in range(iterations):
+    for s in range(clusters):
+        verifier frame = bit_point(t*clusters+s,hc)
+        verifier following = bit_point((t+1)*clusters+s,hc)
+        verifier q_mean $= F^p
+        verifier j_gap $= F
+        verifier j_zero $= F
+        verifier j_keep $= F
+        verifier j_zero_bit $= F
+        sumcheck 0 [p_mean_sum,p_mean_count,p_mean_next,p_mean_rem,p_mean_gap,p_mean_zero,p_mean_old] lambda v: eq(q_mean,v)*(Sum(frame,v)-Count(frame,v)*Center(following,v)-Remainder(frame,v)+j_gap*(MeanGap(frame,v)-Count(frame,v)+1+Remainder(frame,v)-Zero(frame,v))+j_zero*Count(frame,v)*Zero(frame,v)+j_keep*Zero(frame,v)*(Center(following,v)-Center(frame,v))+j_zero_bit*Zero(frame,v)*(1-Zero(frame,v)))
+        open C_Sum(p_mean_sum.point) = pi_mean_sum.value
+        open C_Count(p_mean_count.point) = pi_mean_count.value
+        open C_Center(p_mean_next.point) = pi_mean_next.value
+        open C_Remainder(p_mean_rem.point) = pi_mean_rem.value
+        open C_MeanGap(p_mean_gap.point) = pi_mean_gap.value
+        open C_Zero(p_mean_zero.point) = pi_mean_zero.value
+        open C_Center(p_mean_old.point) = pi_mean_old.value
+        verifier q_rank $= F^p
+        sumcheck 0 [p_rank_gap,p_rank_count,p_rank_variance,p_rank_cut,p_rank_selected] lambda v: eq(q_rank,v)*(RankGap(frame,v)-(Count(frame,v)*rank_window-Variance(frame,v))*(1 << p)-((1 << p)-1-id(v))+Cut(frame,bit_point(0,0))-(1-Selected(following,v))*pow2(128))
+        open C_RankGap(p_rank_gap.point) = pi_rank_gap.value
+        open C_Count(p_rank_count.point) = pi_rank_count.value
+        open C_Variance(p_rank_variance.point) = pi_rank_variance.value
+        open C_Cut(p_rank_cut.point) = pi_rank_cut.value
+        open C_Selected(p_rank_selected.point) = pi_rank_selected.value
+    end
+end
+
+# Final membership is recomputed at the returned centers/Pages; every search has <min_users.
+verifier q_final $= F^g
+open C_FinalGap(q_final) = final_gap_value
+verifier final_frame = concat(bit_point(iterations,h+1),q_final)
+sumcheck min_users-1-final_gap_value [p_final_member] lambda u: Member(final_frame,u)
+open C_Member(p_final_member.point) = pi_final_member.value

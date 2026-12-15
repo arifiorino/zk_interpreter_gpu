@@ -1,0 +1,97 @@
+verifier n_A = public_uint("n_A")
+verifier n_B = public_uint("n_B")
+verifier m = public_uint("m")
+verifier kbits = public_uint("kbits")
+verifier f_bits = public_uint("f_bits")
+verifier weight_scale = public_uint("weight_scale")
+verifier max_weight = public_uint("max_weight")
+verifier assert(0 <= n_A < 32 and 0 <= n_B < 32 and 0 <= m < 63 and 0 <= kbits <= 32 and 0 <= f_bits <= 32)
+verifier assert(weight_scale > 0 and 0 <= max_weight < (1 << 64))
+verifier assert((1 << m) * max_weight < field_modulus())
+
+# generate_data supplies these public parameters, f, and its reusable setup commitment C_f.
+verifier C_f = public_commitment("f", [f_bits], "u64")
+prover f = input("f", [f_bits], "u64")
+
+# Edge k joins user A[k] to target B[k] with weight W[k]; S=0 charges the user, S=1 the target.
+# c_A, c_B count edges per vertex, D_A, D_B are the oriented loads, and w[j] = f(c_B[j]).
+# c_D counts both load vectors and c_f counts target degrees. Sizes are powers of two.
+# Every vector is a small integer committed before any challenge; nothing is committed later.
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover S = input("S", [m], "binary")
+prover W = input("W", [m], "u64")
+prover c_A = input("c_A", [n_A], "u64")
+prover D_A = input("D_A", [n_A], "u64")
+prover c_B = input("c_B", [n_B], "u64")
+prover D_B = input("D_B", [n_B], "u64")
+prover w = input("w", [n_B], "u64")
+prover c_D = input("c_D", [kbits], "u64")
+prover c_f = input("c_f", [f_bits], "u64")
+commit C_A A
+commit C_B B
+commit C_S S
+commit C_W W
+commit C_c_A c_A
+commit C_D_A D_A
+commit C_c_B c_B
+commit C_D_B D_B
+commit C_w w
+commit C_c_D c_D
+commit C_c_f c_f
+
+# Bound every oriented load by 0 <= D < 2^kbits, using one combined histogram.
+verifier beta_D $= F
+fractional_sumcheck [p_D_A, p_D_B, p_c_D] [n_A, n_B, kbits] [lambda i: 1, lambda j: 1, lambda t: -c_D(t)] [lambda i: beta_D - D_A(i), lambda j: beta_D - D_B(j), lambda t: beta_D - id(t)]
+
+# Certify w(j) = f(c_B(j)) against the reusable setup table; degrees must fit its domain.
+verifier beta_f $= F
+verifier alpha_f $= F
+fractional_sumcheck [p_c_B, p_w_f, p_c_f, p_f] [n_B, f_bits] [lambda j: 1, lambda t: -c_f(t)] [lambda j: beta_f - c_B(j) - alpha_f * w(j), lambda t: beta_f - id(t) - alpha_f * f(t)]
+
+# Uncommitted edge loads; the reduction below defines them from S and W.
+prover X_A = W - S * W
+prover X_B = S * W
+
+# Weighted LogUp sends each edge's charge to its vertex. With fresh lambdas, the users'
+# identity gives A in range, c_A = Frequency(A), and D_A(i) = sum_{A(k)=i} (1-S(k))W(k).
+# The targets' pairs (B(k), W(k)) = (j, w(j)) also give W(k) = w(B(k)) and c_B = Frequency(B).
+verifier lambda_A $= F
+verifier lambda_B $= F
+prover M_A = c_A + lambda_A * D_A
+prover M_B = c_B + lambda_B * D_B
+verifier C_M_A = C_c_A + lambda_A * C_D_A
+verifier C_M_B = C_c_B + lambda_B * C_D_B
+# mu, sampled after every other coefficient, separates the two zero sums.
+verifier beta_A $= F
+verifier beta_B $= F
+verifier alpha_B $= F
+verifier mu $= F
+fractional_sumcheck [p_X_A, p_A, p_X_B, p_B, p_W, p_M_A, p_M_B, p_w] [m, m, n_A, n_B] [lambda k: 1 + lambda_A * X_A(k), lambda k: mu + mu * lambda_B * X_B(k), lambda i: -M_A(i), lambda j: -mu * M_B(j)] [lambda k: beta_A - A(k), lambda k: beta_B - B(k) - alpha_B * W(k), lambda i: beta_A - id(i), lambda j: beta_B - id(j) - alpha_B * w(j)]
+
+# Equal-size fraction trees share their GKR challenges, so every edge claim is at rho.
+verifier rho = p_X_A.point
+verifier assert(p_X_B.point == rho and p_W.point == rho)
+
+# One cubic edge sumcheck reduces both loads and the W claim to S and W at one point.
+# Its delta term is the zero check S(k)(1 - S(k)) = 0 at a point fixed after S.
+verifier gamma $= F
+verifier epsilon $= F
+verifier delta $= F
+sumcheck p_X_A.value + gamma * p_X_B.value + epsilon * p_W.value [p_S, p_W_load] lambda k: eq(rho, k) * ((1 - S(k) + gamma * S(k) + epsilon) * W(k) + delta * S(k) * (1 - S(k)))
+
+# These opening proofs are independent and run in parallel.
+open C_S(p_S.point) = pi_S.value
+open C_W(p_W_load.point) = pi_W_load.value
+open C_A(p_A.point) = pi_A.value
+open C_B(p_B.point) = pi_B.value
+open C_M_A(p_M_A.point) = pi_M_A.value
+open C_M_B(p_M_B.point) = pi_M_B.value
+open C_w(p_w.point) = pi_w.value
+open C_D_A(p_D_A.point) = pi_D_A.value
+open C_D_B(p_D_B.point) = pi_D_B.value
+open C_c_D(p_c_D.point) = pi_c_D.value
+open C_c_B(p_c_B.point) = pi_c_B.value
+open C_w(p_w_f.point) = pi_w_f.value
+open C_c_f(p_c_f.point) = pi_c_f.value
+open C_f(p_f.point) = pi_f.value

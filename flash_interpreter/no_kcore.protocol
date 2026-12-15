@@ -1,0 +1,50 @@
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier kbits = public_uint("kbits")
+verifier assert(1 <= n <= 32 and 0 <= m < 63 and 0 <= kbits <= 32)
+
+# D is the U count vector itself, not a second, independently committed copy.
+# The U fractional sumcheck below proves D = Frequency(U). K = 2^kbits is the bound.
+prover U = input("U", [m], "field")
+prover V = input("V", [m], "field")
+prover D = input("D", [n], "u64")
+prover c_D = input("c_D", [kbits], "u64")
+prover c_Delta = input("c_Delta", [n], "u64")
+prover c_V = input("c_V", [n], "u64")
+prover Delta = V - U - ones([m])
+
+commit C_U U
+commit C_V V
+commit C_D D
+commit C_c_D c_D
+commit C_c_Delta c_Delta
+commit C_c_V c_V
+
+# The verifier derives this commitment; private opening state propagates automatically.
+# commit_public is unblinded. The commitment to ones is not the scalar/group element 1.
+verifier C_one = commit_public(ones([m]))
+verifier C_Delta = C_V - C_U - C_one
+
+# 0 <= U < 2^n; also binds every entry of D to the frequency of U.
+verifier beta_U $= F
+fractional_sumcheck [p_U, p_D_hist] [m, n] [lambda e: 1, lambda i: -D(i)] [lambda e: beta_U - U(e), lambda i: beta_U - id(i)]
+open C_U(p_U.point) = pi_U.value
+open C_D(p_D_hist.point) = pi_D_hist.value
+
+# 0 <= V < 2^n.
+verifier beta_V $= F
+fractional_sumcheck [p_V, p_c_V] [m, n] [lambda e: 1, lambda i: -c_V(i)] [lambda e: beta_V - V(e), lambda i: beta_V - id(i)]
+open C_V(p_V.point) = pi_V.value
+open C_c_V(p_c_V.point) = pi_c_V.value
+
+# 0 <= Delta < 2^n. Its derived commitment binds Delta = V - U - 1.
+verifier beta_Delta $= F
+fractional_sumcheck [p_Delta, p_c_Delta] [m, n] [lambda e: 1, lambda i: -c_Delta(i)] [lambda e: beta_Delta - Delta(e), lambda i: beta_Delta - id(i)]
+open C_Delta(p_Delta.point) = pi_Delta.value
+open C_c_Delta(p_c_Delta.point) = pi_c_Delta.value
+
+# 0 <= D < 2^kbits. Authenticate against the same D commitment used for U's lookup.
+verifier beta_D $= F
+fractional_sumcheck [p_D_range, p_c_D] [n, kbits] [lambda i: 1, lambda t: -c_D(t)] [lambda i: beta_D - D(i), lambda t: beta_D - id(t)]
+open C_D(p_D_range.point) = pi_D_range.value
+open C_c_D(p_c_D.point) = pi_c_D.value

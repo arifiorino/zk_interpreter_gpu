@@ -1,0 +1,121 @@
+# IS3: all undirected friends, their names, and friendship dates, in date DESC / ID ASC order.
+# Matches ZKGraph's IS3 multiset semantics: duplicate edges survive and a self-loop occurs once.
+# E=[endpoint_a,endpoint_b,date,0], P=[id,first_name,last_name,0], R=[friend_id,first,last,date].
+# Tables are column-major. Names/dates use the ZKGraph benchmark encoding (dates discard time).
+# Public query/results are explicitly bound, unlike the reference benchmark's dummy instance.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier r = public_uint("r")
+verifier query_id = public_uint("query_id")
+verifier result_count = public_uint("result_count")
+verifier padding_id = 18446744073709551615
+verifier radix = pow2(64)
+verifier sentinel = pow2(128)-1
+# The output bound is the interpreter's public-loop limit; empty output uses one padded row.
+verifier assert(0 <= n < 61 and 0 <= m < 61 and 0 <= r <= 16)
+verifier assert(query_id < padding_id and result_count <= (1 << r) and result_count <= 65536)
+verifier assert(pow2(129) < field_modulus())
+verifier id_column = bit_point(0,2)
+verifier first_column = bit_point(1,2)
+verifier last_column = bit_point(2,2)
+verifier date_column = bit_point(3,2)
+
+prover E = input("E", [2,m], "u64")
+prover P = input("P", [2,n], "u64")
+prover R = input("R", [2,r], "u64")
+prover S = input("S", [m], "binary")
+prover W = input("W", [m], "field")
+prover Active = input("Active", [r], "binary")
+prover H = input("H", [n], "u64")
+prover Gap = input("Gap", [r], "field")
+commit C_E E
+commit C_P P
+commit C_R R
+commit C_S S
+commit C_W W
+commit C_Active Active
+commit C_H H
+commit C_Gap Gap
+
+# D=(a-query)*(b-query). D*S=0 and D*W=1-S force S=1 iff either endpoint matches.
+# This OR selection counts a self-loop once. Padding endpoints are both padding_id.
+verifier q_edges $= F^m
+verifier edge_mix $= F
+sumcheck 0 [p_a,p_b,p_s,p_w] lambda i: eq(q_edges,i)*((E(id_column,i)-query_id)*(E(first_column,i)-query_id)*S(i)+edge_mix*((E(id_column,i)-query_id)*(E(first_column,i)-query_id)*W(i)+S(i)-1))
+open C_E(p_a.point) = pi_a.value
+open C_E(p_b.point) = pi_b.value
+open C_S(p_s.point) = pi_s.value
+open C_W(p_w.point) = pi_w.value
+
+# Complete multiset equality, including dates. At a selected edge a+b-query is its friend.
+# Weighted LogUp preserves multiplicities and prevents omission or substitution of edges.
+verifier edge_beta $= F
+verifier edge_date_mix $= F
+fractional_sumcheck [p_edge_s,p_edge_a,p_edge_b,p_edge_date,p_result_active,p_result_id,p_result_date] [m,r] [lambda i: S(i),lambda i: -Active(i)] [lambda i: edge_beta-E(id_column,i)-E(first_column,i)+query_id-edge_date_mix*E(last_column,i),lambda i: edge_beta-R(id_column,i)-edge_date_mix*R(date_column,i)]
+open C_S(p_edge_s.point) = pi_edge_s.value
+open C_E(p_edge_a.point) = pi_edge_a.value
+open C_E(p_edge_b.point) = pi_edge_b.value
+open C_E(p_edge_date.point) = pi_edge_date.value
+open C_Active(p_result_active.point) = pi_result_active.value
+open C_R(p_result_id.point) = pi_result_id.value
+open C_R(p_result_date.point) = pi_result_date.value
+
+# Person tuple membership, matching ZKGraph's lookup rather than imposing ID uniqueness.
+# H counts uses of each person tuple; repeated output rows may use the same profile.
+verifier person_beta $= F
+verifier person_first_mix $= F
+verifier person_last_mix $= F
+fractional_sumcheck [p_join_active,p_join_id,p_join_first,p_join_last,p_join_h,p_person_id,p_person_first,p_person_last] [r,n] [lambda i: Active(i),lambda i: -H(i)] [lambda i: person_beta-R(id_column,i)-person_first_mix*R(first_column,i)-person_last_mix*R(last_column,i),lambda i: person_beta-P(id_column,i)-person_first_mix*P(first_column,i)-person_last_mix*P(last_column,i)]
+open C_Active(p_join_active.point) = pi_join_active.value
+open C_R(p_join_id.point) = pi_join_id.value
+open C_R(p_join_first.point) = pi_join_first.value
+open C_R(p_join_last.point) = pi_join_last.value
+open C_H(p_join_h.point) = pi_join_h.value
+open C_P(p_person_id.point) = pi_person_id.value
+open C_P(p_person_first.point) = pi_person_first.value
+open C_P(p_person_last.point) = pi_person_last.value
+
+# Ascending packed keys are exactly date DESC, then friend ID ASC, over bounded u64 fields.
+# Nonnegative 128-bit gaps plus the field bound above exclude modular wraparound.
+verifier range_check([contract(R,id_column),contract(R,date_column),Gap], [64,64,128], 8)
+prover Key = radix*(padding_id-contract(R,date_column))+contract(R,id_column)
+prover NextKey = next(Key,sentinel)
+prover NextActive = next(Active,0)
+
+# Active is a Boolean prefix of exactly result_count rows; all remaining rows are canonical padding.
+sumcheck result_count [p_count] lambda i: Active(i)
+open C_Active(p_count.point) = pi_count.value
+verifier q_row $= F^2
+verifier padding_row = eq(q_row,id_column)*padding_id
+verifier q_order $= F^r
+verifier prefix_mix $= F
+verifier padding_mix $= F
+verifier order_mix $= F
+sumcheck 0 [p_active,p_next_active,p_row,p_next_key,p_date,p_id,p_gap] lambda i: eq(q_order,i)*(Active(i)*(1-Active(i))+prefix_mix*NextActive(i)*(1-Active(i))+padding_mix*(1-Active(i))*(R(q_row,i)-padding_row)+order_mix*(NextKey(i)-radix*(padding_id-R(date_column,i))-R(id_column,i)-Gap(i)))
+open C_Active(p_active.point) = pi_active.value
+open C_R(p_row.point) = pi_row.value
+open C_R(p_date.point) = pi_date.value
+open C_R(p_id.point) = pi_id.value
+open C_Gap(p_gap.point) = pi_gap.value
+
+# Authenticate both next() witnesses to the same committed result/active vectors.
+# NextKey's final sentinel is the maximum key; NextActive's final sentinel is zero.
+verifier z_order = p_next_key.point
+verifier shift_mix $= F
+sumcheck p_next_key.value+shift_mix*p_next_active.value-last_eq(z_order)*sentinel [p_shift_date,p_shift_id,p_shift_active] lambda i: shift_eq(z_order,i)*(radix*(padding_id-R(date_column,i))+R(id_column,i)+shift_mix*Active(i))
+open C_R(p_shift_date.point) = pi_shift_date.value
+open C_R(p_shift_id.point) = pi_shift_id.value
+open C_Active(p_shift_active.point) = pi_shift_active.value
+
+# Bind every active row to the claimed public result. Ordering itself was proved above in ZK.
+# One random column compression authenticates all four fields of each public row.
+for j in range(result_count):
+    verifier friend_id = public_uint(key("friend_id",j))
+    verifier first_name = public_uint(key("first_name",j))
+    verifier last_name = public_uint(key("last_name",j))
+    verifier friendship_date = public_uint(key("friendship_date",j))
+    verifier assert(friend_id < padding_id)
+    verifier expected_row = eq(q_row,id_column)*friend_id+eq(q_row,first_column)*first_name+eq(q_row,last_column)*last_name+eq(q_row,date_column)*friendship_date
+    open C_R(concat(q_row,bit_point(j,r))) = published_row
+    verifier assert(published_row == expected_row)
+end

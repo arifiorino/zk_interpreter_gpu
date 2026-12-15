@@ -1,0 +1,223 @@
+# RICC paper Eqs. (3),(4), using its SybilSCAR linear classifier.
+# Fixed-point signed scores are stored as offset+score; every division rounds
+# toward minus infinity. Optimization uses rho=4/5, the final classifier rho=1.
+# Training labels are accepted inputs. Per-round seeds must be independent public
+# detector randomness fixed AFTER accepting graph/training commitments; this
+# transcript proves their exact class-balanced sampling, not that provenance.
+# The current joint interpreter is unmasked: scalar boundary openings reveal
+# sampling cutoffs. A complete zero-knowledge wrapper remains separate work.
+# The last unused sampled difference is omitted: I paper iterations use I-1
+# learning pairs followed by the final classifier on q_I.
+# max_sybil bounds predicted Sybils among users outside the original training set.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier h = public_uint("h")
+verifier g = public_uint("g")
+verifier run_bits = public_uint("run_bits")
+verifier rounds = public_uint("rounds")
+verifier iterations = public_uint("iterations")
+verifier score_bits = public_uint("score_bits")
+verifier theta = public_uint("theta")
+verifier offset = public_uint("offset")
+verifier weight_bits = public_uint("weight_bits")
+verifier r_bits = public_uint("r_bits")
+verifier learning_den = public_uint("learning_den")
+verifier training_per_class = public_uint("training_per_class")
+verifier sample_count = public_uint("sample_count")
+verifier max_sybil = public_uint("max_sybil")
+verifier limb_bits = public_uint("limb_bits")
+verifier assert(2 <= n < 32 and 0 <= m < 63 and 0 <= h <= 10 and iterations == (1 << h))
+verifier assert(0 <= g <= 7 and rounds == (1 << g) and run_bits == g+1)
+verifier assert(8 <= score_bits <= 50 and theta == (1 << score_bits) and offset == (1 << (score_bits+10)))
+verifier assert(1 <= weight_bits <= 32 and learning_den == 200 and 0 < training_per_class and 2*training_per_class <= (1 << n))
+verifier assert(0 < sample_count and 2*sample_count <= (1 << n) and max_sybil <= (1 << n)-2*training_per_class)
+verifier assert(8 <= limb_bits <= 16 and limb_bits <= r_bits <= 64 and 5*(1 << weight_bits) <= pow2(r_bits))
+verifier assert(5*(1 << weight_bits)*pow2(64)+2*(1 << m)*pow2(64)+200*pow2(65) < field_modulus())
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover c_A = input("c_A", [n], "u64")
+prover c_B = input("c_B", [n], "u64")
+prover TrainP = input("TrainP", [n], "binary")
+prover TrainN = input("TrainN", [n], "binary")
+prover Prior = input("Prior", [run_bits,n], "u64")
+prover Posterior = input("Posterior", [run_bits,n], "u64")
+prover Label = input("Label", [g,n], "binary")
+prover Sample = input("Sample", [g,n], "binary")
+prover LabelGap = input("LabelGap", [g,n], "u64")
+prover PriorityGap = input("PriorityGap", [g,n], "u64")
+prover LearnR = input("LearnR", [g,n], "u64")
+prover CutPos = input("CutPos", [g], "u64")
+prover CutNeg = input("CutNeg", [g], "u64")
+prover FinalLabel = input("FinalLabel", [n], "binary")
+prover FinalLabelGap = input("FinalLabelGap", [n], "u64")
+prover FinalGap = input("FinalGap", [0], "u64")
+commit C_A A
+commit C_B B
+commit C_c_A c_A
+commit C_c_B c_B
+commit C_TrainP TrainP
+commit C_TrainN TrainN
+commit C_Prior Prior
+commit C_Posterior Posterior
+commit C_Label Label
+commit C_Sample Sample
+commit C_LabelGap LabelGap
+commit C_PriorityGap PriorityGap
+commit C_LearnR LearnR
+commit C_CutPos CutPos
+commit C_CutNeg CutNeg
+commit C_FinalLabel FinalLabel
+commit C_FinalLabelGap FinalLabelGap
+commit C_FinalGap FinalGap
+verifier range_check([Prior,Posterior,LabelGap,PriorityGap,LearnR,learning_den-1-LearnR,FinalLabelGap,FinalGap,CutPos-1,(1 << n)-CutPos,CutNeg-1,(1 << n)-CutNeg], [64,64,64,32,16,16,64,64,32,32,32,32], limb_bits)
+verifier q_masks $= F^(g+n)
+verifier j_masks $= F
+sumcheck 0 [p_mask_label,p_mask_sample] lambda k: eq(q_masks,k)*(Label(k)*(1-Label(k))+j_masks*Sample(k)*(1-Sample(k)))
+open C_Label(p_mask_label.point) = pi_mask_label.value
+open C_Sample(p_mask_sample.point) = pi_mask_sample.value
+verifier beta_a $= F
+verifier beta_b $= F
+verifier mix_b $= F
+fractional_sumcheck [p_a,p_ca,p_b,p_cb] [m,n,m,n] [lambda e: 1,lambda v: -c_A(v),lambda e: mix_b,lambda v: -mix_b*c_B(v)] [lambda e: beta_a-A(e),lambda v: beta_a-id(v),lambda e: beta_b-B(e),lambda v: beta_b-id(v)]
+open C_A(p_a.point) = pi_a.value
+open C_c_A(p_ca.point) = pi_ca.value
+open C_B(p_b.point) = pi_b.value
+open C_c_B(p_cb.point) = pi_cb.value
+verifier q_train $= F^n
+verifier j_train_n $= F
+verifier j_train_disjoint $= F
+sumcheck 0 [p_train_p,p_train_n] lambda v: eq(q_train,v)*(TrainP(v)*(1-TrainP(v))+j_train_n*TrainN(v)*(1-TrainN(v))+j_train_disjoint*TrainP(v)*TrainN(v))
+open C_TrainP(p_train_p.point) = pi_train_p.value
+open C_TrainN(p_train_n.point) = pi_train_n.value
+verifier j_train_count $= F
+sumcheck training_per_class*(1+j_train_count) [p_train_pc,p_train_nc] lambda v: TrainP(v)+j_train_count*TrainN(v)
+open C_TrainP(p_train_pc.point) = pi_train_pc.value
+open C_TrainN(p_train_nc.point) = pi_train_nc.value
+verifier zero_run = bit_point(0,run_bits)
+verifier q_prior_init $= F^n
+sumcheck 0 [p_prior_init,p_prior_tp,p_prior_tn] lambda v: eq(q_prior_init,v)*(Prior(zero_run,v)-offset-theta*TrainP(v)+theta*TrainN(v))
+open C_Prior(p_prior_init.point) = pi_prior_init.value
+open C_TrainP(p_prior_tp.point) = pi_prior_tp.value
+open C_TrainN(p_prior_tn.point) = pi_prior_tn.value
+
+# Batch all inner classifier iterations; only two N-sized routing witnesses are
+# committed per run. Edge gathers stay uncommitted and reduce back to X.
+for run in range(2*rounds-1):
+    verifier frame = bit_point(run,run_bits)
+    verifier rho_num = public_uint(key("rho_num",run))
+    verifier rho_den = public_uint(key("rho_den",run))
+    verifier final_run = bit_point(2*rounds-2,run_bits)
+    verifier assert(rho_num == 4-3*eq(frame,final_run) and rho_den == 5-4*eq(frame,final_run))
+    verifier den = rho_den*(1 << weight_bits)
+    prover X = stage_input(key("X",run), [h,n], "u64")
+    prover R = stage_input(key("R",run), [h,n], "u64")
+    commit C_X X
+    commit C_R R
+    verifier range_check([X,R,den-1-R], [64,r_bits,r_bits], limb_bits)
+    verifier q_init $= F^n
+    verifier zero_time = bit_point(0,h)
+    sumcheck 0 [p_x_init,p_prior_x] lambda v: eq(q_init,v)*(X(zero_time,v)-Prior(frame,v))
+    open C_X(p_x_init.point) = pi_x_init.value
+    open C_Prior(p_prior_x.point) = pi_prior_x.value
+    verifier q $= F^h
+    prover End = contract(Posterior,frame)
+    prover Next = contract_next(X,End,q)
+    prover R_q = contract(R,q)
+    prover Prior_q = contract(Prior,frame)
+    prover M = den*Next+R_q-rho_num*(1 << weight_bits)*Prior_q-(den-rho_num*(1 << weight_bits))*offset+rho_num*offset*(c_A+c_B)
+    prover Current = contract(X,q)
+    prover XA = gather(Current,A)
+    prover XB = gather(Current,B)
+    verifier b_a $= F
+    verifier a_a $= F
+    verifier b_b $= F
+    verifier a_b $= F
+    verifier b_flow $= F
+    verifier j_b $= F
+    verifier j_flow $= F
+    fractional_sumcheck [p_a_pair,p_xa_pair,p_ca_pair,p_x_table_a,p_b_pair,p_xb_pair,p_cb_pair,p_x_table_b,p_xb_flow,p_a_flow,p_xa_flow,p_b_flow,p_m_flow] [m,n,m,n,m,m,n] [lambda e: 1,lambda v: -c_A(v),lambda e: j_b,lambda v: -j_b*c_B(v),lambda e: j_flow*rho_num*XB(e),lambda e: j_flow*rho_num*XA(e),lambda v: -j_flow*M(v)] [lambda e: b_a-A(e)-a_a*XA(e),lambda v: b_a-id(v)-a_a*X(q,v),lambda e: b_b-B(e)-a_b*XB(e),lambda v: b_b-id(v)-a_b*X(q,v),lambda e: b_flow-A(e),lambda e: b_flow-B(e),lambda v: b_flow-id(v)]
+    open C_A(p_a_pair.point) = pi_a_pair.value
+    open C_c_A(p_ca_pair.point) = pi_ca_pair.value
+    open C_X(p_x_table_a.point) = pi_x_table_a.value
+    open C_B(p_b_pair.point) = pi_b_pair.value
+    open C_c_B(p_cb_pair.point) = pi_cb_pair.value
+    open C_X(p_x_table_b.point) = pi_x_table_b.value
+    open C_A(p_a_flow.point) = pi_a_flow.value
+    open C_B(p_b_flow.point) = pi_b_flow.value
+    verifier z = p_xa_pair.point
+    verifier assert(p_xb_pair.point == z and p_xb_flow.point == z and p_xa_flow.point == z)
+    prover H_A = routing_histogram(A,z,n)
+    prover H_B = routing_histogram(B,z,n)
+    commit C_H_A H_A
+    commit C_H_B H_B
+    verifier b_ha $= F
+    verifier b_hb $= F
+    verifier j_h $= F
+    fractional_sumcheck [p_ha_a,p_ha,p_hb_b,p_hb] [m,n,m,n] [lambda e: eq(z,e),lambda v: -H_A(v),lambda e: j_h*eq(z,e),lambda v: -j_h*H_B(v)] [lambda e: b_ha-A(e),lambda v: b_ha-id(v),lambda e: b_hb-B(e),lambda v: b_hb-id(v)]
+    open C_A(p_ha_a.point) = pi_ha_a.value
+    open C_H_A(p_ha.point) = pi_ha.value
+    open C_B(p_hb_b.point) = pi_hb_b.value
+    open C_H_B(p_hb.point) = pi_hb.value
+    verifier j_gather_b $= F
+    verifier j_gather_b_flow $= F
+    verifier j_gather_a_flow $= F
+    sumcheck p_xa_pair.value+j_gather_b*p_xb_pair.value+j_gather_b_flow*p_xb_flow.value+j_gather_a_flow*p_xa_flow.value [p_ha_x,p_hb_x,p_x_gather] lambda v: ((1+j_gather_a_flow)*H_A(v)+(j_gather_b+j_gather_b_flow)*H_B(v))*X(q,v)
+    open C_H_A(p_ha_x.point) = pi_ha_x.value
+    open C_H_B(p_hb_x.point) = pi_hb_x.value
+    open C_X(p_x_gather.point) = pi_x_gather.value
+    sumcheck p_m_flow.value [p_next,p_r_update,p_prior_update,p_ca_update,p_cb_update] lambda v: eq(p_m_flow.point,v)*(den*Next(v)+R(q,v)-rho_num*(1 << weight_bits)*Prior(frame,v)-(den-rho_num*(1 << weight_bits))*offset+rho_num*offset*(c_A(v)+c_B(v)))
+    open C_R(p_r_update.point) = pi_r_update.value
+    open C_Prior(p_prior_update.point) = pi_prior_update.value
+    open C_c_A(p_ca_update.point) = pi_ca_update.value
+    open C_c_B(p_cb_update.point) = pi_cb_update.value
+    open C_Posterior(concat(frame,p_next.point)) = end_value
+    sumcheck p_next.value-last_eq(q)*end_value [p_x_shift] lambda t: shift_eq(q,t)*X(t,p_next.point)
+    open C_X(p_x_shift.point) = pi_x_shift.value
+end
+
+# Equal-count random resampling from the CURRENT predicted classes. Each selected
+# node has one of the K smallest public permutation priorities in its class.
+for outer in range(rounds-1):
+    verifier frame = bit_point(outer,g)
+    verifier original = bit_point(2*outer,run_bits)
+    verifier sampled = bit_point(2*outer+1,run_bits)
+    verifier following = bit_point(2*outer+2,run_bits)
+    verifier seed = public_uint(key("seed",outer))
+    verifier q_sample $= F^n
+    verifier j_priority $= F
+    verifier j_sample_prior $= F
+    sumcheck 0 [p_label_gap,p_label_score,p_label,p_priority_gap,p_cut_neg,p_cut_pos,p_sample,p_sample_prior] lambda v: eq(q_sample,v)*(LabelGap(frame,v)-Posterior(original,v)+offset-(1-Label(frame,v))*pow2(64)+j_priority*(PriorityGap(frame,v)-permutation(seed,n,v)+CutNeg(frame)+(CutPos(frame)-CutNeg(frame))*Label(frame,v)-Sample(frame,v)*pow2(32))+j_sample_prior*(Prior(sampled,v)-offset-theta*(2*Label(frame,v)-1)*Sample(frame,v)))
+    open C_LabelGap(p_label_gap.point) = pi_label_gap.value
+    open C_Posterior(p_label_score.point) = pi_label_score.value
+    open C_Label(p_label.point) = pi_label.value
+    open C_Sample(p_sample.point) = pi_sample.value
+    open C_PriorityGap(p_priority_gap.point) = pi_priority_gap.value
+    open C_CutNeg(p_cut_neg.point) = pi_cut_neg.value
+    open C_CutPos(p_cut_pos.point) = pi_cut_pos.value
+    open C_Prior(p_sample_prior.point) = pi_sample_prior.value
+    verifier j_class_count $= F
+    sumcheck sample_count*(2+j_class_count) [p_sample_count,p_sample_label_count] lambda v: Sample(frame,v)*(1+j_class_count*Label(frame,v))
+    open C_Sample(p_sample_count.point) = pi_sample_count.value
+    open C_Label(p_sample_label_count.point) = pi_sample_label_count.value
+    verifier q_learn $= F^n
+    sumcheck 0 [p_prior_following,p_prior_original,p_learn_rem,p_learn_tp,p_learn_tn,p_sample_post,p_original_post] lambda v: eq(q_learn,v)*(learning_den*(Prior(following,v)-Prior(original,v))+LearnR(frame,v)-(1-TrainP(v)-TrainN(v))*(Posterior(sampled,v)-Posterior(original,v)))
+    open C_Prior(p_prior_following.point) = pi_prior_following.value
+    open C_Prior(p_prior_original.point) = pi_prior_original.value
+    open C_LearnR(p_learn_rem.point) = pi_learn_rem.value
+    open C_TrainP(p_learn_tp.point) = pi_learn_tp.value
+    open C_TrainN(p_learn_tn.point) = pi_learn_tn.value
+    open C_Posterior(p_sample_post.point) = pi_sample_post.value
+    open C_Posterior(p_original_post.point) = pi_original_post.value
+end
+verifier final_frame = bit_point(2*rounds-2,run_bits)
+verifier q_final $= F^n
+verifier j_final_bit $= F
+sumcheck 0 [p_final_gap,p_final_post,p_final_label] lambda v: eq(q_final,v)*(FinalLabelGap(v)-Posterior(final_frame,v)+offset-(1-FinalLabel(v))*pow2(64)+j_final_bit*FinalLabel(v)*(1-FinalLabel(v)))
+open C_FinalLabelGap(p_final_gap.point) = pi_final_gap.value
+open C_Posterior(p_final_post.point) = pi_final_post.value
+open C_FinalLabel(p_final_label.point) = pi_final_label.value
+open C_FinalGap(bit_point(0,0)) = final_gap
+sumcheck max_sybil-final_gap [p_final_count_tp,p_final_count_tn,p_final_count_label] lambda v: (1-TrainP(v)-TrainN(v))*FinalLabel(v)
+open C_TrainP(p_final_count_tp.point) = pi_final_count_tp.value
+open C_TrainN(p_final_count_tn.point) = pi_final_count_tn.value
+open C_FinalLabel(p_final_count_label.point) = pi_final_count_label.value

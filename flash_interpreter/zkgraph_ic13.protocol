@@ -1,0 +1,174 @@
+# IC13: the unweighted UNDIRECTED KNOWS shortest-path length, or -1 if disconnected.
+# Implements the query stated in ZKGraph/src/circuit/ic_13.rs; see ZK_SUMCHECK.md for differences.
+# P=[person_id,active] is the sorted unique person-ID projection, padded with [MAX,0].
+# E=[endpoint_a,endpoint_b] preserves raw edge orientation/multiplicity; padding is [MAX,MAX].
+# All tables are column-major. Profiles and friendship timestamps do not affect this query.
+# Distances, reachability, and predecessors are private; only the queried distance is returned.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier person1_id = public_uint("person1_id")
+verifier person2_id = public_uint("person2_id")
+verifier shortest_path_length = public_int("shortest_path_length")
+verifier padding_id = 18446744073709551615
+verifier assert(0 <= n < 62 and 0 <= m < 61)
+verifier assert(person1_id < padding_id and person2_id < padding_id)
+# Distance differences and unsigned range checks must not wrap around the field.
+verifier assert(pow2(66) < field_modulus())
+verifier id_column = bit_point(0,1)
+verifier active_column = bit_point(1,1)
+verifier a0 = bit_point(0,2)
+verifier a1 = bit_point(1,2)
+verifier a2 = bit_point(2,2)
+verifier a3 = bit_point(3,2)
+
+prover P = input("P", [1,n], "u64")
+prover E = input("E", [1,m], "u64")
+prover D = input("D", [n], "u64")
+prover Reach = input("Reach", [n], "binary")
+prover Pred = input("Pred", [n], "u64")
+prover PD = input("PD", [n], "u64")
+prover S = input("S", [n], "binary")
+prover T = input("T", [n], "binary")
+prover SW = input("SW", [n], "field")
+prover TW = input("TW", [n], "field")
+prover PGap = input("PGap", [n], "u64")
+# J=[D(a),D(b),Reach(a),Reach(b)] is authenticated against the same vertex labels below.
+prover J = input("J", [2,m], "u64")
+prover EdgeGap = 1+contract(J,a0)-contract(J,a1)
+prover ReverseGap = 2-EdgeGap
+prover HJ = input("HJ", [n], "u64")
+prover HP = input("HP", [n], "u64")
+prover HF = input("HF", [m], "u64")
+prover HR = input("HR", [m], "u64")
+commit C_P P
+commit C_E E
+commit C_D D
+commit C_Reach Reach
+commit C_Pred Pred
+commit C_PD PD
+commit C_S S
+commit C_T T
+commit C_SW SW
+commit C_TW TW
+commit C_PGap PGap
+commit C_J J
+commit C_EdgeGap EdgeGap
+commit C_HJ HJ
+commit C_HP HP
+commit C_HF HF
+commit C_HR HR
+# Authenticate the reverse gap by verifier-side commitment arithmetic.
+verifier C_EdgeOne = commit_public(ones([m]))
+verifier C_ReverseGap = 2*C_EdgeOne-C_EdgeGap
+
+# Strict real-ID order gives unambiguous labels. Inactive rows are MAX padding;
+# nonnegative gaps force them to be a suffix and prohibit MAX as a real ID.
+verifier range_check([contract(P,id_column),PGap,D], [64,64,64], 8)
+prover NextID = next(contract(P,id_column),padding_id)
+verifier q_person $= F^n
+verifier padding_mix $= F
+verifier order_mix $= F
+sumcheck 0 [p_pa,p_pid,p_next,p_gap] lambda i: eq(q_person,i)*(P(active_column,i)*(1-P(active_column,i))+padding_mix*(1-P(active_column,i))*(P(id_column,i)-padding_id)+order_mix*(NextID(i)-P(id_column,i)-P(active_column,i)-PGap(i)))
+open C_P(p_pa.point) = pi_pa.value
+open C_P(p_pid.point) = pi_pid.value
+open C_PGap(p_gap.point) = pi_gap.value
+sumcheck p_next.value-last_eq(p_next.point)*padding_id [p_shift] lambda i: shift_eq(p_next.point,i)*P(id_column,i)
+open C_P(p_shift.point) = pi_shift.value
+
+# Equality/inverse pairs determine the two query indicators exactly, including all nonmatches.
+# Reach is Boolean and excludes padding. Source has label (1,0); unreachable distance is zero.
+# Every reached nonsource must descend by one to a reached, adjacent predecessor.
+verifier source_inverse_mix $= F
+verifier target_match_mix $= F
+verifier target_inverse_mix $= F
+verifier reach_bit_mix $= F
+verifier reach_active_mix $= F
+verifier source_reach_mix $= F
+verifier source_distance_mix $= F
+verifier unreachable_mix $= F
+verifier predecessor_mix $= F
+sumcheck 0 [p_id,p_s,p_sw,p_t,p_tw,p_reach,p_active,p_d,p_pd] lambda i: eq(q_person,i)*((P(id_column,i)-person1_id)*S(i)+source_inverse_mix*((P(id_column,i)-person1_id)*SW(i)+S(i)-1)+target_match_mix*(P(id_column,i)-person2_id)*T(i)+target_inverse_mix*((P(id_column,i)-person2_id)*TW(i)+T(i)-1)+reach_bit_mix*Reach(i)*(1-Reach(i))+reach_active_mix*Reach(i)*(1-P(active_column,i))+source_reach_mix*S(i)*(Reach(i)-1)+source_distance_mix*S(i)*D(i)+unreachable_mix*(1-Reach(i))*D(i)+predecessor_mix*(Reach(i)-S(i))*(D(i)-PD(i)-1))
+open C_P(p_id.point) = pi_id.value
+open C_S(p_s.point) = pi_s.value
+open C_SW(p_sw.point) = pi_sw.value
+open C_T(p_t.point) = pi_t.value
+open C_TW(p_tw.point) = pi_tw.value
+open C_Reach(p_reach.point) = pi_reach.value
+open C_P(p_active.point) = pi_active.value
+open C_D(p_d.point) = pi_d.value
+open C_PD(p_pd.point) = pi_pd.value
+# Both queried persons must exist, rather than silently treating a missing person as disconnected.
+sumcheck 1 [p_source_count] lambda i: S(i)
+open C_S(p_source_count.point) = pi_source_count.value
+sumcheck 1 [p_target_count] lambda i: T(i)
+open C_T(p_target_count.point) = pi_target_count.value
+
+# All edge endpoints use one common (ID,distance,reachability) labeling.
+# Padding endpoints use the inactive MAX label, whose Reach and D are both forced to zero.
+verifier edge_beta $= F
+verifier edge_distance_mix $= F
+verifier edge_reach_mix $= F
+fractional_sumcheck [p_ea,p_da,p_ra,p_eb,p_db,p_rb,p_hj,p_vid,p_vd,p_vr] [m,m,n] [lambda e: 1,lambda e: 1,lambda i: -HJ(i)] [lambda e: edge_beta-E(id_column,e)-edge_distance_mix*J(a0,e)-edge_reach_mix*J(a2,e),lambda e: edge_beta-E(active_column,e)-edge_distance_mix*J(a1,e)-edge_reach_mix*J(a3,e),lambda i: edge_beta-P(id_column,i)-edge_distance_mix*D(i)-edge_reach_mix*Reach(i)]
+open C_E(p_ea.point) = pi_ea.value
+open C_J(p_da.point) = pi_da.value
+open C_J(p_ra.point) = pi_ra.value
+open C_E(p_eb.point) = pi_eb.value
+open C_J(p_db.point) = pi_db.value
+open C_J(p_rb.point) = pi_rb.value
+open C_HJ(p_hj.point) = pi_hj.value
+open C_P(p_vid.point) = pi_vid.value
+open C_D(p_vd.point) = pi_vd.value
+open C_Reach(p_vr.point) = pi_vr.value
+
+# Reachability is constant across EVERY undirected edge, proving component closure.
+verifier q_edge $= F^m
+verifier gap_mix $= F
+# A contraction expression needs its own commitment and an explicit link to J.
+sumcheck 0 [p_reach_a,p_reach_b,p_edge_gap,p_gap_da,p_gap_db] lambda e: eq(q_edge,e)*(J(a2,e)-J(a3,e)+gap_mix*(EdgeGap(e)-1-J(a0,e)+J(a1,e)))
+open C_J(p_reach_a.point) = pi_reach_a.value
+open C_J(p_reach_b.point) = pi_reach_b.value
+open C_EdgeGap(p_edge_gap.point) = pi_edge_gap.value
+open C_J(p_gap_da.point) = pi_gap_da.value
+open C_J(p_gap_db.point) = pi_gap_db.value
+# Both inequalities are necessary: |D(a)-D(b)|<=1. Each bounded gap is an integer;
+# since they sum to two, the two 8-bit ranges imply both gaps are in {0,1,2}.
+verifier range_check([EdgeGap,ReverseGap], [8,8], 8)
+
+# Need=Reach-S is one exactly at reached nonsources. Their predecessors must have Reach=1.
+# PD inherits its unsigned bound from the authenticated D entry in this lookup.
+verifier pred_beta $= F
+verifier pred_distance_mix $= F
+verifier pred_reach_mix $= F
+fractional_sumcheck [p_need_r,p_need_s,p_pred,p_pred_d,p_hp,p_parent_id,p_parent_d,p_parent_r] [n,n] [lambda i: Reach(i)-S(i),lambda i: -HP(i)] [lambda i: pred_beta-Pred(i)-pred_distance_mix*PD(i)-pred_reach_mix,lambda i: pred_beta-P(id_column,i)-pred_distance_mix*D(i)-pred_reach_mix*Reach(i)]
+open C_Reach(p_need_r.point) = pi_need_r.value
+open C_S(p_need_s.point) = pi_need_s.value
+open C_Pred(p_pred.point) = pi_pred.value
+open C_PD(p_pred_d.point) = pi_pred_d.value
+open C_HP(p_hp.point) = pi_hp.value
+open C_P(p_parent_id.point) = pi_parent_id.value
+open C_D(p_parent_d.point) = pi_parent_d.value
+open C_Reach(p_parent_r.point) = pi_parent_r.value
+
+# Match predecessor edges in either raw orientation, including duplicates and self-loops.
+verifier adjacency_beta $= F
+verifier adjacency_mix $= F
+fractional_sumcheck [p_need_r2,p_need_s2,p_child,p_parent,p_hf,p_fa,p_fb,p_hr,p_rb2,p_ra2] [n,m,m] [lambda i: Reach(i)-S(i),lambda e: -HF(e),lambda e: -HR(e)] [lambda i: adjacency_beta-P(id_column,i)-adjacency_mix*Pred(i),lambda e: adjacency_beta-E(id_column,e)-adjacency_mix*E(active_column,e),lambda e: adjacency_beta-E(active_column,e)-adjacency_mix*E(id_column,e)]
+open C_Reach(p_need_r2.point) = pi_need_r2.value
+open C_S(p_need_s2.point) = pi_need_s2.value
+open C_P(p_child.point) = pi_child.value
+open C_Pred(p_parent.point) = pi_parent.value
+open C_HF(p_hf.point) = pi_hf.value
+open C_E(p_fa.point) = pi_fa.value
+open C_E(p_fb.point) = pi_fb.value
+open C_HR(p_hr.point) = pi_hr.value
+open C_E(p_rb2.point) = pi_rb2.value
+open C_E(p_ra2.point) = pi_ra2.value
+
+# Decreasing predecessor distances prove a source path exists for every reached vertex.
+# The edge inequalities give the matching lower bound along every possible path.
+# Thus D(target) is shortest when reached; component closure proves -1 otherwise.
+# T is a singleton, so D+Reach-1 binds exactly the signed IC13 output without a magic sentinel.
+sumcheck shortest_path_length+1 [p_output_t,p_output_d,p_output_r] lambda i: T(i)*(D(i)+Reach(i))
+open C_T(p_output_t.point) = pi_output_t.value
+open C_D(p_output_d.point) = pi_output_d.value
+open C_Reach(p_output_r.point) = pi_output_r.value

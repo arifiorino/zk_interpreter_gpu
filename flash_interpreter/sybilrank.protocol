@@ -1,0 +1,161 @@
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier h = public_uint("h")
+verifier iterations = public_uint("iterations")
+verifier scale_bits = public_uint("scale_bits")
+verifier seed_count = public_uint("seed_count")
+verifier seed_mass = public_uint("seed_mass")
+verifier cutoff = public_uint("cutoff")
+verifier d_bits = public_uint("d_bits")
+verifier limb_bits = public_uint("limb_bits")
+verifier l = public_uint("l")
+verifier assert(1 <= n < 32 and 0 <= m < 63 and 0 <= h <= 10 and iterations == (1 << h))
+verifier assert(1 <= scale_bits <= 62 and 0 < seed_count <= (1 << n) and seed_mass * seed_count == (1 << scale_bits))
+verifier assert(0 <= cutoff < (1 << 64) and 0 <= d_bits <= 32 and 8 <= limb_bits <= 16 and limb_bits * (1 << l) == 64)
+verifier assert(2 * (1 << m) * (1 << 64) < field_modulus())
+verifier assert((1 << (d_bits + 1)) * (1 << 64) + (1 << d_bits) < field_modulus())
+
+# Undirected edges, trusted seeds, normalized scores and division remainders.
+# Q(t,v) = floor(trust(t,v)/degree(v)); F(v) is Q(iterations,v).
+# Scores have scale 2^scale_bits. Isolates are excluded by the remainder checks.
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover c_A = input("c_A", [n], "u64")
+prover c_B = input("c_B", [n], "u64")
+prover S = input("S", [n], "binary")
+prover Q = input("Q", [h, n], "u64")
+prover R = input("R", [h, n], "u64")
+prover F = input("F", [n], "u64")
+prover R_F = input("R_F", [n], "u64")
+prover G = input("G", [h, n], "u64")
+prover G_F = input("G_F", [n], "u64")
+prover L_Q = input("L_Q", [h + n, l], "u16")
+prover L_F = input("L_F", [n, l], "u16")
+prover L_J = input("L_J", [n, l], "u16")
+prover c_limb = input("c_limb", [limb_bits], "u64")
+prover c_rem = input("c_rem", [d_bits], "u64")
+commit C_A A
+commit C_B B
+commit C_c_A c_A
+commit C_c_B c_B
+commit C_S S
+commit C_Q Q
+commit C_R R
+commit C_F F
+commit C_R_F R_F
+commit C_L_Q L_Q
+commit C_L_F L_F
+commit C_L_J L_J
+commit C_c_limb c_limb
+commit C_c_rem c_rem
+
+# Prove 64-bit nonnegative scores and F >= cutoff via bounded digits of F-cutoff.
+verifier q_range $= F^(h + n)
+verifier q_final $= F^n
+verifier gamma_final $= F
+open C_Q(q_range) = q_range_value
+open C_F(q_final) = f_range_value
+sumcheck q_range_value [p_L_Q_recompose] lambda digit: limb_weights(digit, limb_bits) * L_Q(q_range, digit)
+sumcheck (1 + gamma_final) * f_range_value - gamma_final * cutoff [p_L_F_recompose, p_L_J_recompose] lambda digit: limb_weights(digit, limb_bits) * (L_F(q_final, digit) + gamma_final * L_J(q_final, digit))
+open C_L_Q(p_L_Q_recompose.point) = pi_L_Q_recompose.value
+open C_L_F(p_L_F_recompose.point) = pi_L_F_recompose.value
+open C_L_J(p_L_J_recompose.point) = pi_L_J_recompose.value
+
+# Range-check all digits and all residuals/gaps in two independently mixed tables.
+verifier beta_limb $= F
+verifier beta_rem $= F
+verifier nu $= F
+fractional_sumcheck [p_L_Q_range, p_L_F_range, p_L_J_range, p_R_range, p_R_F_range, p_G_range, p_G_F_range, p_c_limb, p_c_rem] [h+n+l, n+l, n+l, h+n, n, h+n, n, limb_bits, d_bits] [lambda k: 1, lambda k: 1, lambda k: 1, lambda k: nu, lambda k: nu, lambda k: nu, lambda k: nu, lambda k: -c_limb(k), lambda k: -nu*c_rem(k)] [lambda k: beta_limb-L_Q(k), lambda k: beta_limb-L_F(k), lambda k: beta_limb-L_J(k), lambda k: beta_rem-R(k), lambda k: beta_rem-R_F(k), lambda k: beta_rem-G(k), lambda k: beta_rem-G_F(k), lambda k: beta_limb-id(k), lambda k: beta_rem-id(k)]
+open C_L_Q(p_L_Q_range.point) = pi_L_Q_range.value
+open C_L_F(p_L_F_range.point) = pi_L_F_range.value
+open C_L_J(p_L_J_range.point) = pi_L_J_range.value
+open C_R(p_R_range.point) = pi_R_range.value
+open C_R_F(p_R_F_range.point) = pi_R_F_range.value
+open C_c_limb(p_c_limb.point) = pi_c_limb.value
+open C_c_rem(p_c_rem.point) = pi_c_rem.value
+
+# G = degree-1-R binds the uncommitted gaps and proves 0 <= R < degree.
+verifier t_gap = head(p_G_range.point, h)
+verifier v_gap = tail(p_G_range.point, n)
+verifier gamma_gap $= F
+sumcheck p_G_range.value + gamma_gap*p_G_F_range.value [p_c_A_gap, p_c_B_gap, p_R_gap, p_R_F_gap] lambda v: eq(v_gap,v)*(c_A(v)+c_B(v)-1-R(t_gap,v)) + gamma_gap*eq(p_G_F_range.point,v)*(c_A(v)+c_B(v)-1-R_F(v))
+open C_c_A(p_c_A_gap.point) = pi_c_A_gap.value
+open C_c_B(p_c_B_gap.point) = pi_c_B_gap.value
+open C_R(p_R_gap.point) = pi_R_gap.value
+open C_R_F(p_R_F_gap.point) = pi_R_F_gap.value
+
+# Uniform initialization on exactly seed_count trusted users; also prove S is binary.
+sumcheck seed_count [p_S_count] lambda v: S(v)
+open C_S(p_S_count.point) = pi_S_count.value
+verifier zero_time = bit_point(0,h)
+verifier q_init $= F^n
+verifier eta_init $= F
+sumcheck 0 [p_c_A_init, p_c_B_init, p_Q_init, p_R_init, p_S_init] lambda v: eq(q_init,v)*((c_A(v)+c_B(v))*Q(zero_time,v)+R(zero_time,v)-seed_mass*S(v)+eta_init*S(v)*(1-S(v)))
+open C_c_A(p_c_A_init.point) = pi_c_A_init.value
+open C_c_B(p_c_B_init.point) = pi_c_B_init.value
+open C_Q(p_Q_init.point) = pi_Q_init.value
+open C_R(p_R_init.point) = pi_R_init.value
+open C_S(p_S_init.point) = pi_S_init.value
+
+# Contract every iteration at q. The edge gathers remain uncommitted;
+# routing histograms below bind their terminal evaluations to Q and the graph.
+verifier q $= F^h
+prover P = contract_next(Q,F,q)
+prover R_next = contract_next(R,R_F,q)
+prover M = c_A*P+c_B*P+R_next
+prover Q_q = contract(Q,q)
+prover Q_A = gather(Q_q,A)
+prover Q_B = gather(Q_q,B)
+verifier beta_A $= F
+verifier alpha_A $= F
+verifier beta_B $= F
+verifier alpha_B $= F
+verifier beta_flow $= F
+verifier mu_B $= F
+verifier mu_flow $= F
+
+# Pair lookups prove endpoints, degrees and gathers; weighted LogUp proves all updates.
+fractional_sumcheck [p_A_pair, p_Q_A_pair, p_c_A_pair, p_Q_A_table, p_B_pair, p_Q_B_pair, p_c_B_pair, p_Q_B_table, p_Q_B_flow, p_A_flow, p_Q_A_flow, p_B_flow, p_M_flow] [m, n, m, n, m, m, n] [lambda e: 1, lambda v: -c_A(v), lambda e: mu_B, lambda v: -mu_B*c_B(v), lambda e: mu_flow*Q_B(e), lambda e: mu_flow*Q_A(e), lambda v: -mu_flow*M(v)] [lambda e: beta_A-A(e)-alpha_A*Q_A(e), lambda v: beta_A-id(v)-alpha_A*Q(q,v), lambda e: beta_B-B(e)-alpha_B*Q_B(e), lambda v: beta_B-id(v)-alpha_B*Q(q,v), lambda e: beta_flow-A(e), lambda e: beta_flow-B(e), lambda v: beta_flow-id(v)]
+# Bind the uncommitted gathers through vertex-sized routing vectors at z.
+verifier z = p_Q_A_pair.point
+verifier assert(p_Q_B_pair.point == z and p_Q_B_flow.point == z and p_Q_A_flow.point == z)
+prover H_A = routing_histogram(A,z,n)
+prover H_B = routing_histogram(B,z,n)
+commit C_H_A H_A
+commit C_H_B H_B
+verifier beta_h_A $= F
+verifier beta_h_B $= F
+verifier mu_h $= F
+fractional_sumcheck [p_A_h,p_H_A_h,p_B_h,p_H_B_h] [m,n,m,n] [lambda e: eq(z,e),lambda v: -H_A(v),lambda e: mu_h*eq(z,e),lambda v: -mu_h*H_B(v)] [lambda e: beta_h_A-A(e),lambda v: beta_h_A-id(v),lambda e: beta_h_B-B(e),lambda v: beta_h_B-id(v)]
+open C_A(p_A_h.point) = pi_A_h.value
+open C_H_A(p_H_A_h.point) = pi_H_A_h.value
+open C_B(p_B_h.point) = pi_B_h.value
+open C_H_B(p_H_B_h.point) = pi_H_B_h.value
+verifier g_1 $= F
+verifier g_2 $= F
+verifier g_3 $= F
+sumcheck p_Q_A_pair.value + g_1*p_Q_B_pair.value + g_2*p_Q_B_flow.value + g_3*p_Q_A_flow.value [p_H_A_gather,p_H_B_gather,p_Q_gather] lambda v: ((1+g_3)*H_A(v)+(g_1+g_2)*H_B(v))*Q(q,v)
+open C_H_A(p_H_A_gather.point) = pi_H_A_gather.value
+open C_H_B(p_H_B_gather.point) = pi_H_B_gather.value
+open C_Q(p_Q_gather.point) = pi_Q_gather.value
+
+open C_A(p_A_pair.point) = pi_A_pair.value
+open C_c_A(p_c_A_pair.point) = pi_c_A_pair.value
+open C_Q(p_Q_A_table.point) = pi_Q_A_table.value
+open C_B(p_B_pair.point) = pi_B_pair.value
+open C_c_B(p_c_B_pair.point) = pi_c_B_pair.value
+open C_Q(p_Q_B_table.point) = pi_Q_B_table.value
+open C_A(p_A_flow.point) = pi_A_flow.value
+open C_B(p_B_flow.point) = pi_B_flow.value
+
+# Authenticate the uncommitted next-score and residual contractions.
+sumcheck p_M_flow.value [p_c_A_update, p_c_B_update, p_P_update, p_R_next_update] lambda v: eq(p_M_flow.point,v)*((c_A(v)+c_B(v))*P(v)+R_next(v))
+open C_c_A(p_c_A_update.point) = pi_c_A_update.value
+open C_c_B(p_c_B_update.point) = pi_c_B_update.value
+verifier v_shift = p_P_update.point
+open C_F(v_shift) = f_shift
+open C_R_F(v_shift) = r_f_shift
+verifier theta_shift $= F
+sumcheck p_P_update.value + theta_shift*p_R_next_update.value - last_eq(q)*(f_shift+theta_shift*r_f_shift) [p_Q_shift, p_R_shift] lambda t: shift_eq(q,t)*(Q(t,v_shift)+theta_shift*R(t,v_shift))
+open C_Q(p_Q_shift.point) = pi_Q_shift.value
+open C_R(p_R_shift.point) = pi_R_shift.value

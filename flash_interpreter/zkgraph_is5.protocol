@@ -1,0 +1,47 @@
+# IS5: a message's unique creator, then that person's first and last name.
+# E columns: [message_id, person_id]. P columns: [person_id, first_name, last_name, 0].
+# Names use the same numeric encoding as the ZKGraph benchmark.
+verifier m = public_uint("m")
+verifier n = public_uint("n")
+verifier query_id = public_uint("query_id")
+verifier person_id = public_uint("person_id")
+verifier first_name = public_uint("first_name")
+verifier last_name = public_uint("last_name")
+verifier padding_id = 18446744073709551615
+verifier assert(0 <= m < 62 and 0 <= n < 61 and query_id < padding_id and person_id < padding_id)
+
+prover E = input("E", [1, m], "u64")
+prover W_E = input("W_E", [m], "field")
+prover P = input("P", [2, n], "u64")
+prover W_P = input("W_P", [n], "field")
+commit C_E E
+commit C_W_E W_E
+commit C_P P
+commit C_W_P W_P
+
+# As in IS4, R = padding_id-ID-(ID-query)*W equals padding_id-query at matches,
+# and zero elsewhere. Scaling the inverse witness makes padding entries zero.
+verifier q_E $= F^1
+verifier r_E $= F^m
+verifier gamma_E $= F
+verifier eta_E $= F
+verifier id_E = bit_point(0, 1)
+verifier weight_E = padding_id - query_id
+verifier row_E = eq(q_E, id_E) * query_id + eq(q_E, bit_point(1, 1)) * person_id
+sumcheck weight_E * (1 + gamma_E * row_E) [p_E_id, p_W_E, p_E_row] lambda i: (padding_id - E(id_E, i) - (E(id_E, i) - query_id) * W_E(i)) * (1 + gamma_E * E(q_E, i) + eta_E * eq(r_E, i) * (E(id_E, i) - query_id))
+open C_E(p_E_id.point) = pi_E_id.value
+open C_W_E(p_W_E.point) = pi_W_E.value
+open C_E(p_E_row.point) = pi_E_row.value
+
+# The public person_id is both the first check's result and the second check's query.
+verifier q_P $= F^2
+verifier r_P $= F^n
+verifier gamma_P $= F
+verifier eta_P $= F
+verifier id_P = bit_point(0, 2)
+verifier weight_P = padding_id - person_id
+verifier row_P = eq(q_P, id_P) * person_id + eq(q_P, bit_point(1, 2)) * first_name + eq(q_P, bit_point(2, 2)) * last_name
+sumcheck weight_P * (1 + gamma_P * row_P) [p_P_id, p_W_P, p_P_row] lambda i: (padding_id - P(id_P, i) - (P(id_P, i) - person_id) * W_P(i)) * (1 + gamma_P * P(q_P, i) + eta_P * eq(r_P, i) * (P(id_P, i) - person_id))
+open C_P(p_P_id.point) = pi_P_id.value
+open C_W_P(p_W_P.point) = pi_W_P.value
+open C_P(p_P_row.point) = pi_P_row.value

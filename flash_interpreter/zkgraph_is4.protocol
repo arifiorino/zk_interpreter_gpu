@@ -1,0 +1,37 @@
+# IS4: retrieve the unique message's content (or image) and creation date.
+# T has columns [id, image, content, creation_date], then the combined row axis.
+# Public results use the same string/date encodings as the ZKGraph/Janus benchmark.
+verifier n = public_uint("n")
+verifier query_id = public_uint("query_id")
+verifier image = public_uint("image")
+verifier content = public_uint("content")
+verifier creation_date = public_uint("creation_date")
+verifier message_content = public_uint("message_content")
+verifier is_image = public_uint("is_image")
+verifier padding_id = 18446744073709551615
+verifier assert(0 <= n < 61 and query_id < padding_id and is_image <= 1)
+verifier assert(is_image * content == 0 and content + is_image != 0)
+verifier assert(message_content == (1 - is_image) * content + is_image * image)
+verifier match_weight = padding_id - query_id
+
+prover T = input("T", [2, n], "u64")
+prover W = input("W", [n], "field")
+commit C_T T
+commit C_W W
+
+verifier q $= F^2
+verifier r $= F^n
+verifier gamma $= F
+verifier eta $= F
+verifier id_column = bit_point(0, 2)
+verifier row_q = eq(q, id_column) * query_id + eq(q, bit_point(1, 2)) * image + eq(q, bit_point(2, 2)) * content + eq(q, bit_point(3, 2)) * creation_date
+
+# W(i) = (padding_id-ID(i))/(ID(i)-query_id), or zero at a match.
+# Inline R(i) = padding_id-ID(i)-(ID(i)-query_id)*W(i), avoiding a selector commitment.
+# Batch sum R=match_weight, selected-row extraction, and masked (ID-query_id)*R=0.
+# Thus R=match_weight exactly on matching rows. W is zero on padding rows.
+# One degree-four sumcheck; every private terminal factor is opened.
+sumcheck match_weight * (1 + gamma * row_q) [p_id, p_W, p_row] lambda i: (padding_id - T(id_column, i) - (T(id_column, i) - query_id) * W(i)) * (1 + gamma * T(q, i) + eta * eq(r, i) * (T(id_column, i) - query_id))
+open C_T(p_id.point) = pi_id.value
+open C_W(p_W.point) = pi_W.value
+open C_T(p_row.point) = pi_row.value

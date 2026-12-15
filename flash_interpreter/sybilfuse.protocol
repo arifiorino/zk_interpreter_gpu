@@ -1,0 +1,212 @@
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier h = public_uint("h")
+verifier iterations = public_uint("iterations")
+verifier scale_bits = public_uint("scale_bits")
+verifier weight_bits = public_uint("weight_bits")
+verifier cutoff = public_uint("cutoff")
+verifier node_min = public_uint("node_min")
+verifier node_max = public_uint("node_max")
+verifier edge_min = public_uint("edge_min")
+verifier edge_max = public_uint("edge_max")
+verifier limb_bits = public_uint("limb_bits")
+verifier l = public_uint("l")
+verifier r_bits = public_uint("r_bits")
+verifier l_r = public_uint("l_r")
+verifier assert(1 <= n < 32 and 0 <= m < 63 and 0 <= h <= 10 and iterations == (1 << h))
+verifier assert(4 <= scale_bits and n + scale_bits <= 63 and 4 <= weight_bits <= 16)
+verifier assert(0 <= cutoff < (1 << 64) and 8 <= limb_bits <= 16 and limb_bits * (1 << l) == 64)
+verifier assert(limb_bits <= r_bits <= 64 and 0 <= l_r <= 3 and limb_bits * (1 << l_r) == r_bits)
+verifier assert(node_min > 0 and 10*node_min >= (1 << scale_bits) and 10*(node_min-1) < (1 << scale_bits))
+verifier assert(10*node_max <= 9*(1 << scale_bits) and 10*(node_max+1) > 9*(1 << scale_bits))
+verifier assert(edge_min > 0 and 10*edge_min >= (1 << weight_bits) and 10*(edge_min-1) < (1 << weight_bits))
+verifier assert(10*edge_max <= 9*(1 << weight_bits) and 10*(edge_max+1) > 9*(1 << weight_bits))
+verifier assert(2*(1 << m)*edge_max*(1 << 64) < field_modulus())
+verifier assert((1 << 128) + (1 << 65) < field_modulus())
+
+# SybilFuse's weighted-random-walk branch on undirected edges A(e),B(e).
+# I and W are supplied classifier trust scores, fixed before any challenge.
+# This proves their propagation, not classifier inference. The verifier must
+# accept these input commitments and choose an independent cutoff for detection.
+# raw(t,v)=D(v)*Q(t,v)+R(t,v); floor division precedes weighted propagation.
+# F is the RAW final score, with scale 2^scale_bits, not degree-normalized.
+# Each update loses less than D(v) raw units from quotient truncation at v.
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover c_A = input("c_A", [n], "u64")
+prover c_B = input("c_B", [n], "u64")
+prover I = input("I", [n], "u64")
+prover W = input("W", [m], "u64")
+prover D = input("D", [n], "u64")
+prover Q = input("Q", [h,n], "u64")
+prover R = input("R", [h,n], "u64")
+prover Q_F = input("Q_F", [n], "u64")
+prover R_F = input("R_F", [n], "u64")
+prover F = input("F", [n], "u64")
+prover L_Q = input("L_Q", [h+n,l], "u16")
+prover L_R = input("L_R", [h+n,l_r], "u16")
+prover L_G = input("L_G", [h+n,l_r], "u16")
+prover L_Q_F = input("L_Q_F", [n,l], "u16")
+prover L_R_F = input("L_R_F", [n,l_r], "u16")
+prover L_G_F = input("L_G_F", [n,l_r], "u16")
+prover L_F = input("L_F", [n,l], "u16")
+prover L_J = input("L_J", [n,l], "u16")
+prover c_limb = input("c_limb", [limb_bits], "u64")
+prover c_W = input("c_W", [weight_bits], "u64")
+commit C_A A
+commit C_B B
+commit C_c_A c_A
+commit C_c_B c_B
+commit C_I I
+commit C_W W
+commit C_D D
+commit C_Q Q
+commit C_R R
+commit C_Q_F Q_F
+commit C_R_F R_F
+commit C_F F
+commit C_L_Q L_Q
+commit C_L_R L_R
+commit C_L_G L_G
+commit C_L_Q_F L_Q_F
+commit C_L_R_F L_R_F
+commit C_L_G_F L_G_F
+commit C_L_F L_F
+commit C_L_J L_J
+commit C_c_limb c_limb
+commit C_c_W c_W
+
+# Vertex-sized range checks; edge-weight bounds use only a small count table.
+verifier range_check([D,I-node_min,node_max-I], [r_bits,64,64], limb_bits)
+verifier q_range $= F^(h+n)
+verifier q_final $= F^n
+verifier b_range $= F
+verifier b_final $= F
+verifier c_final $= F
+verifier d_final $= F
+open C_Q(q_range) = q_range_value
+open C_R(q_range) = r_range_value
+open C_D(tail(q_range,n)) = d_range_value
+sumcheck q_range_value [p_L_Q_recompose] lambda digit: limb_weights(digit,limb_bits)*L_Q(q_range,digit)
+open C_L_Q(p_L_Q_recompose.point) = pi_L_Q_recompose.value
+sumcheck r_range_value+b_range*(d_range_value-1-r_range_value) [p_L_R_recompose,p_L_G_recompose] lambda digit: limb_weights(digit,limb_bits,r_bits)*(L_R(q_range,digit)+b_range*L_G(q_range,digit))
+open C_L_R(p_L_R_recompose.point) = pi_L_R_recompose.value
+open C_L_G(p_L_G_recompose.point) = pi_L_G_recompose.value
+open C_Q_F(q_final) = q_f_range_value
+open C_R_F(q_final) = r_f_range_value
+open C_F(q_final) = f_range_value
+open C_D(q_final) = d_f_range_value
+sumcheck q_f_range_value+c_final*f_range_value+d_final*(f_range_value-cutoff) [p_L_Q_F_recompose,p_L_F_recompose,p_L_J_recompose] lambda digit: limb_weights(digit,limb_bits)*(L_Q_F(q_final,digit)+c_final*L_F(q_final,digit)+d_final*L_J(q_final,digit))
+open C_L_Q_F(p_L_Q_F_recompose.point) = pi_L_Q_F_recompose.value
+open C_L_F(p_L_F_recompose.point) = pi_L_F_recompose.value
+open C_L_J(p_L_J_recompose.point) = pi_L_J_recompose.value
+sumcheck r_f_range_value+b_final*(d_f_range_value-1-r_f_range_value) [p_L_R_F_recompose,p_L_G_F_recompose] lambda digit: limb_weights(digit,limb_bits,r_bits)*(L_R_F(q_final,digit)+b_final*L_G_F(q_final,digit))
+open C_L_R_F(p_L_R_F_recompose.point) = pi_L_R_F_recompose.value
+open C_L_G_F(p_L_G_F_recompose.point) = pi_L_G_F_recompose.value
+
+# Nonnegative R and D-1-R certify exact floor division, and F-cutoff >= 0.
+# The two affine W queries prove edge_min <= W <= edge_max without edge digits.
+verifier beta_limb $= F
+verifier beta_W $= F
+verifier mu_W $= F
+fractional_sumcheck [p_L_Q_range,p_L_R_range,p_L_G_range,p_L_Q_F_range,p_L_R_F_range,p_L_G_F_range,p_L_F_range,p_L_J_range,p_c_limb,p_W_lower,p_W_upper,p_c_W] [h+n+l,h+n+l_r,h+n+l_r,n+l,n+l_r,n+l_r,n+l,n+l,limb_bits,m,m,weight_bits] [lambda k: 1,lambda k: 1,lambda k: 1,lambda k: 1,lambda k: 1,lambda k: 1,lambda k: 1,lambda k: 1,lambda k: -c_limb(k),lambda e: mu_W,lambda e: mu_W,lambda k: -mu_W*c_W(k)] [lambda k: beta_limb-L_Q(k),lambda k: beta_limb-L_R(k),lambda k: beta_limb-L_G(k),lambda k: beta_limb-L_Q_F(k),lambda k: beta_limb-L_R_F(k),lambda k: beta_limb-L_G_F(k),lambda k: beta_limb-L_F(k),lambda k: beta_limb-L_J(k),lambda k: beta_limb-id(k),lambda e: beta_W-W(e)+edge_min,lambda e: beta_W-edge_max+W(e),lambda k: beta_W-id(k)]
+open C_L_Q(p_L_Q_range.point) = pi_L_Q_range.value
+open C_L_R(p_L_R_range.point) = pi_L_R_range.value
+open C_L_G(p_L_G_range.point) = pi_L_G_range.value
+open C_L_Q_F(p_L_Q_F_range.point) = pi_L_Q_F_range.value
+open C_L_R_F(p_L_R_F_range.point) = pi_L_R_F_range.value
+open C_L_G_F(p_L_G_F_range.point) = pi_L_G_F_range.value
+open C_L_F(p_L_F_range.point) = pi_L_F_range.value
+open C_L_J(p_L_J_range.point) = pi_L_J_range.value
+open C_c_limb(p_c_limb.point) = pi_c_limb.value
+open C_W(p_W_lower.point) = pi_W_lower.value
+open C_W(p_W_upper.point) = pi_W_upper.value
+open C_c_W(p_c_W.point) = pi_c_W.value
+
+# Initial trust and the raw final score are bound to their quotient/remainder.
+verifier zero_time = bit_point(0,h)
+verifier q_init $= F^n
+sumcheck 0 [p_D_init,p_Q_init,p_R_init,p_I_init] lambda v: eq(q_init,v)*(D(v)*Q(zero_time,v)+R(zero_time,v)-I(v))
+open C_D(p_D_init.point) = pi_D_init.value
+open C_Q(p_Q_init.point) = pi_Q_init.value
+open C_R(p_R_init.point) = pi_R_init.value
+open C_I(p_I_init.point) = pi_I_init.value
+verifier q_end $= F^n
+sumcheck 0 [p_D_end,p_Q_F_end,p_R_F_end,p_F_end] lambda v: eq(q_end,v)*(D(v)*Q_F(v)+R_F(v)-F(v))
+open C_D(p_D_end.point) = pi_D_end.value
+open C_Q_F(p_Q_F_end.point) = pi_Q_F_end.value
+open C_R_F(p_R_F_end.point) = pi_R_F_end.value
+open C_F(p_F_end.point) = pi_F_end.value
+
+# Batch every time step. All edge gathers and products remain uncommitted.
+verifier q $= F^h
+prover P = contract_next(Q,Q_F,q)
+prover R_next = contract_next(R,R_F,q)
+prover M = D*P+R_next
+prover Q_q = contract(Q,q)
+prover Q_A = gather(Q_q,A)
+prover Q_B = gather(Q_q,B)
+prover X_A = W*Q_A
+prover X_B = W*Q_B
+verifier beta_A $= F
+verifier alpha_A $= F
+verifier beta_B $= F
+verifier alpha_B $= F
+verifier beta_flow $= F
+verifier mu_B $= F
+verifier mu_flow $= F
+verifier mu_degree $= F
+# Pair lookups prove endpoint frequencies/gathers; independently mixed weighted
+# scatter identities prove both score updates and D(v)=sum incident W(e).
+fractional_sumcheck [p_A_pair,p_Q_A_pair,p_c_A_pair,p_Q_A_table,p_B_pair,p_Q_B_pair,p_c_B_pair,p_Q_B_table,p_X_B_flow,p_W_A_flow,p_A_flow,p_X_A_flow,p_W_B_flow,p_B_flow,p_M_flow,p_D_flow] [m,n,m,n,m,m,n] [lambda e: 1,lambda v: -c_A(v),lambda e: mu_B,lambda v: -mu_B*c_B(v),lambda e: mu_flow*X_B(e)+mu_degree*W(e),lambda e: mu_flow*X_A(e)+mu_degree*W(e),lambda v: -mu_flow*M(v)-mu_degree*D(v)] [lambda e: beta_A-A(e)-alpha_A*Q_A(e),lambda v: beta_A-id(v)-alpha_A*Q(q,v),lambda e: beta_B-B(e)-alpha_B*Q_B(e),lambda v: beta_B-id(v)-alpha_B*Q(q,v),lambda e: beta_flow-A(e),lambda e: beta_flow-B(e),lambda v: beta_flow-id(v)]
+open C_W(p_W_A_flow.point) = pi_W_A_flow.value
+open C_W(p_W_B_flow.point) = pi_W_B_flow.value
+open C_D(p_D_flow.point) = pi_D_flow.value
+open C_A(p_A_pair.point) = pi_A_pair.value
+open C_c_A(p_c_A_pair.point) = pi_c_A_pair.value
+open C_Q(p_Q_A_table.point) = pi_Q_A_table.value
+open C_B(p_B_pair.point) = pi_B_pair.value
+open C_c_B(p_c_B_pair.point) = pi_c_B_pair.value
+open C_Q(p_Q_B_table.point) = pi_Q_B_table.value
+open C_A(p_A_flow.point) = pi_A_flow.value
+open C_B(p_B_flow.point) = pi_B_flow.value
+
+# Product MLE evaluations require this reduction; multiplying W(z)Q_A(z)
+# directly would be wrong. The resulting gathers are at a NEW point rho.
+verifier z = p_Q_A_pair.point
+verifier assert(p_Q_B_pair.point == z and p_X_B_flow.point == z and p_X_A_flow.point == z)
+verifier g_B $= F
+verifier g_X_B $= F
+verifier g_X_A $= F
+sumcheck p_Q_A_pair.value+g_B*p_Q_B_pair.value+g_X_B*p_X_B_flow.value+g_X_A*p_X_A_flow.value [p_Q_A_product,p_Q_B_product,p_W_product] lambda e: eq(z,e)*(Q_A(e)+g_B*Q_B(e)+W(e)*(g_X_B*Q_B(e)+g_X_A*Q_A(e)))
+open C_W(p_W_product.point) = pi_W_product.value
+verifier rho = p_Q_A_product.point
+verifier assert(p_Q_B_product.point == rho)
+prover H_A = routing_histogram(A,rho,n)
+prover H_B = routing_histogram(B,rho,n)
+commit C_H_A H_A
+commit C_H_B H_B
+verifier beta_h_A $= F
+verifier beta_h_B $= F
+verifier mu_h $= F
+fractional_sumcheck [p_A_h,p_H_A_h,p_B_h,p_H_B_h] [m,n,m,n] [lambda e: eq(rho,e),lambda v: -H_A(v),lambda e: mu_h*eq(rho,e),lambda v: -mu_h*H_B(v)] [lambda e: beta_h_A-A(e),lambda v: beta_h_A-id(v),lambda e: beta_h_B-B(e),lambda v: beta_h_B-id(v)]
+open C_A(p_A_h.point) = pi_A_h.value
+open C_H_A(p_H_A_h.point) = pi_H_A_h.value
+open C_B(p_B_h.point) = pi_B_h.value
+open C_H_B(p_H_B_h.point) = pi_H_B_h.value
+verifier g_gather $= F
+sumcheck p_Q_A_product.value+g_gather*p_Q_B_product.value [p_H_A_gather,p_H_B_gather,p_Q_gather] lambda v: (H_A(v)+g_gather*H_B(v))*Q(q,v)
+open C_H_A(p_H_A_gather.point) = pi_H_A_gather.value
+open C_H_B(p_H_B_gather.point) = pi_H_B_gather.value
+open C_Q(p_Q_gather.point) = pi_Q_gather.value
+
+# Authenticate the next-time contraction, including the final endpoint.
+sumcheck p_M_flow.value [p_D_update,p_P_update,p_R_next_update] lambda v: eq(p_M_flow.point,v)*(D(v)*P(v)+R_next(v))
+open C_D(p_D_update.point) = pi_D_update.value
+verifier v_shift = p_P_update.point
+open C_Q_F(v_shift) = q_f_shift
+open C_R_F(v_shift) = r_f_shift
+verifier theta_shift $= F
+sumcheck p_P_update.value+theta_shift*p_R_next_update.value-last_eq(q)*(q_f_shift+theta_shift*r_f_shift) [p_Q_shift,p_R_shift] lambda t: shift_eq(q,t)*(Q(t,v_shift)+theta_shift*R(t,v_shift))
+open C_Q(p_Q_shift.point) = pi_Q_shift.value
+open C_R(p_R_shift.point) = pi_R_shift.value

@@ -1,0 +1,228 @@
+# MIDAS (AAAI 2020), streaming Count-Min edge scores after every arrival.
+# Public hashes/threshold must be approved by the verifier; this proves the
+# supplied detector run, not a universal guarantee that no botnet exists.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier h = public_uint("h")
+verifier r = public_uint("r")
+verifier b = public_uint("b")
+verifier ticks = public_uint("ticks")
+verifier sketch_rows = public_uint("sketch_rows")
+verifier threshold = public_uint("threshold")
+verifier limb_bits = public_uint("limb_bits")
+verifier key_bits = public_uint("key_bits")
+verifier group_bits = public_uint("group_bits")
+verifier score_bits = public_uint("score_bits")
+verifier prime = 2305843009213693951
+verifier width = 1 << b
+verifier events = 1 << m
+verifier assert(0 <= n <= 30 and 0 <= m <= 31 and 0 <= h <= 16 and ticks == (1 << h))
+verifier assert(0 <= r <= 4 and sketch_rows == (1 << r) and 1 <= b <= 20)
+verifier assert(0 <= threshold < pow2(64) and 8 <= limb_bits <= 16)
+verifier assert(64 <= key_bits <= 128 and m+h+b <= key_bits and 32 <= group_bits <= 64 and h+b <= group_bits)
+verifier assert(64 <= score_bits <= 128 and threshold*events*ticks < pow2(score_bits))
+verifier assert(pow2(129)+pow2(114) < field_modulus())
+prover A = input("A", [m], "u64")
+prover B = input("B", [m], "u64")
+prover Time = input("Time", [m], "u64")
+prover TimeGap = input("TimeGap", [m], "u64")
+prover MinTotal = input("MinTotal", [m], "u64")
+prover MinTick = input("MinTick", [m], "u64")
+prover HashPrimeQuotient = input("HashPrimeQuotient", [r,m], "u64")
+prover HashRemainder = input("HashRemainder", [r,m], "u64")
+prover HashBucketQuotient = input("HashBucketQuotient", [r,m], "u64")
+prover Bucket = input("Bucket", [r,m], "u64")
+prover CountTotal = input("CountTotal", [r,m], "u64")
+prover CountTick = input("CountTick", [r,m], "u64")
+prover GapTotal = input("GapTotal", [r,m], "u64")
+prover GapTick = input("GapTick", [r,m], "u64")
+prover TotalGroup = input("TotalGroup", [r,m], "u64")
+prover TotalIndex = input("TotalIndex", [r,m], "u64")
+prover TotalCount = input("TotalCount", [r,m], "u64")
+prover TotalKeyGap = input("TotalKeyGap", [r,m], "field")
+prover TotalGroupGap = input("TotalGroupGap", [r,m], "u64")
+prover TickGroup = input("TickGroup", [r,m], "u64")
+prover TickIndex = input("TickIndex", [r,m], "u64")
+prover TickCount = input("TickCount", [r,m], "u64")
+prover TickKeyGap = input("TickKeyGap", [r,m], "field")
+prover TickGroupGap = input("TickGroupGap", [r,m], "u64")
+prover SelectorTotal = input("SelectorTotal", [r,m], "binary")
+prover SelectorTick = input("SelectorTick", [r,m], "binary")
+prover TotalSame = input("TotalSame", [r,m], "binary")
+prover TickSame = input("TickSame", [r,m], "binary")
+prover ScoreSlack = input("ScoreSlack", [m], "field")
+commit C_A A
+commit C_B B
+commit C_Time Time
+commit C_TimeGap TimeGap
+commit C_MinTotal MinTotal
+commit C_MinTick MinTick
+commit C_HashPrimeQuotient HashPrimeQuotient
+commit C_HashRemainder HashRemainder
+commit C_HashBucketQuotient HashBucketQuotient
+commit C_Bucket Bucket
+commit C_CountTotal CountTotal
+commit C_CountTick CountTick
+commit C_GapTotal GapTotal
+commit C_GapTick GapTick
+commit C_TotalGroup TotalGroup
+commit C_TotalIndex TotalIndex
+commit C_TotalCount TotalCount
+commit C_TotalKeyGap TotalKeyGap
+commit C_TotalGroupGap TotalGroupGap
+commit C_TickGroup TickGroup
+commit C_TickIndex TickIndex
+commit C_TickCount TickCount
+commit C_TickKeyGap TickKeyGap
+commit C_TickGroupGap TickGroupGap
+commit C_SelectorTotal SelectorTotal
+commit C_SelectorTick SelectorTick
+commit C_TotalSame TotalSame
+commit C_TickSame TickSame
+commit C_ScoreSlack ScoreSlack
+
+# Integer ranges prevent field wraparound in the sort, hash, and score checks.
+# Tuple permutations already bound sorted groups/IDs; prefix recurrence already
+# bounds every counter, so these vectors do not need redundant range proofs.
+verifier range_check([A,(1 << n)-1-A,B,(1 << n)-1-B,Time-1,ticks-Time,TimeGap,MinTotal,MinTick,HashPrimeQuotient,HashRemainder,prime-1-HashRemainder,HashBucketQuotient,Bucket,width-1-Bucket,GapTotal,GapTick,TotalKeyGap,TickKeyGap,TotalGroupGap,TickGroupGap,ScoreSlack], [32,32,32,32,32,32,32,32,32,32,64,64,64,32,32,32,32,key_bits,key_bits,group_bits,group_bits,score_bits], limb_bits)
+verifier q_bits $= F^(r+m)
+verifier bit_mix_1 $= F
+verifier bit_mix_2 $= F
+verifier bit_mix_3 $= F
+sumcheck 0 [p_selector_total_bit,p_selector_tick_bit,p_total_same_bit,p_tick_same_bit] lambda k: eq(q_bits,k)*(SelectorTotal(k)*(1-SelectorTotal(k))+bit_mix_1*SelectorTick(k)*(1-SelectorTick(k))+bit_mix_2*TotalSame(k)*(1-TotalSame(k))+bit_mix_3*TickSame(k)*(1-TickSame(k)))
+open C_SelectorTotal(p_selector_total_bit.point) = pi_p_selector_total_bit.value
+open C_SelectorTick(p_selector_tick_bit.point) = pi_p_selector_tick_bit.value
+open C_TotalSame(p_total_same_bit.point) = pi_p_total_same_bit.value
+open C_TickSame(p_tick_same_bit.point) = pi_p_tick_same_bit.value
+
+# Timestamps are positive and nondecreasing in input event order.
+prover NextTime = next(Time,ticks+1)
+verifier q_time $= F^m
+sumcheck 0 [p_next_time,p_time,p_time_gap] lambda e: eq(q_time,e)*(NextTime(e)-Time(e)-TimeGap(e))
+open C_Time(p_time.point) = pi_time.value
+open C_TimeGap(p_time_gap.point) = pi_time_gap.value
+sumcheck p_next_time.value-last_eq(p_next_time.point)*(ticks+1) [p_time_shift] lambda e: shift_eq(p_next_time.point,e)*Time(e)
+open C_Time(p_time_shift.point) = pi_time_shift.value
+
+# One selected row attains each minimum; every row is at least that minimum.
+verifier q_min $= F^m
+sumcheck 1 [p_selector_total_sum] lambda row: SelectorTotal(row,q_min)
+open C_SelectorTotal(p_selector_total_sum.point) = pi_selector_total_sum.value
+sumcheck 1 [p_selector_tick_sum] lambda row: SelectorTick(row,q_min)
+open C_SelectorTick(p_selector_tick_sum.point) = pi_selector_tick_sum.value
+
+for j in range(sketch_rows):
+    verifier row = bit_point(j,r)
+    verifier hash_a = public_uint(key("hash_a",j))
+    verifier hash_b = public_uint(key("hash_b",j))
+    verifier hash_c = public_uint(key("hash_c",j))
+    verifier assert(0 < hash_a < prime and 0 < hash_b < prime and 0 <= hash_c < prime)
+    verifier q_hash $= F^m
+    verifier hash_mix $= F
+    sumcheck 0 [p_hash_a,p_hash_b,p_hash_prime_quotient,p_hash_remainder,p_hash_bucket_quotient,p_hash_bucket] lambda e: eq(q_hash,e)*(hash_a*A(e)+hash_b*B(e)+hash_c-prime*HashPrimeQuotient(row,e)-HashRemainder(row,e)+hash_mix*(HashRemainder(row,e)-width*HashBucketQuotient(row,e)-Bucket(row,e)))
+    open C_A(p_hash_a.point) = pi_p_hash_a.value
+    open C_B(p_hash_b.point) = pi_p_hash_b.value
+    open C_HashPrimeQuotient(p_hash_prime_quotient.point) = pi_p_hash_prime_quotient.value
+    open C_HashRemainder(p_hash_remainder.point) = pi_p_hash_remainder.value
+    open C_HashBucketQuotient(p_hash_bucket_quotient.point) = pi_p_hash_bucket_quotient.value
+    open C_Bucket(p_hash_bucket.point) = pi_p_hash_bucket.value
+    verifier q_row_min $= F^m
+    verifier min_mix_1 $= F
+    verifier min_mix_2 $= F
+    verifier min_mix_3 $= F
+    sumcheck 0 [p_min_total_count,p_min_total_value,p_min_total_gap,p_min_tick_count,p_min_tick_value,p_min_tick_gap,p_min_total_selector,p_min_tick_selector] lambda e: eq(q_row_min,e)*(CountTotal(row,e)-MinTotal(e)-GapTotal(row,e)+min_mix_1*(CountTick(row,e)-MinTick(e)-GapTick(row,e))+min_mix_2*SelectorTotal(row,e)*(CountTotal(row,e)-MinTotal(e))+min_mix_3*SelectorTick(row,e)*(CountTick(row,e)-MinTick(e)))
+    open C_CountTotal(p_min_total_count.point) = pi_p_min_total_count.value
+    open C_MinTotal(p_min_total_value.point) = pi_p_min_total_value.value
+    open C_GapTotal(p_min_total_gap.point) = pi_p_min_total_gap.value
+    open C_CountTick(p_min_tick_count.point) = pi_p_min_tick_count.value
+    open C_MinTick(p_min_tick_value.point) = pi_p_min_tick_value.value
+    open C_GapTick(p_min_tick_gap.point) = pi_p_min_tick_gap.value
+    open C_SelectorTotal(p_min_total_selector.point) = pi_p_min_total_selector.value
+    open C_SelectorTick(p_min_tick_selector.point) = pi_p_min_tick_selector.value
+    
+    # Total RAM trace: tuple permutation plus sorted prefix increments.
+    verifier beta_Total $= F
+    verifier alpha_index_Total $= F
+    verifier alpha_count_Total $= F
+    fractional_sumcheck [p_bucket_Total,p_count_Total,p_sorted_group_Total,p_sorted_index_Total,p_sorted_count_Total] [m,m] [lambda e: 1,lambda e: -1] [lambda e: beta_Total-(Bucket(row,e))-alpha_index_Total*id(e)-alpha_count_Total*CountTotal(row,e),lambda e: beta_Total-TotalGroup(row,e)-alpha_index_Total*TotalIndex(row,e)-alpha_count_Total*TotalCount(row,e)]
+    open C_Bucket(p_bucket_Total.point) = pi_p_bucket_Total.value
+    open C_CountTotal(p_count_Total.point) = pi_p_count_Total.value
+    open C_TotalGroup(p_sorted_group_Total.point) = pi_p_sorted_group_Total.value
+    open C_TotalIndex(p_sorted_index_Total.point) = pi_p_sorted_index_Total.value
+    open C_TotalCount(p_sorted_count_Total.point) = pi_p_sorted_count_Total.value
+    open C_TotalCount(concat(row,bit_point(0,m))) = first_count_Total
+    verifier assert(first_count_Total == 1)
+    prover G_Total = contract(TotalGroup,row)
+    prover I_Total = contract(TotalIndex,row)
+    prover K_Total = events*G_Total+I_Total
+    prover Z_Total = contract(TotalCount,row)
+    prover NextK_Total = next(K_Total,width*events)
+    prover NextG_Total = next(G_Total,width)
+    prover NextZ_Total = next(Z_Total,1)
+    verifier q_sort_Total $= F^m
+    verifier sort_mix_Total_1 $= F
+    verifier sort_mix_Total_2 $= F
+    verifier sort_mix_Total_3 $= F
+    sumcheck 0 [p_next_key_Total,p_group_Total,p_index_Total,p_key_gap_Total,p_same_Total,p_next_group_Total,p_group_gap_Total,p_next_count_Total,p_counter_Total] lambda e: eq(q_sort_Total,e)*(NextK_Total(e)-events*TotalGroup(row,e)-TotalIndex(row,e)-1-TotalKeyGap(row,e)+sort_mix_Total_1*TotalSame(row,e)*(NextG_Total(e)-TotalGroup(row,e))+sort_mix_Total_2*(1-TotalSame(row,e))*(NextG_Total(e)-TotalGroup(row,e)-1-TotalGroupGap(row,e))+sort_mix_Total_3*(TotalSame(row,e)*(NextZ_Total(e)-TotalCount(row,e)-1)+(1-TotalSame(row,e))*(NextZ_Total(e)-1)))
+    open C_TotalGroup(p_group_Total.point) = pi_p_group_Total.value
+    open C_TotalIndex(p_index_Total.point) = pi_p_index_Total.value
+    open C_TotalKeyGap(p_key_gap_Total.point) = pi_p_key_gap_Total.value
+    open C_TotalSame(p_same_Total.point) = pi_p_same_Total.value
+    open C_TotalGroupGap(p_group_gap_Total.point) = pi_p_group_gap_Total.value
+    open C_TotalCount(p_counter_Total.point) = pi_p_counter_Total.value
+    verifier z_Total = p_next_key_Total.point
+    verifier shift_group_Total $= F
+    verifier shift_count_Total $= F
+    sumcheck p_next_key_Total.value+shift_group_Total*p_next_group_Total.value+shift_count_Total*p_next_count_Total.value-last_eq(z_Total)*(width*events+shift_group_Total*width+shift_count_Total) [p_group_shift_Total,p_index_shift_Total,p_count_shift_Total] lambda e: shift_eq(z_Total,e)*((events+shift_group_Total)*TotalGroup(row,e)+TotalIndex(row,e)+shift_count_Total*TotalCount(row,e))
+    open C_TotalGroup(p_group_shift_Total.point) = pi_p_group_shift_Total.value
+    open C_TotalIndex(p_index_shift_Total.point) = pi_p_index_shift_Total.value
+    open C_TotalCount(p_count_shift_Total.point) = pi_p_count_shift_Total.value
+    
+    # Tick RAM trace: tuple permutation plus sorted prefix increments.
+    verifier beta_Tick $= F
+    verifier alpha_index_Tick $= F
+    verifier alpha_count_Tick $= F
+    fractional_sumcheck [p_time_Tick,p_bucket_Tick,p_count_Tick,p_sorted_group_Tick,p_sorted_index_Tick,p_sorted_count_Tick] [m,m] [lambda e: 1,lambda e: -1] [lambda e: beta_Tick-((Time(e)-1)*width+Bucket(row,e))-alpha_index_Tick*id(e)-alpha_count_Tick*CountTick(row,e),lambda e: beta_Tick-TickGroup(row,e)-alpha_index_Tick*TickIndex(row,e)-alpha_count_Tick*TickCount(row,e)]
+    open C_Bucket(p_bucket_Tick.point) = pi_p_bucket_Tick.value
+    open C_Time(p_time_Tick.point) = pi_p_time_Tick.value
+    open C_CountTick(p_count_Tick.point) = pi_p_count_Tick.value
+    open C_TickGroup(p_sorted_group_Tick.point) = pi_p_sorted_group_Tick.value
+    open C_TickIndex(p_sorted_index_Tick.point) = pi_p_sorted_index_Tick.value
+    open C_TickCount(p_sorted_count_Tick.point) = pi_p_sorted_count_Tick.value
+    open C_TickCount(concat(row,bit_point(0,m))) = first_count_Tick
+    verifier assert(first_count_Tick == 1)
+    prover G_Tick = contract(TickGroup,row)
+    prover I_Tick = contract(TickIndex,row)
+    prover K_Tick = events*G_Tick+I_Tick
+    prover Z_Tick = contract(TickCount,row)
+    prover NextK_Tick = next(K_Tick,ticks*width*events)
+    prover NextG_Tick = next(G_Tick,ticks*width)
+    prover NextZ_Tick = next(Z_Tick,1)
+    verifier q_sort_Tick $= F^m
+    verifier sort_mix_Tick_1 $= F
+    verifier sort_mix_Tick_2 $= F
+    verifier sort_mix_Tick_3 $= F
+    sumcheck 0 [p_next_key_Tick,p_group_Tick,p_index_Tick,p_key_gap_Tick,p_same_Tick,p_next_group_Tick,p_group_gap_Tick,p_next_count_Tick,p_counter_Tick] lambda e: eq(q_sort_Tick,e)*(NextK_Tick(e)-events*TickGroup(row,e)-TickIndex(row,e)-1-TickKeyGap(row,e)+sort_mix_Tick_1*TickSame(row,e)*(NextG_Tick(e)-TickGroup(row,e))+sort_mix_Tick_2*(1-TickSame(row,e))*(NextG_Tick(e)-TickGroup(row,e)-1-TickGroupGap(row,e))+sort_mix_Tick_3*(TickSame(row,e)*(NextZ_Tick(e)-TickCount(row,e)-1)+(1-TickSame(row,e))*(NextZ_Tick(e)-1)))
+    open C_TickGroup(p_group_Tick.point) = pi_p_group_Tick.value
+    open C_TickIndex(p_index_Tick.point) = pi_p_index_Tick.value
+    open C_TickKeyGap(p_key_gap_Tick.point) = pi_p_key_gap_Tick.value
+    open C_TickSame(p_same_Tick.point) = pi_p_same_Tick.value
+    open C_TickGroupGap(p_group_gap_Tick.point) = pi_p_group_gap_Tick.value
+    open C_TickCount(p_counter_Tick.point) = pi_p_counter_Tick.value
+    verifier z_Tick = p_next_key_Tick.point
+    verifier shift_group_Tick $= F
+    verifier shift_count_Tick $= F
+    sumcheck p_next_key_Tick.value+shift_group_Tick*p_next_group_Tick.value+shift_count_Tick*p_next_count_Tick.value-last_eq(z_Tick)*(ticks*width*events+shift_group_Tick*ticks*width+shift_count_Tick) [p_group_shift_Tick,p_index_shift_Tick,p_count_shift_Tick] lambda e: shift_eq(z_Tick,e)*((events+shift_group_Tick)*TickGroup(row,e)+TickIndex(row,e)+shift_count_Tick*TickCount(row,e))
+    open C_TickGroup(p_group_shift_Tick.point) = pi_p_group_shift_Tick.value
+    open C_TickIndex(p_index_shift_Tick.point) = pi_p_index_shift_Tick.value
+    open C_TickCount(p_count_shift_Tick.point) = pi_p_count_shift_Tick.value
+end
+
+# Cross multiplication avoids divisions and score rounding. At t=1 both
+# sketches coincide, so the numerator and denominator vanish (score zero).
+verifier q_score $= F^m
+sumcheck 0 [p_score_total,p_score_time,p_score_tick,p_score_slack] lambda e: eq(q_score,e)*(threshold*MinTotal(e)*(Time(e)-1)-(MinTick(e)*Time(e)-MinTotal(e))*(MinTick(e)*Time(e)-MinTotal(e))-ScoreSlack(e))
+open C_MinTotal(p_score_total.point) = pi_p_score_total.value
+open C_Time(p_score_time.point) = pi_p_score_time.value
+open C_MinTick(p_score_tick.point) = pi_p_score_tick.value
+open C_ScoreSlack(p_score_slack.point) = pi_p_score_slack.value

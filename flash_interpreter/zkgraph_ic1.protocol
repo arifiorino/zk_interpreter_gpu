@@ -1,0 +1,478 @@
+# Full IC1 on the unique-key, valid-reference SNB graph schema (see ZK_SUMCHECK.md).
+# Exact undirected distances up to three, encoded first-name equality, complete ordered top 20,
+# all returned profile fields and COMPLETE duplicate-preserving email/language/study/work lists.
+# Strings/dates retain zkGraph numeric encodings; City/Country and organisation types are checked.
+# Column-major source tables: P=8 profile fields, E=[a,b], L=[person,city],
+# B=[place,name,type,0], O=[organisation,type,name,0], OL=[organisation,place].
+# T is the tagged UNION ALL of the four raw relation tables: [person,kind,item,year].
+# T kinds: 0=email, 1=language, 2=study, 3=work, 4=padding. No prejoined output is trusted.
+# R contains ALL qualifying persons; only its top 20 are public. Q contains their full collections.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier p = public_uint("p")
+verifier o = public_uint("o")
+verifier h = public_uint("h")
+verifier query_id = public_uint("query_id")
+verifier query_first_name = public_uint("query_first_name")
+verifier result_count = public_uint("result_count")
+verifier collection_count = public_uint("collection_count")
+verifier padding_id = 18446744073709551615
+verifier radix = pow2(64)
+verifier radix2 = pow2(128)
+verifier sentinel = pow2(136)-1
+verifier assert(0 <= n < 59 and 0 <= m < 62 and 0 <= p < 61 and 0 <= o < 61 and 0 <= h < 60)
+verifier assert(query_id < padding_id and result_count <= 20 and result_count <= (1 << n))
+verifier assert(collection_count <= (1 << h) and collection_count <= 65536)
+verifier assert(pow2(137) < field_modulus())
+verifier e0 = bit_point(0,1)
+verifier e1 = bit_point(1,1)
+verifier b0 = bit_point(0,2)
+verifier b1 = bit_point(1,2)
+verifier b2 = bit_point(2,2)
+verifier b3 = bit_point(3,2)
+verifier a0 = bit_point(0,3)
+verifier a1 = bit_point(1,3)
+verifier a2 = bit_point(2,3)
+verifier a3 = bit_point(3,3)
+verifier a4 = bit_point(4,3)
+verifier a5 = bit_point(5,3)
+verifier a6 = bit_point(6,3)
+verifier a7 = bit_point(7,3)
+verifier c0 = bit_point(0,4)
+verifier c1 = bit_point(1,4)
+verifier c2 = bit_point(2,4)
+verifier c3 = bit_point(3,4)
+verifier c4 = bit_point(4,4)
+verifier c5 = bit_point(5,4)
+verifier c6 = bit_point(6,4)
+verifier c7 = bit_point(7,4)
+verifier c8 = bit_point(8,4)
+verifier c9 = bit_point(9,4)
+verifier c10 = bit_point(10,4)
+verifier c11 = bit_point(11,4)
+verifier c12 = bit_point(12,4)
+verifier c13 = bit_point(13,4)
+verifier c14 = bit_point(14,4)
+verifier c15 = bit_point(15,4)
+
+prover P = input("P", [3,n], "u64")
+prover A = input("A", [n], "binary")
+prover PGap = input("PGap", [n], "u64")
+prover L = input("L", [1,n], "u64")
+prover CName = input("CName", [n], "u64")
+prover B = input("B", [2,p], "u64")
+prover BA = input("BA", [p], "binary")
+prover BGap = input("BGap", [p], "u64")
+prover O = input("O", [2,o], "u64")
+prover OA = input("OA", [o], "binary")
+prover OGap = input("OGap", [o], "u64")
+prover OL = input("OL", [1,o], "u64")
+prover OName = input("OName", [o], "u64")
+prover HB = input("HB", [p], "u64")
+prover E = input("E", [1,m], "u64")
+prover EdgeInv = input("EdgeInv", [m], "field")
+prover D = input("D", [n], "u64")
+prover Root = input("Root", [n], "binary")
+prover RootInv = input("RootInv", [n], "field")
+prover DInv = input("DInv", [n], "field")
+prover Far = input("Far", [n], "binary")
+prover FarInv = input("FarInv", [n], "field")
+prover Pred = input("Pred", [n], "u64")
+prover PD = input("PD", [n], "u64")
+prover J = input("J", [1,m], "u64")
+prover HJ = input("HJ", [n], "u64")
+prover HP = input("HP", [n], "u64")
+prover HF = input("HF", [m], "u64")
+prover HR = input("HR", [m], "u64")
+prover NameMatch = input("NameMatch", [n], "binary")
+prover NameInv = input("NameInv", [n], "field")
+prover Candidate = input("Candidate", [n], "binary")
+prover R = input("R", [4,n], "u64")
+prover RActive = input("RActive", [n], "binary")
+prover Top = input("Top", [n], "binary")
+prover RGap = input("RGap", [n], "field")
+prover Selected = input("Selected", [n], "binary")
+prover T = input("T", [2,h], "u64")
+prover N = input("N", [2,h], "u64")
+prover TInv = input("TInv", [h], "field")
+prover IsOrg = input("IsOrg", [h], "binary")
+prover HT = input("HT", [n], "u64")
+prover HO = input("HO", [o], "u64")
+prover Q = input("Q", [3,h], "u64")
+prover QActive = input("QActive", [h], "binary")
+prover EdgeGap = 1+contract(J,e0)-contract(J,e1)
+prover ReverseGap = 2-EdgeGap
+commit C_P P
+commit C_A A
+commit C_PGap PGap
+commit C_L L
+commit C_CName CName
+commit C_B B
+commit C_BA BA
+commit C_BGap BGap
+commit C_O O
+commit C_OA OA
+commit C_OGap OGap
+commit C_OL OL
+commit C_OName OName
+commit C_HB HB
+commit C_E E
+commit C_EdgeInv EdgeInv
+commit C_D D
+commit C_Root Root
+commit C_RootInv RootInv
+commit C_DInv DInv
+commit C_Far Far
+commit C_FarInv FarInv
+commit C_Pred Pred
+commit C_PD PD
+commit C_J J
+commit C_HJ HJ
+commit C_HP HP
+commit C_HF HF
+commit C_HR HR
+commit C_NameMatch NameMatch
+commit C_NameInv NameInv
+commit C_Candidate Candidate
+commit C_R R
+commit C_RActive RActive
+commit C_Top Top
+commit C_RGap RGap
+commit C_Selected Selected
+commit C_T T
+commit C_N N
+commit C_TInv TInv
+commit C_IsOrg IsOrg
+commit C_HT HT
+commit C_HO HO
+commit C_Q Q
+commit C_QActive QActive
+commit C_EdgeGap EdgeGap
+verifier C_EdgeOne = commit_public(ones([m]))
+verifier C_ReverseGap = 2*C_EdgeOne-C_EdgeGap
+
+# Unique entity IDs and sorted inactive ID suffixes. Aligned location tables cover every entity exactly once.
+# Inactive source payloads are unused; their IDs/activity/type markers determine exclusion.
+verifier range_check([contract(P,a0),PGap], [64,64], 8)
+prover Next_P = next(contract(P,a0),padding_id)
+verifier q_person $= F^n
+verifier person_mix_1 $= F
+verifier person_mix_2 $= F
+verifier person_mix_3 $= F
+sumcheck 0 [p_person_0,p_person_1,p_person_2,p_person_3,p_person_4] lambda i: eq(q_person,i)*(A(i)*(1-A(i))+person_mix_1*((1-A(i))*(P(a0,i)-padding_id))+person_mix_2*(Next_P(i)-P(a0,i)-A(i)-PGap(i))+person_mix_3*(L(e0,i)-P(a0,i)))
+open C_A(p_person_0.point) = checked_p_person_0
+open C_P(p_person_1.point) = checked_p_person_1
+open C_PGap(p_person_3.point) = checked_p_person_3
+open C_L(p_person_4.point) = checked_p_person_4
+sumcheck p_person_2.value-last_eq(p_person_2.point)*padding_id [p_person_shift_0] lambda i: shift_eq(p_person_2.point,i)*P(a0,i)
+open C_P(p_person_shift_0.point) = checked_p_person_shift_0
+verifier range_check([contract(B,b0),BGap], [64,64], 8)
+prover Next_B = next(contract(B,b0),padding_id)
+verifier q_place $= F^p
+verifier place_mix_1 $= F
+verifier place_mix_2 $= F
+verifier place_mix_3 $= F
+verifier place_mix_4 $= F
+sumcheck 0 [p_place_0,p_place_1,p_place_2,p_place_3,p_place_4] lambda i: eq(q_place,i)*(BA(i)*(1-BA(i))+place_mix_1*((1-BA(i))*(B(b0,i)-padding_id))+place_mix_2*(Next_B(i)-B(b0,i)-BA(i)-BGap(i))+place_mix_3*(BA(i)*B(b2,i)*(B(b2,i)-1)*(B(b2,i)-2))+place_mix_4*((1-BA(i))*(B(b2,i)-3)))
+open C_BA(p_place_0.point) = checked_p_place_0
+open C_B(p_place_1.point) = checked_p_place_1
+open C_BGap(p_place_3.point) = checked_p_place_3
+open C_B(p_place_4.point) = checked_p_place_4
+sumcheck p_place_2.value-last_eq(p_place_2.point)*padding_id [p_place_shift_0] lambda i: shift_eq(p_place_2.point,i)*B(b0,i)
+open C_B(p_place_shift_0.point) = checked_p_place_shift_0
+verifier range_check([contract(O,b0),OGap], [64,64], 8)
+prover Next_O = next(contract(O,b0),padding_id)
+verifier q_org $= F^o
+verifier org_mix_1 $= F
+verifier org_mix_2 $= F
+verifier org_mix_3 $= F
+verifier org_mix_4 $= F
+verifier org_mix_5 $= F
+sumcheck 0 [p_org_0,p_org_1,p_org_2,p_org_3,p_org_4,p_org_5] lambda i: eq(q_org,i)*(OA(i)*(1-OA(i))+org_mix_1*((1-OA(i))*(O(b0,i)-padding_id))+org_mix_2*(Next_O(i)-O(b0,i)-OA(i)-OGap(i))+org_mix_3*(OL(e0,i)-O(b0,i))+org_mix_4*(OA(i)*O(b1,i)*(O(b1,i)-1))+org_mix_5*((1-OA(i))*(O(b1,i)-2)))
+open C_OA(p_org_0.point) = checked_p_org_0
+open C_O(p_org_1.point) = checked_p_org_1
+open C_OGap(p_org_3.point) = checked_p_org_3
+open C_OL(p_org_4.point) = checked_p_org_4
+open C_O(p_org_5.point) = checked_p_org_5
+sumcheck p_org_2.value-last_eq(p_org_2.point)*padding_id [p_org_shift_0] lambda i: shift_eq(p_org_2.point,i)*O(b0,i)
+open C_O(p_org_shift_0.point) = checked_p_org_shift_0
+
+# Every person has a City; every university a City and every company a Country. Bind both location names.
+verifier place_beta $= F
+verifier place_name_mix $= F
+verifier place_type_mix $= F
+verifier place_active_mix $= F
+fractional_sumcheck [p_locations_0,p_locations_1,p_locations_2,p_locations_3,p_locations_4,p_locations_5,p_locations_6,p_locations_7,p_locations_8,p_locations_9,p_locations_10,p_locations_11] [n,o,p] [lambda i: A(i),lambda i: OA(i),lambda i: -HB(i)] [lambda i: place_beta-L(e1,i)-place_name_mix*CName(i)-place_active_mix,lambda i: place_beta-OL(e1,i)-place_name_mix*OName(i)-place_type_mix*O(b1,i)-place_active_mix,lambda i: place_beta-B(b0,i)-place_name_mix*B(b1,i)-place_type_mix*B(b2,i)-place_active_mix*BA(i)]
+open C_A(p_locations_0.point) = checked_p_locations_0
+open C_L(p_locations_1.point) = checked_p_locations_1
+open C_CName(p_locations_2.point) = checked_p_locations_2
+open C_OA(p_locations_3.point) = checked_p_locations_3
+open C_OL(p_locations_4.point) = checked_p_locations_4
+open C_OName(p_locations_5.point) = checked_p_locations_5
+open C_O(p_locations_6.point) = checked_p_locations_6
+open C_HB(p_locations_7.point) = checked_p_locations_7
+open C_B(p_locations_8.point) = checked_p_locations_8
+open C_B(p_locations_9.point) = checked_p_locations_9
+open C_B(p_locations_10.point) = checked_p_locations_10
+open C_BA(p_locations_11.point) = checked_p_locations_11
+
+# Exact root and capped distances. Label 4 means farther than three hops or disconnected.
+verifier labels_mix_1 $= F
+verifier labels_mix_2 $= F
+verifier labels_mix_3 $= F
+verifier labels_mix_4 $= F
+verifier labels_mix_5 $= F
+verifier labels_mix_6 $= F
+verifier labels_mix_7 $= F
+verifier labels_mix_8 $= F
+verifier labels_mix_9 $= F
+verifier labels_mix_10 $= F
+verifier labels_mix_11 $= F
+sumcheck 0 [p_labels_0,p_labels_1,p_labels_2,p_labels_3,p_labels_4,p_labels_5,p_labels_6,p_labels_7,p_labels_8,p_labels_9,p_labels_10,p_labels_11,p_labels_12] lambda i: eq(q_person,i)*((P(a0,i)-query_id)*Root(i)+labels_mix_1*((P(a0,i)-query_id)*RootInv(i)+Root(i)-1)+labels_mix_2*(D(i)*Root(i))+labels_mix_3*(D(i)*DInv(i)+Root(i)-1)+labels_mix_4*(D(i)*(D(i)-1)*(D(i)-2)*(D(i)-3)*(D(i)-4))+labels_mix_5*((1-A(i))*(D(i)-4))+labels_mix_6*((D(i)-4)*Far(i))+labels_mix_7*((D(i)-4)*FarInv(i)+Far(i)-1)+labels_mix_8*((1-Root(i)-Far(i))*(D(i)-PD(i)-1))+labels_mix_9*((P(a1,i)-query_first_name)*NameMatch(i))+labels_mix_10*((P(a1,i)-query_first_name)*NameInv(i)+NameMatch(i)-1)+labels_mix_11*(Candidate(i)-A(i)*NameMatch(i)*(1-Root(i)-Far(i))))
+open C_P(p_labels_0.point) = checked_p_labels_0
+open C_Root(p_labels_1.point) = checked_p_labels_1
+open C_RootInv(p_labels_2.point) = checked_p_labels_2
+open C_D(p_labels_3.point) = checked_p_labels_3
+open C_DInv(p_labels_4.point) = checked_p_labels_4
+open C_A(p_labels_5.point) = checked_p_labels_5
+open C_Far(p_labels_6.point) = checked_p_labels_6
+open C_FarInv(p_labels_7.point) = checked_p_labels_7
+open C_PD(p_labels_8.point) = checked_p_labels_8
+open C_P(p_labels_9.point) = checked_p_labels_9
+open C_NameMatch(p_labels_10.point) = checked_p_labels_10
+open C_NameInv(p_labels_11.point) = checked_p_labels_11
+open C_Candidate(p_labels_12.point) = checked_p_labels_12
+sumcheck 1 [p_root_count_0] lambda i: Root(i)
+open C_Root(p_root_count_0.point) = checked_p_root_count_0
+
+# Authenticate both endpoint labels and prevent padding from becoming a bridge.
+verifier edge_beta $= F
+verifier edge_distance_mix $= F
+fractional_sumcheck [p_edge_labels_0,p_edge_labels_1,p_edge_labels_2,p_edge_labels_3,p_edge_labels_4,p_edge_labels_5,p_edge_labels_6] [m,m,n] [lambda i: 1,lambda i: 1,lambda i: -HJ(i)] [lambda i: edge_beta-E(e0,i)-edge_distance_mix*J(e0,i),lambda i: edge_beta-E(e1,i)-edge_distance_mix*J(e1,i),lambda i: edge_beta-P(a0,i)-edge_distance_mix*D(i)]
+open C_E(p_edge_labels_0.point) = checked_p_edge_labels_0
+open C_J(p_edge_labels_1.point) = checked_p_edge_labels_1
+open C_E(p_edge_labels_2.point) = checked_p_edge_labels_2
+open C_J(p_edge_labels_3.point) = checked_p_edge_labels_3
+open C_HJ(p_edge_labels_4.point) = checked_p_edge_labels_4
+open C_P(p_edge_labels_5.point) = checked_p_edge_labels_5
+open C_D(p_edge_labels_6.point) = checked_p_edge_labels_6
+verifier q_edge $= F^m
+verifier edges_mix_1 $= F
+verifier edges_mix_2 $= F
+sumcheck 0 [p_edges_0,p_edges_1,p_edges_2,p_edges_3,p_edges_4,p_edges_5] lambda i: eq(q_edge,i)*((E(e0,i)-padding_id)*(1-(E(e0,i)-padding_id)*(E(e1,i)-padding_id)*EdgeInv(i))+edges_mix_1*((E(e1,i)-padding_id)*(1-(E(e0,i)-padding_id)*(E(e1,i)-padding_id)*EdgeInv(i)))+edges_mix_2*(EdgeGap(i)-1-J(e0,i)+J(e1,i)))
+open C_E(p_edges_0.point) = checked_p_edges_0
+open C_E(p_edges_1.point) = checked_p_edges_1
+open C_EdgeInv(p_edges_2.point) = checked_p_edges_2
+open C_EdgeGap(p_edges_3.point) = checked_p_edges_3
+open C_J(p_edges_4.point) = checked_p_edges_4
+open C_J(p_edges_5.point) = checked_p_edges_5
+verifier range_check([EdgeGap,ReverseGap], [8,8], 8)
+
+# Every distance 1..3 descends to an authenticated adjacent parent; both edge inequalities prove minimality.
+verifier pred_beta $= F
+verifier pred_distance_mix $= F
+fractional_sumcheck [p_predecessors_0,p_predecessors_1,p_predecessors_2,p_predecessors_3,p_predecessors_4,p_predecessors_5,p_predecessors_6] [n,n] [lambda i: 1-Root(i)-Far(i),lambda i: -HP(i)] [lambda i: pred_beta-Pred(i)-pred_distance_mix*PD(i),lambda i: pred_beta-P(a0,i)-pred_distance_mix*D(i)]
+open C_Root(p_predecessors_0.point) = checked_p_predecessors_0
+open C_Far(p_predecessors_1.point) = checked_p_predecessors_1
+open C_Pred(p_predecessors_2.point) = checked_p_predecessors_2
+open C_PD(p_predecessors_3.point) = checked_p_predecessors_3
+open C_HP(p_predecessors_4.point) = checked_p_predecessors_4
+open C_P(p_predecessors_5.point) = checked_p_predecessors_5
+open C_D(p_predecessors_6.point) = checked_p_predecessors_6
+verifier adj_beta $= F
+verifier adj_mix $= F
+fractional_sumcheck [p_adjacency_0,p_adjacency_1,p_adjacency_2,p_adjacency_3,p_adjacency_4,p_adjacency_5,p_adjacency_6,p_adjacency_7,p_adjacency_8,p_adjacency_9] [n,m,m] [lambda i: 1-Root(i)-Far(i),lambda i: -HF(i),lambda i: -HR(i)] [lambda i: adj_beta-P(a0,i)-adj_mix*Pred(i),lambda i: adj_beta-E(e0,i)-adj_mix*E(e1,i),lambda i: adj_beta-E(e1,i)-adj_mix*E(e0,i)]
+open C_Root(p_adjacency_0.point) = checked_p_adjacency_0
+open C_Far(p_adjacency_1.point) = checked_p_adjacency_1
+open C_P(p_adjacency_2.point) = checked_p_adjacency_2
+open C_Pred(p_adjacency_3.point) = checked_p_adjacency_3
+open C_HF(p_adjacency_4.point) = checked_p_adjacency_4
+open C_E(p_adjacency_5.point) = checked_p_adjacency_5
+open C_E(p_adjacency_6.point) = checked_p_adjacency_6
+open C_HR(p_adjacency_7.point) = checked_p_adjacency_7
+open C_E(p_adjacency_8.point) = checked_p_adjacency_8
+open C_E(p_adjacency_9.point) = checked_p_adjacency_9
+
+# The complete qualifying person multiset includes every profile field, distance, and city join.
+verifier q_profile $= F^3
+verifier r_profile = concat(e0,q_profile)
+verifier result_beta $= F
+verifier result_distance_mix $= F
+verifier result_city_mix $= F
+verifier result_name_mix $= F
+fractional_sumcheck [p_candidates_0,p_candidates_1,p_candidates_2,p_candidates_3,p_candidates_4,p_candidates_5,p_candidates_6,p_candidates_7,p_candidates_8,p_candidates_9] [n,n] [lambda i: Candidate(i),lambda i: -RActive(i)] [lambda i: result_beta-P(q_profile,i)-result_distance_mix*D(i)-result_city_mix*L(e1,i)-result_name_mix*CName(i),lambda i: result_beta-R(r_profile,i)-result_distance_mix*R(c8,i)-result_city_mix*R(c9,i)-result_name_mix*R(c10,i)]
+open C_Candidate(p_candidates_0.point) = checked_p_candidates_0
+open C_P(p_candidates_1.point) = checked_p_candidates_1
+open C_D(p_candidates_2.point) = checked_p_candidates_2
+open C_L(p_candidates_3.point) = checked_p_candidates_3
+open C_CName(p_candidates_4.point) = checked_p_candidates_4
+open C_RActive(p_candidates_5.point) = checked_p_candidates_5
+open C_R(p_candidates_6.point) = checked_p_candidates_6
+open C_R(p_candidates_7.point) = checked_p_candidates_7
+open C_R(p_candidates_8.point) = checked_p_candidates_8
+open C_R(p_candidates_9.point) = checked_p_candidates_9
+
+# Unsigned 136-bit keys prove (distance,last name,ID) order. Boolean prefixes prove exact LIMIT 20.
+verifier range_check([contract(R,c0),contract(R,c2),contract(R,c8),RGap], [64,64,8,136], 8)
+prover RKey = radix2*contract(R,c8)+radix*contract(R,c2)+contract(R,c0)
+prover NextRKey = next(RKey,sentinel)
+prover NextRActive = next(RActive,0)
+prover NextTop = next(Top,0)
+sumcheck result_count [p_top_count_0] lambda i: Top(i)
+open C_Top(p_top_count_0.point) = checked_p_top_count_0
+verifier q_result $= F^n
+verifier q_rrow $= F^4
+verifier padding_rrow = padding_id*(eq(q_rrow,c0)+eq(q_rrow,c2))+255*eq(q_rrow,c8)
+verifier ordering_mix_1 $= F
+verifier ordering_mix_2 $= F
+verifier ordering_mix_3 $= F
+verifier ordering_mix_4 $= F
+verifier ordering_mix_5 $= F
+verifier ordering_mix_6 $= F
+verifier ordering_mix_7 $= F
+sumcheck 0 [p_ordering_0,p_ordering_1,p_ordering_2,p_ordering_3,p_ordering_4,p_ordering_5,p_ordering_6,p_ordering_7,p_ordering_8,p_ordering_9] lambda i: eq(q_result,i)*(RActive(i)*(1-RActive(i))+ordering_mix_1*(Top(i)*(1-Top(i)))+ordering_mix_2*(NextRActive(i)*(1-RActive(i)))+ordering_mix_3*(NextTop(i)*(1-Top(i)))+ordering_mix_4*(Top(i)*(1-RActive(i)))+ordering_mix_5*((20-result_count)*(RActive(i)-Top(i)))+ordering_mix_6*((1-RActive(i))*(R(q_rrow,i)-padding_rrow))+ordering_mix_7*(NextRKey(i)-radix2*R(c8,i)-radix*R(c2,i)-R(c0,i)-RGap(i)))
+open C_RActive(p_ordering_0.point) = checked_p_ordering_0
+open C_Top(p_ordering_1.point) = checked_p_ordering_1
+open C_R(p_ordering_4.point) = checked_p_ordering_4
+open C_R(p_ordering_6.point) = checked_p_ordering_6
+open C_R(p_ordering_7.point) = checked_p_ordering_7
+open C_R(p_ordering_8.point) = checked_p_ordering_8
+open C_RGap(p_ordering_9.point) = checked_p_ordering_9
+verifier shift_active_mix $= F
+verifier shift_top_mix $= F
+sumcheck p_ordering_5.value+shift_active_mix*p_ordering_2.value+shift_top_mix*p_ordering_3.value-last_eq(p_ordering_5.point)*sentinel [p_result_shift_0,p_result_shift_1,p_result_shift_2,p_result_shift_3,p_result_shift_4] lambda i: shift_eq(p_ordering_5.point,i)*(radix2*R(c8,i)+radix*R(c2,i)+R(c0,i)+shift_active_mix*RActive(i)+shift_top_mix*Top(i))
+open C_R(p_result_shift_0.point) = checked_p_result_shift_0
+open C_R(p_result_shift_1.point) = checked_p_result_shift_1
+open C_R(p_result_shift_2.point) = checked_p_result_shift_2
+open C_RActive(p_result_shift_3.point) = checked_p_result_shift_3
+open C_Top(p_result_shift_4.point) = checked_p_result_shift_4
+
+# Selected marks exactly the returned persons in the unique source-ID dictionary.
+verifier selected_mix_1 $= F
+sumcheck 0 [p_selected_0,p_selected_1] lambda i: eq(q_person,i)*(Selected(i)*(1-Selected(i))+selected_mix_1*(Selected(i)*(1-A(i))))
+open C_Selected(p_selected_0.point) = checked_p_selected_0
+open C_A(p_selected_1.point) = checked_p_selected_1
+verifier selected_beta $= F
+fractional_sumcheck [p_selected_ids_0,p_selected_ids_1,p_selected_ids_2,p_selected_ids_3] [n,n] [lambda i: Selected(i),lambda i: -Top(i)] [lambda i: selected_beta-P(a0,i),lambda i: selected_beta-R(c0,i)]
+open C_Selected(p_selected_ids_0.point) = checked_p_selected_ids_0
+open C_P(p_selected_ids_1.point) = checked_p_selected_ids_1
+open C_Top(p_selected_ids_2.point) = checked_p_selected_ids_2
+open C_R(p_selected_ids_3.point) = checked_p_selected_ids_3
+
+# Authenticate every relation owner and its exact returned/not-returned flag, including exclusions.
+verifier owner_beta $= F
+verifier owner_selected_mix $= F
+verifier owner_active_mix $= F
+fractional_sumcheck [p_owners_0,p_owners_1,p_owners_2,p_owners_3,p_owners_4,p_owners_5,p_owners_6] [h,n] [lambda i: 1,lambda i: -HT(i)] [lambda i: owner_beta-T(b0,i)-owner_selected_mix*N(b2,i)-owner_active_mix*N(b3,i),lambda i: owner_beta-P(a0,i)-owner_selected_mix*Selected(i)-owner_active_mix*A(i)]
+open C_T(p_owners_0.point) = checked_p_owners_0
+open C_N(p_owners_1.point) = checked_p_owners_1
+open C_N(p_owners_2.point) = checked_p_owners_2
+open C_HT(p_owners_3.point) = checked_p_owners_3
+open C_P(p_owners_4.point) = checked_p_owners_4
+open C_Selected(p_owners_5.point) = checked_p_owners_5
+open C_A(p_owners_6.point) = checked_p_owners_6
+verifier q_relation $= F^h
+verifier relations_mix_1 $= F
+verifier relations_mix_2 $= F
+verifier relations_mix_3 $= F
+verifier relations_mix_4 $= F
+verifier relations_mix_5 $= F
+verifier relations_mix_6 $= F
+verifier relations_mix_7 $= F
+verifier relations_mix_8 $= F
+verifier relations_mix_9 $= F
+sumcheck 0 [p_relations_0,p_relations_1,p_relations_2,p_relations_3,p_relations_4,p_relations_5,p_relations_6,p_relations_7,p_relations_8] lambda i: eq(q_relation,i)*((T(b0,i)-padding_id)*(1-N(b3,i))+relations_mix_1*((T(b0,i)-padding_id)*TInv(i)-N(b3,i))+relations_mix_2*(N(b3,i)*T(b1,i)*(T(b1,i)-1)*(T(b1,i)-2)*(T(b1,i)-3))+relations_mix_3*((1-N(b3,i))*(T(b1,i)-4))+relations_mix_4*(IsOrg(i)*(1-IsOrg(i)))+relations_mix_5*(IsOrg(i)*(T(b1,i)-2)*(T(b1,i)-3))+relations_mix_6*((N(b3,i)-IsOrg(i))*T(b1,i)*(T(b1,i)-1))+relations_mix_7*((N(b3,i)-IsOrg(i))*(N(b0,i)-T(b2,i)))+relations_mix_8*((N(b3,i)-IsOrg(i))*T(b3,i))+relations_mix_9*((N(b3,i)-IsOrg(i))*N(b1,i)))
+open C_T(p_relations_0.point) = checked_p_relations_0
+open C_N(p_relations_1.point) = checked_p_relations_1
+open C_TInv(p_relations_2.point) = checked_p_relations_2
+open C_T(p_relations_3.point) = checked_p_relations_3
+open C_IsOrg(p_relations_4.point) = checked_p_relations_4
+open C_N(p_relations_5.point) = checked_p_relations_5
+open C_T(p_relations_6.point) = checked_p_relations_6
+open C_T(p_relations_7.point) = checked_p_relations_7
+open C_N(p_relations_8.point) = checked_p_relations_8
+
+# Study/work join to the correct organisation type and its fully authenticated location name.
+verifier org_beta $= F
+verifier org_type_mix $= F
+verifier org_name_mix $= F
+verifier org_place_mix $= F
+fractional_sumcheck [p_organisation_joins_0,p_organisation_joins_1,p_organisation_joins_2,p_organisation_joins_3,p_organisation_joins_4,p_organisation_joins_5,p_organisation_joins_6,p_organisation_joins_7,p_organisation_joins_8,p_organisation_joins_9] [h,o] [lambda i: IsOrg(i),lambda i: -HO(i)] [lambda i: org_beta-T(b2,i)-org_type_mix*(T(b1,i)-2)-org_name_mix*N(b0,i)-org_place_mix*N(b1,i),lambda i: org_beta-O(b0,i)-org_type_mix*O(b1,i)-org_name_mix*O(b2,i)-org_place_mix*OName(i)]
+open C_IsOrg(p_organisation_joins_0.point) = checked_p_organisation_joins_0
+open C_T(p_organisation_joins_1.point) = checked_p_organisation_joins_1
+open C_T(p_organisation_joins_2.point) = checked_p_organisation_joins_2
+open C_N(p_organisation_joins_3.point) = checked_p_organisation_joins_3
+open C_N(p_organisation_joins_4.point) = checked_p_organisation_joins_4
+open C_HO(p_organisation_joins_5.point) = checked_p_organisation_joins_5
+open C_O(p_organisation_joins_6.point) = checked_p_organisation_joins_6
+open C_O(p_organisation_joins_7.point) = checked_p_organisation_joins_7
+open C_O(p_organisation_joins_8.point) = checked_p_organisation_joins_8
+open C_OName(p_organisation_joins_9.point) = checked_p_organisation_joins_9
+
+# Complete collection multiset, retaining owner, relation kind, value, year, location, and multiplicity.
+verifier collection_beta $= F
+verifier collection_kind_mix $= F
+verifier collection_value_mix $= F
+verifier collection_year_mix $= F
+verifier collection_place_mix $= F
+fractional_sumcheck [p_collections_0,p_collections_1,p_collections_2,p_collections_3,p_collections_4,p_collections_5,p_collections_6,p_collections_7,p_collections_8,p_collections_9,p_collections_10,p_collections_11] [h,h] [lambda i: N(b2,i),lambda i: -QActive(i)] [lambda i: collection_beta-T(b0,i)-collection_kind_mix*T(b1,i)-collection_value_mix*N(b0,i)-collection_year_mix*T(b3,i)-collection_place_mix*N(b1,i),lambda i: collection_beta-Q(a0,i)-collection_kind_mix*Q(a1,i)-collection_value_mix*Q(a2,i)-collection_year_mix*Q(a3,i)-collection_place_mix*Q(a4,i)]
+open C_N(p_collections_0.point) = checked_p_collections_0
+open C_T(p_collections_1.point) = checked_p_collections_1
+open C_T(p_collections_2.point) = checked_p_collections_2
+open C_N(p_collections_3.point) = checked_p_collections_3
+open C_T(p_collections_4.point) = checked_p_collections_4
+open C_N(p_collections_5.point) = checked_p_collections_5
+open C_QActive(p_collections_6.point) = checked_p_collections_6
+open C_Q(p_collections_7.point) = checked_p_collections_7
+open C_Q(p_collections_8.point) = checked_p_collections_8
+open C_Q(p_collections_9.point) = checked_p_collections_9
+open C_Q(p_collections_10.point) = checked_p_collections_10
+open C_Q(p_collections_11.point) = checked_p_collections_11
+prover NextQActive = next(QActive,0)
+sumcheck collection_count [p_collection_count_0] lambda i: QActive(i)
+open C_QActive(p_collection_count_0.point) = checked_p_collection_count_0
+verifier q_collection_row $= F^3
+verifier padding_qrow = padding_id*eq(q_collection_row,a0)+4*eq(q_collection_row,a1)
+verifier collection_prefix_mix_1 $= F
+verifier collection_prefix_mix_2 $= F
+sumcheck 0 [p_collection_prefix_0,p_collection_prefix_1,p_collection_prefix_2] lambda i: eq(q_relation,i)*(QActive(i)*(1-QActive(i))+collection_prefix_mix_1*(NextQActive(i)*(1-QActive(i)))+collection_prefix_mix_2*((1-QActive(i))*(Q(q_collection_row,i)-padding_qrow)))
+open C_QActive(p_collection_prefix_0.point) = checked_p_collection_prefix_0
+open C_Q(p_collection_prefix_2.point) = checked_p_collection_prefix_2
+sumcheck p_collection_prefix_1.value [p_collection_shift_0] lambda i: shift_eq(p_collection_prefix_1.point,i)*QActive(i)
+open C_QActive(p_collection_shift_0.point) = checked_p_collection_shift_0
+
+# Publish the nine scalar query outputs. First name is fixed by the query; city ID stays private.
+verifier q_public_profile $= F^3
+for j in range(result_count):
+    verifier friend_id = public_uint(key("friend_id",j))
+    verifier last_name = public_uint(key("last_name",j))
+    verifier distance = public_uint(key("distance",j))
+    verifier birthday = public_uint(key("birthday",j))
+    verifier creation_date = public_uint(key("creation_date",j))
+    verifier gender = public_uint(key("gender",j))
+    verifier browser_used = public_uint(key("browser_used",j))
+    verifier location_ip = public_uint(key("location_ip",j))
+    verifier city_name = public_uint(key("city_name",j))
+    verifier assert(friend_id < padding_id and friend_id != query_id and 1 <= distance <= 3)
+    verifier profile_value = eq(q_public_profile,a0)*friend_id+eq(q_public_profile,a1)*query_first_name+eq(q_public_profile,a2)*last_name+eq(q_public_profile,a3)*gender+eq(q_public_profile,a4)*birthday+eq(q_public_profile,a5)*creation_date+eq(q_public_profile,a6)*location_ip+eq(q_public_profile,a7)*browser_used
+    open C_R(concat(concat(e0,q_public_profile),bit_point(j,n))) = published_profile
+    open C_R(concat(c8,bit_point(j,n))) = published_distance
+    open C_R(concat(c10,bit_point(j,n))) = published_city
+    verifier assert(published_profile == profile_value and published_distance == distance and published_city == city_name)
+end
+
+# Public flat lists group by (friend ID,kind): emails, languages, university triples, company triples.
+# The query specifies no order within a collection. Empty lists have no rows; duplicates remain rows.
+verifier q_public_collection $= F^2
+for j in range(collection_count):
+    verifier owner = public_uint(key("collection_friend_id",j))
+    verifier kind = public_uint(key("collection_kind",j))
+    verifier value = public_uint(key("collection_value",j))
+    verifier year = public_uint(key("collection_year",j))
+    verifier place = public_uint(key("collection_place",j))
+    verifier assert(owner < padding_id and kind <= 3)
+    verifier collection_value = eq(q_public_collection,b0)*owner+eq(q_public_collection,b1)*kind+eq(q_public_collection,b2)*value+eq(q_public_collection,b3)*year
+    open C_Q(concat(concat(e0,q_public_collection),bit_point(j,h))) = published_collection
+    open C_Q(concat(a4,bit_point(j,h))) = published_place
+    verifier assert(published_collection == collection_value and published_place == place)
+end

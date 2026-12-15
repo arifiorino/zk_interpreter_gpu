@@ -1,0 +1,281 @@
+# IC2: friends' messages with date <= max_date, ordered date DESC / message ID ASC, LIMIT 20.
+# Implements the query stated in ZKGraph/src/circuit/ic_2.rs, including its numeric encodings.
+# Filters BEFORE LIMIT, and authenticates the full creator/type/date tuple (see ZK_SUMCHECK.md).
+# KNOWS is undirected set membership; creator relations and messages in the result retain multiplicity.
+# Comment/post IDs occupy separate namespaces. Names use weighted character sums; dates discard time.
+# Column-major P=[id,first,last,0], E=[a,b], M=[id,type,image,date,content,0,0,0].
+# C=[message_id,type,creator,0], J=[image,date,content,friend,dateOK,qualifies,active,display].
+# R=[creator,first,last,message_id,display,date,type,0] contains ALL qualifying rows, then padding.
+# Only the first min(20, qualifying rows) are public; no additional qualifying count is published.
+verifier n = public_uint("n")
+verifier m = public_uint("m")
+verifier t = public_uint("t")
+verifier c = public_uint("c")
+verifier v = public_uint("v")
+verifier query_id = public_uint("query_id")
+verifier max_date = public_uint("max_date")
+verifier result_count = public_uint("result_count")
+verifier padding_id = 18446744073709551615
+verifier radix = pow2(64)
+verifier sentinel = pow2(128)-1
+verifier message_sentinel = 3*radix
+verifier assert(0 <= n < 61 and 0 <= m < 62 and 0 <= t < 60 and 0 <= c < 60 and 0 <= v < 63)
+verifier assert(query_id < padding_id and max_date <= padding_id and result_count <= 20 and result_count <= (1 << c))
+verifier assert(pow2(129) < field_modulus())
+verifier a0 = bit_point(0,3)
+verifier a1 = bit_point(1,3)
+verifier a2 = bit_point(2,3)
+verifier a3 = bit_point(3,3)
+verifier a4 = bit_point(4,3)
+verifier a5 = bit_point(5,3)
+verifier a6 = bit_point(6,3)
+verifier a7 = bit_point(7,3)
+verifier b0 = bit_point(0,2)
+verifier b1 = bit_point(1,2)
+verifier b2 = bit_point(2,2)
+verifier e0 = bit_point(0,1)
+verifier e1 = bit_point(1,1)
+
+prover P = input("P", [2,n], "u64")
+prover E = input("E", [1,m], "u64")
+prover M = input("M", [3,t], "u64")
+prover C = input("C", [2,c], "u64")
+prover J = input("J", [3,c], "u64")
+prover R = input("R", [3,c], "u64")
+prover S = input("S", [m], "binary")
+prover W = input("W", [m], "field")
+prover V = input("V", [v], "u64")
+prover D = input("D", [v], "u64")
+prover F = input("F", [v], "binary")
+prover FInv = input("FInv", [v], "field")
+prover VGap = input("VGap", [v], "u64")
+prover HV = input("HV", [v], "u64")
+prover MGap = input("MGap", [t], "field")
+prover HM = input("HM", [t], "u64")
+prover DateGap = input("DateGap", [c], "u64")
+prover Empty = input("Empty", [c], "binary")
+prover ContentInv = input("ContentInv", [c], "field")
+prover RActive = input("RActive", [c], "binary")
+prover Top = input("Top", [c], "binary")
+prover RGap = input("RGap", [c], "field")
+prover HP = input("HP", [n], "u64")
+commit C_P P
+commit C_E E
+commit C_M M
+commit C_C C
+commit C_J J
+commit C_R R
+commit C_S S
+commit C_W W
+commit C_V V
+commit C_D D
+commit C_F F
+commit C_FInv FInv
+commit C_VGap VGap
+commit C_HV HV
+commit C_MGap MGap
+commit C_HM HM
+commit C_DateGap DateGap
+commit C_Empty Empty
+commit C_ContentInv ContentInv
+commit C_RActive RActive
+commit C_Top Top
+commit C_RGap RGap
+commit C_HP HP
+
+# Exact incident-edge selection, including a self-loop once.
+verifier q_edges $= F^m
+verifier edge_mix $= F
+sumcheck 0 [p_ea,p_eb,p_es,p_ew] lambda i: eq(q_edges,i)*((E(e0,i)-query_id)*(E(e1,i)-query_id)*S(i)+edge_mix*((E(e0,i)-query_id)*(E(e1,i)-query_id)*W(i)+S(i)-1))
+open C_E(p_ea.point) = pi_ea.value
+open C_E(p_eb.point) = pi_eb.value
+open C_S(p_es.point) = pi_es.value
+open C_W(p_ew.point) = pi_ew.value
+
+# Strictly sorted unique dictionary IDs make a zero friend count prove non-membership.
+verifier range_check([V,VGap], [64,64], 8)
+prover NextV = next(V,radix)
+verifier q_v $= F^v
+verifier v_mix $= F
+verifier f_mix $= F
+sumcheck 0 [p_nv,p_v,p_vgap,p_d,p_f,p_finv] lambda i: eq(q_v,i)*(NextV(i)-V(i)-1-VGap(i)+v_mix*D(i)*(1-F(i))+f_mix*(D(i)*FInv(i)-F(i)))
+open C_V(p_v.point) = pi_v.value
+open C_VGap(p_vgap.point) = pi_vgap.value
+open C_D(p_d.point) = pi_d.value
+open C_F(p_f.point) = pi_f.value
+open C_FInv(p_finv.point) = pi_finv.value
+sumcheck p_nv.value-last_eq(p_nv.point)*radix [p_vshift] lambda i: shift_eq(p_nv.point,i)*V(i)
+open C_V(p_vshift.point) = pi_vshift.value
+
+# Count all selected edges at their opposite endpoint; F is the Boolean support of those counts.
+verifier friend_beta $= F
+fractional_sumcheck [p_fs,p_fa,p_fb,p_fd,p_fv] [m,v] [lambda i: S(i),lambda i: -D(i)] [lambda i: friend_beta-E(e0,i)-E(e1,i)+query_id,lambda i: friend_beta-V(i)]
+open C_S(p_fs.point) = pi_fs.value
+open C_E(p_fa.point) = pi_fa.value
+open C_E(p_fb.point) = pi_fb.value
+open C_D(p_fd.point) = pi_fd.value
+open C_V(p_fv.point) = pi_fv.value
+verifier lookup_beta $= F
+verifier lookup_mix $= F
+fractional_sumcheck [p_creator,p_isfriend,p_hv,p_vid,p_vfriend] [c,v] [lambda i: 1,lambda i: -HV(i)] [lambda i: lookup_beta-C(b2,i)-lookup_mix*J(a3,i),lambda i: lookup_beta-V(i)-lookup_mix*F(i)]
+open C_C(p_creator.point) = pi_creator.value
+open C_J(p_isfriend.point) = pi_isfriend.value
+open C_HV(p_hv.point) = pi_hv.value
+open C_V(p_vid.point) = pi_vid.value
+open C_F(p_vfriend.point) = pi_vfriend.value
+
+# Canonical typed message keys are strictly increasing. Type 2 is reserved for padding.
+# This ensures each creator edge joins to exactly one message, including comment/post ID collisions.
+verifier range_check([contract(M,a0),MGap], [64,128], 8)
+prover MessageKey = radix*contract(M,a1)+contract(M,a0)
+prover NextMessageKey = next(MessageKey,message_sentinel)
+verifier q_m $= F^t
+verifier m_type_mix $= F
+verifier m_pad_mix $= F
+verifier m_image_mix $= F
+verifier m_content_mix $= F
+sumcheck 0 [p_nm,p_mt,p_mid,p_mgap,p_mimage,p_mdate,p_mcontent] lambda i: eq(q_m,i)*(NextMessageKey(i)-radix*M(a1,i)-M(a0,i)-1-MGap(i)+m_type_mix*M(a1,i)*(M(a1,i)-1)*(M(a1,i)-2)+m_pad_mix*M(a1,i)*(M(a1,i)-1)*(M(a2,i)+m_image_mix*M(a3,i)+m_content_mix*M(a4,i)))
+open C_M(p_mt.point) = pi_mt.value
+open C_M(p_mid.point) = pi_mid.value
+open C_MGap(p_mgap.point) = pi_mgap.value
+open C_M(p_mimage.point) = pi_mimage.value
+open C_M(p_mdate.point) = pi_mdate.value
+open C_M(p_mcontent.point) = pi_mcontent.value
+sumcheck p_nm.value-last_eq(p_nm.point)*message_sentinel [p_mshift_type,p_mshift_id] lambda i: shift_eq(p_nm.point,i)*(radix*M(a1,i)+M(a0,i))
+open C_M(p_mshift_type.point) = pi_mshift_type.value
+open C_M(p_mshift_id.point) = pi_mshift_id.value
+
+# Join every creator relation to the entire typed message tuple. HM permits repeated creator rows.
+verifier message_beta $= F
+verifier message_type_mix $= F
+verifier message_image_mix $= F
+verifier message_date_mix $= F
+verifier message_content_mix $= F
+fractional_sumcheck [p_cid,p_ctype,p_jimage,p_jdate,p_jcontent,p_hm,p_mid2,p_mtype2,p_mimage2,p_mdate2,p_mcontent2] [c,t] [lambda i: 1,lambda i: -HM(i)] [lambda i: message_beta-C(b0,i)-message_type_mix*C(b1,i)-message_image_mix*J(a0,i)-message_date_mix*J(a1,i)-message_content_mix*J(a2,i),lambda i: message_beta-M(a0,i)-message_type_mix*M(a1,i)-message_image_mix*M(a2,i)-message_date_mix*M(a3,i)-message_content_mix*M(a4,i)]
+open C_C(p_cid.point) = pi_cid.value
+open C_C(p_ctype.point) = pi_ctype.value
+open C_J(p_jimage.point) = pi_jimage.value
+open C_J(p_jdate.point) = pi_jdate.value
+open C_J(p_jcontent.point) = pi_jcontent.value
+open C_HM(p_hm.point) = pi_hm.value
+open C_M(p_mid2.point) = pi_mid2.value
+open C_M(p_mtype2.point) = pi_mtype2.value
+open C_M(p_mimage2.point) = pi_mimage2.value
+open C_M(p_mdate2.point) = pi_mdate2.value
+open C_M(p_mcontent2.point) = pi_mcontent2.value
+
+# Exact date comparison: dateOK=1 iff date<=max_date, with 64-bit unsigned operands/gap.
+verifier range_check([contract(J,a1),DateGap], [64,64], 8)
+verifier q_j $= F^c
+verifier date_mix $= F
+verifier active_mix $= F
+verifier type_mix $= F
+verifier inactive_mix $= F
+verifier qualify_mix $= F
+sumcheck 0 [p_dateok,p_dgap,p_date,p_active,p_type,p_qualify,p_friend] lambda i: eq(q_j,i)*(J(a4,i)*(1-J(a4,i))+date_mix*(DateGap(i)-max_date+J(a1,i)-(1-J(a4,i))*radix)+active_mix*J(a6,i)*(1-J(a6,i))+type_mix*J(a6,i)*C(b1,i)*(C(b1,i)-1)+inactive_mix*(1-J(a6,i))*(C(b1,i)-2)+qualify_mix*(J(a5,i)-J(a6,i)*J(a3,i)*J(a4,i)))
+open C_J(p_dateok.point) = pi_dateok.value
+open C_DateGap(p_dgap.point) = pi_dgap.value
+open C_J(p_date.point) = pi_date.value
+open C_J(p_active.point) = pi_active.value
+open C_C(p_type.point) = pi_type.value
+open C_J(p_qualify.point) = pi_qualify.value
+open C_J(p_friend.point) = pi_friend.value
+
+# ZKGraph uses numeric zero for an empty content field; choose the image only in that case.
+verifier content_mix $= F
+verifier display_mix $= F
+sumcheck 0 [p_content,p_empty,p_cinv,p_display,p_image] lambda i: eq(q_j,i)*(J(a2,i)*Empty(i)+content_mix*(J(a2,i)*ContentInv(i)+Empty(i)-1)+display_mix*(J(a7,i)-J(a2,i)-Empty(i)*J(a0,i)))
+open C_J(p_content.point) = pi_content.value
+open C_Empty(p_empty.point) = pi_empty.value
+open C_ContentInv(p_cinv.point) = pi_cinv.value
+open C_J(p_display.point) = pi_display.value
+open C_J(p_image.point) = pi_image.value
+
+# Full qualifying multiset equality BEFORE truncation. No better eligible message can be omitted.
+verifier result_beta $= F
+verifier result_id_mix $= F
+verifier result_type_mix $= F
+verifier result_date_mix $= F
+verifier result_content_mix $= F
+fractional_sumcheck [p_eligible,p_source_creator,p_source_id,p_source_type,p_source_date,p_source_content,p_ra,p_rcreator,p_rid,p_rtype,p_rdate,p_rcontent] [c,c] [lambda i: J(a5,i),lambda i: -RActive(i)] [lambda i: result_beta-C(b2,i)-result_id_mix*C(b0,i)-result_type_mix*C(b1,i)-result_date_mix*J(a1,i)-result_content_mix*J(a7,i),lambda i: result_beta-R(a0,i)-result_id_mix*R(a3,i)-result_type_mix*R(a6,i)-result_date_mix*R(a5,i)-result_content_mix*R(a4,i)]
+open C_J(p_eligible.point) = pi_eligible.value
+open C_C(p_source_creator.point) = pi_source_creator.value
+open C_C(p_source_id.point) = pi_source_id.value
+open C_C(p_source_type.point) = pi_source_type.value
+open C_J(p_source_date.point) = pi_source_date.value
+open C_J(p_source_content.point) = pi_source_content.value
+open C_RActive(p_ra.point) = pi_ra.value
+open C_R(p_rcreator.point) = pi_rcreator.value
+open C_R(p_rid.point) = pi_rid.value
+open C_R(p_rtype.point) = pi_rtype.value
+open C_R(p_rdate.point) = pi_rdate.value
+open C_R(p_rcontent.point) = pi_rcontent.value
+
+# Returned profiles use the reference's tuple-membership semantics (not uniqueness of person IDs).
+verifier person_beta $= F
+verifier person_first_mix $= F
+verifier person_last_mix $= F
+fractional_sumcheck [p_top,p_person,p_first,p_last,p_hp,p_pid,p_pfirst,p_plast] [c,n] [lambda i: Top(i),lambda i: -HP(i)] [lambda i: person_beta-R(a0,i)-person_first_mix*R(a1,i)-person_last_mix*R(a2,i),lambda i: person_beta-P(b0,i)-person_first_mix*P(b1,i)-person_last_mix*P(b2,i)]
+open C_Top(p_top.point) = pi_top.value
+open C_R(p_person.point) = pi_person.value
+open C_R(p_first.point) = pi_first.value
+open C_R(p_last.point) = pi_last.value
+open C_HP(p_hp.point) = pi_hp.value
+open C_P(p_pid.point) = pi_pid.value
+open C_P(p_pfirst.point) = pi_pfirst.value
+open C_P(p_plast.point) = pi_plast.value
+
+# Bound 128-bit packed keys prove date DESC / ID ASC in ZK, allowing equal keys.
+verifier range_check([contract(R,a3),contract(R,a5),RGap], [64,64,128], 8)
+prover ResultKey = radix*(padding_id-contract(R,a5))+contract(R,a3)
+prover NextResultKey = next(ResultKey,sentinel)
+prover NextActive = next(RActive,0)
+prover NextTop = next(Top,0)
+sumcheck result_count [p_count] lambda i: Top(i)
+open C_Top(p_count.point) = pi_count.value
+verifier q_row $= F^3
+verifier padding_row = (eq(q_row,a0)+eq(q_row,a3))*padding_id+2*eq(q_row,a6)
+verifier q_r $= F^c
+verifier top_mix $= F
+verifier active_prefix_mix $= F
+verifier top_prefix_mix $= F
+verifier subset_mix $= F
+verifier limit_mix $= F
+verifier padding_mix $= F
+verifier order_mix $= F
+# Boolean prefixes, Top subset Active, and (20-result_count)*(Active-Top)=0 prove LIMIT 20 exactly.
+sumcheck 0 [p_a,p_t,p_na,p_nt,p_row,p_nkey,p_rdate3,p_rid3,p_rgap] lambda i: eq(q_r,i)*(RActive(i)*(1-RActive(i))+top_mix*Top(i)*(1-Top(i))+active_prefix_mix*NextActive(i)*(1-RActive(i))+top_prefix_mix*NextTop(i)*(1-Top(i))+subset_mix*Top(i)*(1-RActive(i))+limit_mix*(20-result_count)*(RActive(i)-Top(i))+padding_mix*(1-RActive(i))*(R(q_row,i)-padding_row)+order_mix*(NextResultKey(i)-radix*(padding_id-R(a5,i))-R(a3,i)-RGap(i)))
+open C_RActive(p_a.point) = pi_a.value
+open C_Top(p_t.point) = pi_t.value
+open C_R(p_row.point) = pi_row.value
+open C_R(p_rdate3.point) = pi_rdate3.value
+open C_R(p_rid3.point) = pi_rid3.value
+open C_RGap(p_rgap.point) = pi_rgap.value
+
+# Authenticate all three next-row witnesses against the original commitments.
+verifier z_r = p_nkey.point
+verifier shift_active_mix $= F
+verifier shift_top_mix $= F
+sumcheck p_nkey.value+shift_active_mix*p_na.value+shift_top_mix*p_nt.value-last_eq(z_r)*sentinel [p_shift_date,p_shift_id,p_shift_active,p_shift_top] lambda i: shift_eq(z_r,i)*(radix*(padding_id-R(a5,i))+R(a3,i)+shift_active_mix*RActive(i)+shift_top_mix*Top(i))
+open C_R(p_shift_date.point) = pi_shift_date.value
+open C_R(p_shift_id.point) = pi_shift_id.value
+open C_RActive(p_shift_active.point) = pi_shift_active.value
+open C_Top(p_shift_top.point) = pi_shift_top.value
+
+# Publish exactly the six query columns; message type and the remaining eligible rows stay private.
+verifier q_first $= F^2
+verifier q_last $= F^1
+for j in range(result_count):
+    verifier person_id = public_uint(key("person_id",j))
+    verifier first_name = public_uint(key("first_name",j))
+    verifier last_name = public_uint(key("last_name",j))
+    verifier message_id = public_uint(key("message_id",j))
+    verifier message_content = public_uint(key("message_content",j))
+    verifier creation_date = public_uint(key("creation_date",j))
+    verifier assert(person_id < padding_id and message_id < padding_id and creation_date <= max_date)
+    verifier first_row = eq(q_first,b0)*person_id+eq(q_first,b1)*first_name+eq(q_first,b2)*last_name+eq(q_first,bit_point(3,2))*message_id
+    verifier last_row = eq(q_last,e0)*message_content+eq(q_last,e1)*creation_date
+    open C_R(concat(concat(e0,q_first),bit_point(j,c))) = published_first
+    open C_R(concat(concat(b2,q_last),bit_point(j,c))) = published_last
+    verifier assert(published_first == first_row and published_last == last_row)
+end

@@ -1,0 +1,8 @@
+/target
+/vendor/**/Cargo.lock
+*.swp
+*.DS_Store
+*.json
+xcuserdata/
+/zkgraph_comparison/
+/zkgraph_data/

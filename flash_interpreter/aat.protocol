@@ -1,0 +1,46 @@
+verifier r = public_uint("r")
+verifier c = public_uint("c")
+verifier bits = public_uint("bits")
+verifier assert(0 <= r < 32 and 0 <= c < 32 and r + c < 63 and 0 <= bits <= 16)
+
+# H and its counts are precomputed witnesses. H is authenticated by the reductions below.
+# Coordinate groups are [users, actions]; H groups are [users, users]. No padding is used.
+# A remains packed binary with a reusable sparse index. The PCS is selected at runtime.
+# H and its fractional tree are dense in 2^(2r), so this audit is quadratic in users.
+prover A = input("A", [r, c], "binary")
+prover H = input("H", [r, r], "u16")
+prover c_H = input("c_H", [bits], "u64")
+commit C_A A
+commit C_c_H c_H
+
+# q is the initial mask; claim points are generated round by round after polynomial messages.
+# A(u) evaluates the same vector with one flattened r+c-coordinate point.
+# Binary prover: first cubic round uses differing bit pairs; then use half-size field tables.
+verifier q $= F^(r + c)
+sumcheck 0 [p_A_bit] lambda u: eq(q, u) * A(u) * (1 - A(u))
+open C_A(p_A_bit.point) = pi_A_bit.value
+
+# 0 <= H < 2^bits. The two fractional trees have 2^(2r) and 2^bits leaves.
+verifier beta_H $= F
+fractional_sumcheck [p_H, p_c_H] [2*r, bits] [lambda uv: 1, lambda i: -c_H(i)] [lambda uv: beta_H - H(uv), lambda i: beta_H - id(i)]
+open C_c_H(p_c_H.point) = pi_c_H.value
+
+# Recover the public user challenges from the H claim returned by fractional GKR.
+verifier x = head(p_H.point, r)
+verifier y = tail(p_H.point, r)
+
+# Normalize eq(x,u) * eq(y,u) = alpha * eq(z,u) for Boolean u.
+verifier alpha = eq(x, y)
+# Reject a singular transcript; retry only with a fresh transcript.
+verifier assert(alpha != 0)
+# eq_product_point returns z_i = x_i*y_i / ((1-x_i)*(1-y_i) + x_i*y_i).
+verifier z = eq_product_point(x, y)
+
+# OffDiagonalGram: the diagonal contribution is alpha*A(z,a), since A is binary.
+# One quadratic action-axis sumcheck reduces p_H to three committed A evaluations.
+# Build all three action tables together by adding equality weights at A's one positions.
+sumcheck p_H.value [p_A_x_t, p_A_y_t, p_A_z_t] lambda a: A(x, a) * A(y, a) - alpha * A(z, a)
+# These three opening proofs can be generated independently in parallel.
+open C_A(p_A_x_t.point) = pi_A_x_t.value
+open C_A(p_A_y_t.point) = pi_A_y_t.value
+open C_A(p_A_z_t.point) = pi_A_z_t.value

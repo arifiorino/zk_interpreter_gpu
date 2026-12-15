@@ -1,0 +1,22 @@
+verifier r = public_uint("r")
+verifier s = public_uint("s")
+verifier c = public_uint("c")
+verifier assert(0 <= r < 32 and 0 <= s < 32 and 0 <= c < 32)
+
+# A uses [row, inner], B uses [column, inner], and C uses [row, column].
+prover A = input("A", [r, s], "field")
+prover B = input("B", [c, s], "field")
+prover C = input("C", [r, c], "field")
+commit C_A A
+commit C_B B
+commit C_C C
+
+verifier q $= F^(r + c)
+verifier x = head(q, r)
+verifier y = tail(q, c)
+prover c_xy = C(x, y)
+# The opening publishes c_xy and verifies it against C_C.
+open C_C(q) = c_xy
+sumcheck c_xy [p_A, p_B] lambda k: A(x, k) * B(y, k)
+open C_A(p_A.point) = pi_A.value
+open C_B(p_B.point) = pi_B.value
