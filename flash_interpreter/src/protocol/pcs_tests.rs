@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-const MUL: &str = include_str!("../../mul.protocol");
+const MUL: &str = include_str!("../../legacy/mul.protocol");
 static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(0);
 
 struct Directory(PathBuf);

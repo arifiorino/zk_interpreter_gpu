@@ -1085,7 +1085,7 @@ mod phase_timing_tests {
     #[test]
     fn batched_opening_phase_includes_proving_and_checking_once() {
         rayon::ThreadPoolBuilder::new().num_threads(2).build().unwrap().install(|| {
-            let report = run(include_str!("../mul.protocol"),
+            let report = run(include_str!("../legacy/mul.protocol"),
                 json!({"n":2,"A":[1,2,3,4],"B":[2,3,4,5],"C":[2,6,12,20]}),
                 &mut StdRng::seed_from_u64(613), |_, _| {}).unwrap();
             assert_eq!(report.openings, 3);

@@ -2038,7 +2038,7 @@ mod mul_protocol_tests {
     use rand::{SeedableRng, rngs::StdRng};
     use serde_json::{Value, json};
 
-    const MUL: &str = include_str!("../mul.protocol");
+    const MUL: &str = include_str!("../legacy/mul.protocol");
 
     fn inputs() -> Value {
         json!({"n": 2, "A": [1, -2, 0, 4], "B": [5, 6, 7, -8], "C": [5, -12, 0, -32]})
@@ -3150,7 +3150,7 @@ mod generated_inputs_tests {
             assert_eq!(c.len(), a.len());
             assert_eq!(c, a.iter().zip(&b).map(|(a, b)| a * b).collect::<Vec<_>>());
             assert!(a.iter().chain(&b).all(|&value| value < 256));
-            let report = prove(include_str!("../mul.protocol"), data);
+            let report = prove(include_str!("../legacy/mul.protocol"), data);
             assert_eq!(report.commitments, 3);
             assert_eq!(report.openings, 3);
             assert_eq!(report.rounds, n);
@@ -5403,7 +5403,7 @@ mod zk_tests {
 
     #[test]
     fn hidden_scalar_aliases_and_assertions_stay_committed_and_coefficients_fail_closed() {
-        let source = include_str!("../mul.protocol");
+        let source = include_str!("../legacy/mul.protocol");
         let input = serde_json::to_value(generate_data::mul(2, &mut StdRng::seed_from_u64(9)).unwrap()).unwrap();
         let run = |source: &str| protocol::run(source, input.clone(), &mut StdRng::seed_from_u64(5), |_,_| {});
         let alias = source.replace("open C_C(q) = c_q",
@@ -5598,7 +5598,7 @@ mod zk_tests {
     fn ordinary_and_fractional_protocols_verify_in_both_modes_and_reject_bad_witnesses() {
         let fractional = "prover X = input(\"X\", [1], \"field\")\nprover Y = input(\"Y\", [1], \"field\")\ncommit C_X X\ncommit C_Y Y\nfractional_sumcheck [p_X,p_Y] [1,1] [lambda i: X(i),lambda i: -Y(i)] [lambda i: 1,lambda i: 1]\nopen C_X(p_X.point) = pi_X.value\nopen C_Y(p_Y.point) = pi_Y.value";
         for (source, mut input, output) in [
-            (include_str!("../mul.protocol"), serde_json::to_value(generate_data::mul(2, &mut StdRng::seed_from_u64(9)).unwrap()).unwrap(), "C"),
+            (include_str!("../legacy/mul.protocol"), serde_json::to_value(generate_data::mul(2, &mut StdRng::seed_from_u64(9)).unwrap()).unwrap(), "C"),
             (include_str!("../matmul.protocol"), serde_json::to_value(generate_data::matmul(1, 2, 1, &mut StdRng::seed_from_u64(9)).unwrap()).unwrap(), "C"),
             (fractional, json!({"X":[2,3],"Y":[1,4]}), "Y"),
         ] {

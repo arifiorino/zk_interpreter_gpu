@@ -1,4 +1,6 @@
+# Pointwise products over the selected backend's field. Only C[0] is public.
 verifier n = public_uint("n")
+verifier first = public_uint("first")
 verifier assert(0 <= n < 32)
 
 prover A = input("A", [n], "field")
@@ -9,8 +11,10 @@ commit C_B B
 commit C_C C
 
 verifier q $= F^n
-prover c_q = C(q)
-open C_C(q) = c_q
-sumcheck c_q [p_A, p_B] lambda i: eq(q, i) * A(i) * B(i)
-open C_A(p_A.point) = pi_A.value
-open C_B(p_B.point) = pi_B.value
+sumcheck 0 [p_A,p_B,p_C] lambda i: eq(q,i) * (A(i) * B(i) - C(i))
+open C_A(p_A.point) = checked_A.value
+open C_B(p_B.point) = checked_B.value
+open C_C(p_C.point) = checked_C.value
+
+open C_C(bit_point(0,n)) = first_open
+verifier assert(first_open == first)

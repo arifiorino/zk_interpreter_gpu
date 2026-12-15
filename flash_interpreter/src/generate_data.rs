@@ -3929,9 +3929,11 @@ pub(crate) fn mul(n: usize, rng: &mut StdRng) -> Result<Document, String> {
     for value in a.iter_mut().chain(&mut b) {
         *value = rng.gen_range(0..256);
     }
-    let product = a.iter().zip(&b).map(|(&a, &b)| a * b).collect();
+    let product: Vec<u32> = a.iter().zip(&b).map(|(&a, &b)| a * b).collect();
+    let first = u64::from(product[0]);
     Ok(document([
         ("n", Data::Uint(n as u64)),
+        ("first", Data::Uint(first)),
         ("A", Data::U32(a)),
         ("B", Data::U32(b)),
         ("C", Data::U32(product)),

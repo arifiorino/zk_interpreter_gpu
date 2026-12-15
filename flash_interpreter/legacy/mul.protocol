@@ -1,0 +1,16 @@
+verifier n = public_uint("n")
+verifier assert(0 <= n < 32)
+
+prover A = input("A", [n], "field")
+prover B = input("B", [n], "field")
+prover C = input("C", [n], "field")
+commit C_A A
+commit C_B B
+commit C_C C
+
+verifier q $= F^n
+prover c_q = C(q)
+open C_C(q) = c_q
+sumcheck c_q [p_A, p_B] lambda i: eq(q, i) * A(i) * B(i)
+open C_A(p_A.point) = pi_A.value
+open C_B(p_B.point) = pi_B.value
