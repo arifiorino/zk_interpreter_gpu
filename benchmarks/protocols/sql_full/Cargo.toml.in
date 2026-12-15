@@ -1,0 +1,21 @@
+[package]
+name = "sql-multiply"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sql"
+path = "bench.rs"
+
+[dependencies]
+proof-of-sql = { path = "@SOURCE@/crates/proof-of-sql", default-features = false, features = ["perf", "hyperkzg_proof", "test"] }
+nova-snark = { version = "0.41.0", default-features = false, features = ["blitzar"] }
+blitzar = "=4.4.2"
+blitzar-sys = "=1.109.0"
+indexmap = "2.8"
+sqlparser = { version = "0.45.0", features = ["serde"] }
+
+[patch.crates-io]
+blitzar-sys = { path = "blitzar-sys" }
+sqlparser = { git = "https://github.com/tlovell-sxt/datafusion-sqlparser-rs.git", rev = "a828cbea22cf19bb6b4596f902bdd6f4d14a00b8" }

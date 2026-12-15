@@ -1,0 +1,59 @@
+Two warmups, nine trials per size. Timings use synchronized wall clock.
+2026-12-11T23:48:05.468731+00:00 before flash
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 0 %, 1785 MHz, 93.56 W
+FlashProve 2^10 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^11 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^12 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^13 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^14 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^15 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^16 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^17 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^18 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^19 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^20 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^21 passed transcript and sum checks, plus a CPU endpoint check
+FlashProve 2^22 passed transcript and sum checks, plus a CPU endpoint check
+2026-12-11T23:48:06.850864+00:00 after flash
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 0 %, 1785 MHz, 93.31 W
+2026-12-11T23:48:06.868344+00:00 before tensor
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 0 %, 1785 MHz, 93.31 W
+tensor: verified log2_n=10
+tensor: verified log2_n=11
+tensor: verified log2_n=12
+tensor: verified log2_n=13
+tensor: verified log2_n=14
+tensor: verified log2_n=15
+tensor: verified log2_n=16
+tensor: verified log2_n=17
+tensor: verified log2_n=18
+tensor: verified log2_n=19
+tensor: verified log2_n=20
+tensor: verified log2_n=21
+tensor: verified log2_n=22
+2026-12-11T23:48:10.681381+00:00 after tensor
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 0 %, 1785 MHz, 90.92 W
+2026-12-11T23:48:10.698610+00:00 before blitzar
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 0 %, 1785 MHz, 90.92 W
+Blitzar Scalar255 GPU: verified 2^10
+Blitzar Scalar255 GPU: verified 2^11
+Blitzar Scalar255 GPU: verified 2^12
+Blitzar Scalar255 GPU: verified 2^13
+Blitzar Scalar255 GPU: verified 2^14
+Blitzar Scalar255 GPU: verified 2^15
+Blitzar Scalar255 GPU: verified 2^16
+Blitzar Scalar255 GPU: verified 2^17
+Blitzar Scalar255 GPU: verified 2^18
+Blitzar Scalar255 GPU: verified 2^19
+Blitzar Scalar255 GPU: verified 2^20
+Blitzar Scalar255 GPU: verified 2^21
+Blitzar Scalar255 GPU: verified 2^22
+2026-12-11T23:48:18.800423+00:00 after blitzar
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]
+NVIDIA H100 NVL, 580.196.11, 95830 MiB, 41479 MiB, 74 %, 1785 MHz, 108.12 W
+Elapsed 13.35 s including setup and verification

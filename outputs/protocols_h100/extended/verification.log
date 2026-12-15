@@ -1,0 +1,670 @@
+[halo_cpu-20.tQkpbK] verified
+halo_cpu k=20 setting up 2^21 rows
+halo_cpu k=20 setup 536.724s
+halo_cpu k=20 rep=0 verified 1856 bytes proof 64373.097 ms, quotient 882.949 ms
+halo_cpu k=20 rep=1 verified 1856 bytes proof 64379.409 ms, quotient 878.599 ms
+halo_cpu k=20 rep=2 verified 1856 bytes proof 64613.773 ms, quotient 937.292 ms
+halo_cpu k=20 rep=3 verified 1856 bytes proof 64493.815 ms, quotient 919.762 ms
+
+[flash-23.7lfmij27] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^23 rejected wrong public output
+FlashProve 2^23 rejected tampered proof
+FlashProve proof 2^23 rep 0 verified 478968 bytes, 814.483739 ms, encoding 2^25
+FlashProve proof 2^23 rep 1 verified 477144 bytes, 558.616847 ms, encoding 2^25
+FlashProve proof 2^23 rep 2 verified 478032 bytes, 559.291448 ms, encoding 2^25
+FlashProve proof 2^23 rep 3 verified 476056 bytes, 559.210513 ms, encoding 2^25
+FlashProve proof 2^23 rep 4 verified 477784 bytes, 561.117411 ms, encoding 2^25
+FlashProve proof 2^23 rep 5 verified 475664 bytes, 577.567867 ms, encoding 2^25
+FlashProve proof 2^23 rep 6 verified 478352 bytes, 564.693297 ms, encoding 2^25
+FlashProve proof 2^23 rep 7 verified 474896 bytes, 567.694781 ms, encoding 2^25
+FlashProve 2^23 process CUDA pool high water 3522 MiB used, 3552 MiB reserved
+
+[tensor-23.kxltttto] verified
+GPU NVIDIA H100 NVL, 21999 MiB free
+tensor 2^23 workspace 5157.21 MiB, 21999.44 MiB free
+window,tensor,23,0,1797037981462335,1797037981865213
+tensor 2^23 rep 0 verified 13003840 bytes 402.876131 ms
+tensor 2^23 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,23,1,1797037982922855,1797037983317522
+tensor 2^23 rep 1 verified 13003840 bytes 394.666192 ms
+window,tensor,23,2,1797037983849003,1797037984246618
+tensor 2^23 rep 2 verified 13003840 bytes 397.615235 ms
+window,tensor,23,3,1797037984779728,1797037985175384
+tensor 2^23 rep 3 verified 13003840 bytes 395.655233 ms
+window,tensor,23,4,1797037985707855,1797037986104095
+tensor 2^23 rep 4 verified 13003840 bytes 396.239720 ms
+window,tensor,23,5,1797037986634822,1797037987030815
+tensor 2^23 rep 5 verified 13003840 bytes 395.992377 ms
+window,tensor,23,6,1797037987561792,1797037987957752
+tensor 2^23 rep 6 verified 13003840 bytes 395.959517 ms
+window,tensor,23,7,1797037988489113,1797037988886346
+tensor 2^23 rep 7 verified 13003840 bytes 397.232724 ms
+
+[flash-24.kii1jdhu] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^24 rejected wrong public output
+FlashProve 2^24 rejected tampered proof
+FlashProve proof 2^24 rep 0 verified 495920 bytes, 1156.870000 ms, encoding 2^26
+FlashProve proof 2^24 rep 1 verified 496304 bytes, 695.790587 ms, encoding 2^26
+FlashProve proof 2^24 rep 2 verified 496248 bytes, 699.995957 ms, encoding 2^26
+FlashProve proof 2^24 rep 3 verified 495928 bytes, 696.284252 ms, encoding 2^26
+FlashProve proof 2^24 rep 4 verified 496304 bytes, 697.436380 ms, encoding 2^26
+FlashProve proof 2^24 rep 5 verified 495224 bytes, 696.438952 ms, encoding 2^26
+FlashProve proof 2^24 rep 6 verified 494960 bytes, 695.436627 ms, encoding 2^26
+FlashProve proof 2^24 rep 7 verified 496792 bytes, 695.859971 ms, encoding 2^26
+FlashProve 2^24 process CUDA pool high water 7044 MiB used, 7072 MiB reserved
+
+[tensor-24.q93uo8aa] verified
+GPU NVIDIA H100 NVL, 21999 MiB free
+tensor 2^24 workspace 10027.25 MiB, 21999.44 MiB free
+window,tensor,24,0,1797037997775954,1797037998578809
+tensor 2^24 rep 0 verified 19295424 bytes 802.853293 ms
+tensor 2^24 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,24,1,1797038000176345,1797038000949454
+tensor 2^24 rep 1 verified 19295424 bytes 773.109215 ms
+window,tensor,24,2,1797038001633590,1797038002405220
+tensor 2^24 rep 2 verified 19295424 bytes 771.630050 ms
+window,tensor,24,3,1797038003088622,1797038003861201
+tensor 2^24 rep 3 verified 19295424 bytes 772.578558 ms
+window,tensor,24,4,1797038004546368,1797038005319347
+tensor 2^24 rep 4 verified 19295424 bytes 772.978686 ms
+window,tensor,24,5,1797038006003686,1797038006777318
+tensor 2^24 rep 5 verified 19295424 bytes 773.631942 ms
+window,tensor,24,6,1797038007461158,1797038008235239
+tensor 2^24 rep 6 verified 19295424 bytes 774.081040 ms
+window,tensor,24,7,1797038008919813,1797038009693334
+tensor 2^24 rep 7 verified 19295424 bytes 773.520385 ms
+
+[flash-25.jg3wes4l] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^25 rejected wrong public output
+FlashProve 2^25 rejected tampered proof
+FlashProve proof 2^25 rep 0 verified 520624 bytes, 1950.541452 ms, encoding 2^27
+FlashProve proof 2^25 rep 1 verified 521680 bytes, 997.577655 ms, encoding 2^27
+FlashProve proof 2^25 rep 2 verified 521040 bytes, 1003.029201 ms, encoding 2^27
+FlashProve proof 2^25 rep 3 verified 523544 bytes, 1050.193948 ms, encoding 2^27
+FlashProve proof 2^25 rep 4 verified 524536 bytes, 1045.697423 ms, encoding 2^27
+FlashProve proof 2^25 rep 5 verified 524440 bytes, 991.311566 ms, encoding 2^27
+FlashProve proof 2^25 rep 6 verified 522104 bytes, 991.261402 ms, encoding 2^27
+FlashProve proof 2^25 rep 7 verified 523128 bytes, 991.304468 ms, encoding 2^27
+FlashProve 2^25 process CUDA pool high water 14088 MiB used, 14112 MiB reserved
+
+[sql_first-23.gmzl66ht] verified
+SQL LIMIT 1 2^23 setup took 20.330s
+window,sql_first,23,0,1797038023590260,1797038037737305
+SQL LIMIT 1 2^23 rejected wrong first product
+SQL LIMIT 1 2^23 rep 0 verified query result with 1 public values, proof 14147.044560 ms
+window,sql_first,23,1,1797038037746667,1797038051787398
+SQL LIMIT 1 2^23 rep 1 verified query result with 1 public values, proof 14040.730614 ms
+window,sql_first,23,2,1797038051798521,1797038065840445
+SQL LIMIT 1 2^23 rep 2 verified query result with 1 public values, proof 14041.923540 ms
+window,sql_first,23,3,1797038065851154,1797038079750545
+SQL LIMIT 1 2^23 rep 3 verified query result with 1 public values, proof 13899.389798 ms
+window,sql_first,23,4,1797038079761015,1797038094028397
+SQL LIMIT 1 2^23 rep 4 verified query result with 1 public values, proof 14267.381361 ms
+window,sql_first,23,5,1797038094038450,1797038108257766
+SQL LIMIT 1 2^23 rep 5 verified query result with 1 public values, proof 14219.314727 ms
+
+[tensor-25.h51b62gw] verified
+GPU NVIDIA H100 NVL, 22001 MiB free
+tensor 2^25 workspace 19786.03 MiB, 22001.44 MiB free
+window,tensor,25,0,1797038109507733,1797038111061688
+tensor 2^25 rep 0 verified 25611584 bytes 1553.953130 ms
+tensor 2^25 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,25,1,1797038114003719,1797038115548199
+tensor 2^25 rep 1 verified 25611584 bytes 1544.479687 ms
+window,tensor,25,2,1797038116668642,1797038118216245
+tensor 2^25 rep 2 verified 25611584 bytes 1547.602146 ms
+window,tensor,25,3,1797038119337776,1797038120882564
+tensor 2^25 rep 3 verified 25611584 bytes 1544.787346 ms
+window,tensor,25,4,1797038121999847,1797038123546227
+tensor 2^25 rep 4 verified 25611584 bytes 1546.379788 ms
+window,tensor,25,5,1797038124662739,1797038126206092
+tensor 2^25 rep 5 verified 25611584 bytes 1543.353471 ms
+window,tensor,25,6,1797038127325015,1797038128872751
+tensor 2^25 rep 6 verified 25611584 bytes 1547.735755 ms
+window,tensor,25,7,1797038129989528,1797038131534948
+tensor 2^25 rep 7 verified 25611584 bytes 1545.419878 ms
+
+[mega-23.qyqrx_5b] excluded
+Error: Condition failed: `vanishing_polys_zeta[i] == z_h_zeta * reduce_with_powers(chunk, zeta_pow_deg)`
+
+[sql_first-24.z_owo_28] verified
+SQL LIMIT 1 2^24 setup took 40.607s
+window,sql_first,24,0,1797038199193448,1797038227229230
+SQL LIMIT 1 2^24 rejected wrong first product
+SQL LIMIT 1 2^24 rep 0 verified query result with 1 public values, proof 28035.780845 ms
+window,sql_first,24,1,1797038227239971,1797038255693774
+SQL LIMIT 1 2^24 rep 1 verified query result with 1 public values, proof 28453.801491 ms
+window,sql_first,24,2,1797038255704624,1797038283831960
+SQL LIMIT 1 2^24 rep 2 verified query result with 1 public values, proof 28127.334614 ms
+window,sql_first,24,3,1797038283841739,1797038312075260
+SQL LIMIT 1 2^24 rep 3 verified query result with 1 public values, proof 28233.519908 ms
+window,sql_first,24,4,1797038312085643,1797038339850941
+SQL LIMIT 1 2^24 rep 4 verified query result with 1 public values, proof 27765.296775 ms
+window,sql_first,24,5,1797038339859760,1797038367365437
+SQL LIMIT 1 2^24 rep 5 verified query result with 1 public values, proof 27505.675534 ms
+
+[sql-23.e12f9yf4] verified
+SQL 2^23 setup took 20.387s
+window,sql,23,0,1797038369344165,1797038380663674
+SQL 2^23 rejected wrong first product
+SQL 2^23 rep 0 verified query result with 8388608 public values, proof 11319.507506 ms
+window,sql,23,1,1797038382906509,1797038394102533
+SQL 2^23 rep 1 verified query result with 8388608 public values, proof 11196.022846 ms
+window,sql,23,2,1797038395400105,1797038406510279
+SQL 2^23 rep 2 verified query result with 8388608 public values, proof 11110.172927 ms
+window,sql,23,3,1797038407808077,1797038418905744
+SQL 2^23 rep 3 verified query result with 8388608 public values, proof 11097.665591 ms
+
+[mega_large-23.r62ps91g] excluded
+MegaZK GPU lock waiting k=23 rep=0 unix=1797038437.978227
+MegaZK GPU lock acquired k=23 rep=0 unix=1797038479.186735
+MegaZK CUDA free=22531 MiB total=95319 MiB
+MegaZK GPU lock released k=23 rep=0 unix=1797038494.413215
+Error: Condition failed: `vanishing_polys_zeta[i] == z_h_zeta * reduce_with_powers(chunk, zeta_pow_deg)`
+
+[flash-22.6wd2xsfe] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 473992 bytes, 550.708829 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 472768 bytes, 417.449695 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 472640 bytes, 415.982234 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 472904 bytes, 418.558311 ms, encoding 2^24
+FlashProve proof 2^22 rep 4 verified 473832 bytes, 416.971873 ms, encoding 2^24
+FlashProve proof 2^22 rep 5 verified 473864 bytes, 417.551715 ms, encoding 2^24
+FlashProve proof 2^22 rep 6 verified 474664 bytes, 433.657408 ms, encoding 2^24
+FlashProve proof 2^22 rep 7 verified 473768 bytes, 422.799410 ms, encoding 2^24
+FlashProve 2^22 process CUDA pool high water 3425 MiB used, 3456 MiB reserved
+
+[halo_gpu_public-23.3do89zhx] verified
+halo_gpu_public k=23 setting up 2^24 rows
+halo_gpu_public k=23 parameters ready
+halo_gpu_public k=23 setup 460.507s
+halo_gpu_public k=23 rejected wrong public output
+halo_gpu_public k=23 rep=0 verified 448 bytes proof 4441.830 ms, quotient 486.799 ms
+halo_gpu_public k=23 rep=1 verified 448 bytes proof 3636.794 ms, quotient 379.280 ms
+halo_gpu_public k=23 rep=2 verified 448 bytes proof 3646.077 ms, quotient 380.002 ms
+halo_gpu_public k=23 rep=3 verified 448 bytes proof 3638.969 ms, quotient 380.605 ms
+halo_gpu_public k=23 rep=4 verified 448 bytes proof 3643.065 ms, quotient 376.733 ms
+halo_gpu_public k=23 rep=5 verified 448 bytes proof 3637.526 ms, quotient 376.934 ms
+
+[cuzk-23.uim17an9] excluded
+cuZK workspace 12288 MiB, tables 9216 MiB
+cuZK line 186: cudaDeviceSynchronize(): an illegal memory access was encountered
+
+[ntt-23.pvga63i_] verified
+GPU NVIDIA H100 NVL
+icicle mul 2^23 ... verified
+icicle ntt 2^23 ... verified
+icicle ntt_host 2^23 ... verified
+icicle bare_quotient 2^23 ... verified
+halo_gpu mul 2^23 ... verified
+halo_gpu ntt 2^23 ... verified
+halo_gpu ntt_host 2^23 ... verified
+halo_gpu bare_quotient 2^23 ... verified
+
+[tensor-22.z0tskv86] verified
+GPU NVIDIA H100 NVL, 22531 MiB free
+tensor 2^22 workspace 3477.81 MiB, 22531.00 MiB free
+window,tensor,22,0,1797038474439219,1797038474663160
+tensor 2^22 rep 0 verified 9833408 bytes 223.939110 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,22,1,1797038475269553,1797038475482328
+tensor 2^22 rep 1 verified 9833408 bytes 212.773958 ms
+window,tensor,22,2,1797038475820086,1797038476031476
+tensor 2^22 rep 2 verified 9833408 bytes 211.389430 ms
+window,tensor,22,3,1797038476363873,1797038476576222
+tensor 2^22 rep 3 verified 9833408 bytes 212.348992 ms
+window,tensor,22,4,1797038476910322,1797038477123181
+tensor 2^22 rep 4 verified 9833408 bytes 212.857965 ms
+window,tensor,22,5,1797038477454813,1797038477668065
+tensor 2^22 rep 5 verified 9833408 bytes 213.251750 ms
+window,tensor,22,6,1797038478001034,1797038478213095
+tensor 2^22 rep 6 verified 9833408 bytes 212.060940 ms
+window,tensor,22,7,1797038478547505,1797038478759894
+tensor 2^22 rep 7 verified 9833408 bytes 212.388868 ms
+
+[sql_first-25.cpk7l192] verified
+SQL LIMIT 1 2^25 setup took 81.188s
+window,sql_first,25,0,1797038498150872,1797038554619771
+SQL LIMIT 1 2^25 rejected wrong first product
+SQL LIMIT 1 2^25 rep 0 verified query result with 1 public values, proof 56468.894036 ms
+window,sql_first,25,1,1797038554630263,1797038611669287
+SQL LIMIT 1 2^25 rep 1 verified query result with 1 public values, proof 57039.022491 ms
+window,sql_first,25,2,1797038611680641,1797038669057598
+SQL LIMIT 1 2^25 rep 2 verified query result with 1 public values, proof 57376.956179 ms
+window,sql_first,25,3,1797038669068379,1797038725950621
+SQL LIMIT 1 2^25 rep 3 verified query result with 1 public values, proof 56882.240888 ms
+window,sql_first,25,4,1797038725960100,1797038782179566
+SQL LIMIT 1 2^25 rep 4 verified query result with 1 public values, proof 56219.464558 ms
+window,sql_first,25,5,1797038782190276,1797038837866210
+SQL LIMIT 1 2^25 rep 5 verified query result with 1 public values, proof 55675.927430 ms
+
+[mega_zero-23.3buqrsyf] excluded
+MegaZK GPU lock waiting k=23 rep=0 unix=1797038553.516941
+MegaZK GPU lock acquired k=23 rep=0 unix=1797039001.449918
+MegaZK CUDA free=22011 MiB total=95319 MiB
+MegaZK GPU lock released k=23 rep=0 unix=1797039017.791081
+Error: Condition failed: `vanishing_polys_zeta[i] == z_h_zeta * reduce_with_powers(chunk, zeta_pow_deg)`
+
+[halo_cpu-22.0K5pNG] verified
+halo_cpu k=22 setting up 2^23 rows
+halo_cpu k=22 setup 669.498s
+halo_cpu k=22 rep=0 verified 1984 bytes proof 265551.058 ms, quotient 4161.301 ms
+halo_cpu k=22 rep=1 verified 1984 bytes proof 256628.867 ms, quotient 4097.973 ms
+halo_cpu k=22 rep=2 verified 1984 bytes proof 258235.709 ms, quotient 4607.024 ms
+halo_cpu k=22 rep=3 verified 1984 bytes proof 259460.556 ms, quotient 4518.774 ms
+
+[sql-24.hlsmxdwn] verified
+SQL 2^24 setup took 40.609s
+window,sql,24,0,1797038840672277,1797038862974400
+SQL 2^24 rejected wrong first product
+SQL 2^24 rep 0 verified query result with 16777216 public values, proof 22302.121170 ms
+window,sql,24,1,1797038867459587,1797038889225254
+SQL 2^24 rep 1 verified query result with 16777216 public values, proof 21765.665731 ms
+window,sql,24,2,1797038891809365,1797038913654746
+SQL 2^24 rep 2 verified query result with 16777216 public values, proof 21845.379191 ms
+window,sql,24,3,1797038916235779,1797038937917312
+SQL 2^24 rep 3 verified query result with 16777216 public values, proof 21681.531717 ms
+
+[msm-23.nn6ec7p4] verified
+GPU NVIDIA H100 NVL
+icicle msm 2^23 ... verified
+icicle msm_host 2^23 ... verified
+Halo2 device 2^23 workspace 1632914272 bytes
+halo_gpu msm 2^23 ... verified
+Halo2 host 2^23 workspace 2169785184 bytes
+halo_gpu msm_host 2^23 ... verified
+blitzar msm_host 2^23 ... verified
+
+[flash_native-23.ju5snv6t] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^23 rejected tampered proof
+FlashProve native 2^23 rep 0 verified 476488 bytes, 11844.287010 ms, encoding 2^25
+FlashProve native 2^23 rep 1 verified 477880 bytes, 11442.276447 ms, encoding 2^25
+FlashProve native 2^23 rep 2 verified 477808 bytes, 11371.337787 ms, encoding 2^25
+FlashProve native 2^23 rep 3 verified 477096 bytes, 11476.203663 ms, encoding 2^25
+FlashProve 2^23 process CUDA pool high water 3522 MiB used, 3552 MiB reserved
+
+[tensor_compact-26.6oqa_3bf] verified
+GPU NVIDIA H100 NVL, 22011 MiB free
+tensor 2^23 workspace 5157.21 MiB, 22011.44 MiB free, mode=compare
+tensor 2^23 verified identical resident and compact proofs, 13003840 bytes
+GPU NVIDIA H100 NVL, 22011 MiB free
+tensor 2^26 workspace 14678.12 MiB, 22011.44 MiB free, mode=compact
+window,tensor,26,0,1797039027540447,1797039032952707
+tensor 2^26 rep 0 verified 38194624 bytes 5412.257518 ms
+tensor 2^26 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,26,1,1797039039413765,1797039044118170
+tensor 2^26 rep 1 verified 38194624 bytes 4704.405390 ms
+window,tensor,26,2,1797039045535095,1797039050220513
+tensor 2^26 rep 2 verified 38194624 bytes 4685.416853 ms
+window,tensor,26,3,1797039051637483,1797039056332880
+tensor 2^26 rep 3 verified 38194624 bytes 4695.396548 ms
+window,tensor,26,4,1797039057752364,1797039062439827
+tensor 2^26 rep 4 verified 38194624 bytes 4687.462927 ms
+window,tensor,26,5,1797039063857106,1797039068546555
+tensor 2^26 rep 5 verified 38194624 bytes 4689.448686 ms
+window,tensor,26,6,1797039069965021,1797039074657657
+tensor 2^26 rep 6 verified 38194624 bytes 4692.635048 ms
+window,tensor,26,7,1797039076077941,1797039080787676
+tensor 2^26 rep 7 verified 38194624 bytes 4709.734204 ms
+
+[halo_gpu-23.9zei9dqy] verified
+halo_gpu k=23 setting up 2^24 rows
+halo_gpu k=23 parameters ready
+halo_gpu k=23 setup 568.945s
+halo_gpu k=23 rep=0 verified 416 bytes proof 4025.749 ms, quotient 510.451 ms
+halo_gpu k=23 rep=1 verified 416 bytes proof 3588.783 ms, quotient 302.384 ms
+halo_gpu k=23 rep=2 verified 416 bytes proof 3535.302 ms, quotient 302.164 ms
+halo_gpu k=23 rep=3 verified 416 bytes proof 3562.187 ms, quotient 301.370 ms
+
+[coset-23.9qoizl_s] verified
+FlashProve coset_ntt 2^23 verified against CPU
+FlashProve coset_ntt_host 2^23 verified against CPU
+FlashProve 2^23 process CUDA pool high water 1216 MiB used, 1248 MiB reserved
+
+[sql_first-26.k_nlsnz9] verified
+SQL LIMIT 1 2^26 setup took 162.097s
+window,sql_first,26,0,1797039120127357,1797039232293087
+SQL LIMIT 1 2^26 rejected wrong first product
+SQL LIMIT 1 2^26 rep 0 verified query result with 1 public values, proof 112165.435964 ms
+window,sql_first,26,1,1797039232341707,1797039343602650
+SQL LIMIT 1 2^26 rep 1 verified query result with 1 public values, proof 111260.941909 ms
+window,sql_first,26,2,1797039343614549,1797039453620694
+SQL LIMIT 1 2^26 rep 2 verified query result with 1 public values, proof 110006.139899 ms
+window,sql_first,26,3,1797039453630587,1797039565458289
+SQL LIMIT 1 2^26 rep 3 verified query result with 1 public values, proof 111827.430999 ms
+window,sql_first,26,4,1797039565498477,1797039676116064
+SQL LIMIT 1 2^26 rep 4 verified query result with 1 public values, proof 110617.585868 ms
+window,sql_first,26,5,1797039676125624,1797039786258795
+SQL LIMIT 1 2^26 rep 5 verified query result with 1 public values, proof 110133.164442 ms
+
+[flash_native-24.1kgnzvhl] incomplete
+GPU NVIDIA H100 NVL
+FlashProve 2^24 rejected tampered proof
+FlashProve native 2^24 rep 0 verified 496056 bytes, 23741.281843 ms, encoding 2^26
+FlashProve native 2^24 rep 1 verified 494256 bytes, 23306.593796 ms, encoding 2^26
+
+[cuzk-23.d377tcud] verified
+cuZK workspace 2180 MiB, tables 9216 MiB, free 21489 MiB
+cuZK Groth16 2^23 key loaded
+points 23 0 13033c8b0dec769f42a041d558728b09a8befd7607c7e38be27d4a82e960138f 12aad61ab53465994e260a97d4ed769b38e25aff51bb299f4a92418b5b1ea830 0074b42fedd06b2413ae4129d7145afa97d74517852290afff9aaf937b4836f6 1b7c06a4832e971e29208c0f72b07b7bb8ddb98f932157a284b181ee13a357c1 06266c38f0b4a67d028df6d3625bbee078ad252adf75cd9f2a98554e405583d2 0653fd5e8f2b5b522a4643a2ad53e3e404babb0b95ac3ede9cf71aff6166238f 1aeca194f9a1073247a7af41f7dcaa5e82867095b6c40dc2490eb4cb48946b67 07f0628de289216ee2563f93f52540cbefeba72834aa3b25e40ad477656c2eb6
+points 23 1 074179e2ee3d3c48974aa130d4e651b4d683c9728d320be65116a50f185e9e6e 151ce4f9a446ae96ff9871876d8e0d738d33dca89f9101b3102a7271806213a2 08ab848dbfdbe57e6be1a8da5a993b28de52dc340891a4615b522727ba86e419 28b8f08ed4af676e3f3b9d2e84de466a84cbf1304e0882ae696c5de343ef021b 0eb6775d6a03ffe04e40f03c32955b7ec37465d3d64aeb267b54c06ec968d765 2fe161aead427c202cdf3edb5516216b42363fc0f7f4ace095a75b4a0da12016 278f610326ea0b2b71f45c6838192514a9f7173e51817f1ddd1584337cc6a59f 03d8b7f6d140798d8c3729f03bb2ed2b5dcef716315c07d32240d9c1ae15d57b
+points 23 2 1be9207553eba47cca29ce25a86d19c1a5b466899b3f91a95ae0cdc7111580d4 00531f3faacca171d377bfbf1a3c757e1d39661d4eb391407787cd26dc9c357d 0f980e94d2ccc449498408d29969bd855075571a3d840127bac0d48f32c62894 272e04797ac8a527cb0675aa1a3e17051ea2a145bc2c1a6cca48b64970fdcb19 26aad0a3ddc9098f6a92c3e153ba5f7ed139a5f173f56c09c9666245af561206 14e540bb3d127401279eadc11de8dfcc41fea0a4bb0da4b2ade6cbe950786586 1e9914946acae8bf29184f374a484c9f7e5583a064329f6b5958cb01ccaa64c1 01f35cda5c453c65c73bf14d6665c0e188ef5319cd13322fdfb2c8df7facfbd1
+points 23 3 2d33615b4467f1995896de0d2949686b2e26b09390ca9c7e9e7dfb45956244ea 1c0a6df99ab1e62e5deff74a23cf74806ce75f4e5a0008045119273f7a92e5b1 0e9315f323826adfc6ce188a8f5e4ff1321d097fdb45e23533f4030cb009f2b6 20e7b131f7014e1ebb943ef2ca67e6142b92d11ae1bc850d7641b41d3a5c01a7 03c5b71fb09b37e7ce68678ac3c68441a052aa53b85d02b88df26e432e8e4ceb 0c0a85c465c129ccdfe78e3eb6cb7f91c28398524e9d7232f91021882ad8af1f 22d430d49d2812dc69834fba07e4ba2b969b24fbd486b17f09b4645a27c6927a 28db4eb878db3c78eb1635e74c359ae0a9b172de74d3281c3dcde8444429c389
+points 23 4 0ad58266fefcd7a200ceca54c1a52d6e2cb4e926e23d5296f531fc4ed4f1213e 17ede9c5e228db4e53232206242bec4e62df9b8ffc37aa69ceb46981b864d2d1 0026cd1dd4f4b479ed2eb3a5e5fcffb7c540aa021c28eca82e0a1fc0fffcf200 29ed4e72a712ec0491eacc7935d5d991d503033364d119f96e451ef4a1ea3235 17157fda133a8de961ecdfb9643d22ba6dc82ed8ad400b585bdf4770071ec725 30077b55a52d9f1280552cb6535b350dd2d7ae1c9f50a41a08e17794f748db2a 217186b1641ccc90dbb4caf172b3af47efcf66ee660a94eb60d34de686cfcf52 1291a72686a69b7f4256f0764505035dc526791fbf16df2a81723d113a355f92
+points 23 5 2fc8b9d06b22cbeecd44af66b982fb439b2dd22bb56371ba7460321dd9844a96 2ae9fdf98029bb84bdd8381bc8bd426f2b920db48c14d16be4d810768918d4d8 007a4e51dee382a1eea0e32323eac35ecf2e821eed5fc3ba4cfc3ff9cc4fbc85 2109ed38e45ab905b12f3934675b07fff4a8bc629497c6656dc3fa7292b333af 175d2705e76c6f0032a2eb8973e3aa09b96940ee9fa8980a1ddb7d65dcb01656 1c3fcbe28510e44579b05ea0dda7a4b42bbabb1339d47239f3ef97cd3907e80d 00b1d3e2fde7c42bd2cf09a4e40827c73cddddda80c33e6ac7d684ab15a2caab 1e36f43dbd484ee8502f7112d4848401c046205067d6ffad263120b2d44e6139
+cuZK proof 2^23 verified
+cuZK 2^23 rep 0 pairing verified
+cuZK 2^23 rep 1 pairing verified
+cuZK 2^23 rep 2 pairing verified
+cuZK 2^23 rep 3 pairing verified
+cuZK 2^23 rep 4 pairing verified
+cuZK 2^23 rep 5 pairing verified
+
+[mega_large-24._q3ggs2_] excluded
+MegaZK GPU lock waiting k=24 rep=0 unix=1797040155.453705
+MegaZK GPU lock acquired k=24 rep=0 unix=1797040403.707555
+MegaZK CUDA free=22015 MiB total=95319 MiB
+MegaZK GPU lock released k=24 rep=0 unix=1797040435.247004
+Error: Condition failed: `vanishing_polys_zeta[i] == z_h_zeta * reduce_with_powers(chunk, zeta_pow_deg)`
+
+[cuzk_ops-23.xgkuz0c2] verified
+cuZK workspace 994 MiB, tables 1984 MiB, free 21489 MiB
+cuZK ntt 2^23 verified
+cuZK quotient 2^23 verified
+cuZK msm 2^23 verified
+
+[halo_compact-24.i15qeclc] verified
+halo_gpu_public k=24 mode=compact rows=2097152 msm_limit=8388608
+halo_gpu_public k=24 setting up 2^25 rows
+halo_gpu_public k=24 parameters ready
+halo_gpu_public k=16 mode=compact rows=2097152 msm_limit=8388608
+halo_gpu_public k=16 setting up 2^17 rows
+halo_gpu_public k=16 setup 1.914s
+halo_gpu_public k=16 rejected wrong public output
+halo_gpu_public k=16 matched two independently verified 448-byte proofs with 8192 rows per compact batch
+halo_gpu_public k=16 rep=0 verified 448 bytes proof 119.591 ms, quotient 7.449 ms
+halo_gpu_public k=16 rep=1 verified 448 bytes proof 112.907 ms, quotient 7.232 ms
+halo_gpu_public,proof,16,17,1,112.907389
+halo_gpu_public,quotient,16,17,1,7.231578
+halo_gpu_public k=24 setup 709.749s
+halo_gpu_public k=24 rejected wrong public output
+halo_gpu_public k=24 rep=0 verified 448 bytes proof 7593.011 ms, quotient 812.016 ms
+halo_gpu_public k=24 rep=1 verified 448 bytes proof 7157.474 ms, quotient 742.915 ms
+halo_gpu_public k=24 rep=2 verified 448 bytes proof 7103.587 ms, quotient 747.637 ms
+halo_gpu_public k=24 rep=3 verified 448 bytes proof 7117.680 ms, quotient 747.227 ms
+
+[mega_sync-23.p8yi72qc] verified
+MegaZK GPU lock waiting k=23 rep=0 unix=1797040173.431519
+MegaZK GPU lock acquired k=23 rep=0 unix=1797040435.247406
+MegaZK CUDA free=22015 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 0
+MegaZK GPU lock released k=23 rep=0 unix=1797040450.493010
+MegaZK GPU lock waiting k=23 rep=1 unix=1797040494.565856
+MegaZK GPU lock acquired k=23 rep=1 unix=1797041418.528096
+MegaZK CUDA free=21925 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 1
+MegaZK GPU lock released k=23 rep=1 unix=1797041434.734009
+MegaZK GPU lock waiting k=23 rep=2 unix=1797041480.186583
+MegaZK GPU lock acquired k=23 rep=2 unix=1797041963.067222
+MegaZK CUDA free=21257 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 2
+MegaZK GPU lock released k=23 rep=2 unix=1797041978.543224
+MegaZK GPU lock waiting k=23 rep=3 unix=1797042022.765499
+MegaZK GPU lock acquired k=23 rep=3 unix=1797042269.051056
+MegaZK CUDA free=21257 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 3
+MegaZK GPU lock released k=23 rep=3 unix=1797042284.532176
+
+[sql-25.rgtxcpsq] verified
+SQL 2^25 setup took 81.185s
+window,sql,25,0,1797040173695809,1797040218280258
+SQL 2^25 rejected wrong first product
+SQL 2^25 rep 0 verified query result with 33554432 public values, proof 44584.447864 ms
+window,sql,25,1,1797040227152003,1797040272224443
+SQL 2^25 rep 1 verified query result with 33554432 public values, proof 45072.433696 ms
+window,sql,25,2,1797040277365460,1797040321897153
+SQL 2^25 rep 2 verified query result with 33554432 public values, proof 44531.692719 ms
+window,sql,25,3,1797040327036292,1797040371309179
+SQL 2^25 rep 3 verified query result with 33554432 public values, proof 44272.886506 ms
+
+[flash_compact-26._bwdq6k_] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^14 verified identical standard and compact proofs (213408 bytes) and all GPU draws
+FlashProve 2^14 process CUDA pool high water 72 MiB used, 96 MiB reserved
+FlashProve 2^22 verified identical standard and compact proofs (472448 bytes) and all GPU draws
+FlashProve 2^22 process CUDA pool high water 3425 MiB used, 3456 MiB reserved
+FlashProve 2^23 verified identical standard and compact proofs (477320 bytes) and all GPU draws
+FlashProve 2^23 process CUDA pool high water 3522 MiB used, 3616 MiB reserved
+GPU NVIDIA H100 NVL
+FlashProve 2^26 rejected wrong public output
+FlashProve 2^26 rejected tampered proof
+FlashProve proof 2^26 rep 0 verified 565584 bytes, 3480.582771 ms, encoding 2^28
+FlashProve proof 2^26 rep 1 verified 564408 bytes, 1589.771068 ms, encoding 2^28
+FlashProve proof 2^26 rep 2 verified 564368 bytes, 1588.818350 ms, encoding 2^28
+FlashProve proof 2^26 rep 3 verified 567096 bytes, 1588.640266 ms, encoding 2^28
+FlashProve proof 2^26 rep 4 verified 565808 bytes, 1584.721982 ms, encoding 2^28
+FlashProve proof 2^26 rep 5 verified 567800 bytes, 1588.569721 ms, encoding 2^28
+FlashProve proof 2^26 rep 6 verified 567832 bytes, 1583.989727 ms, encoding 2^28
+FlashProve proof 2^26 rep 7 verified 565648 bytes, 1586.755746 ms, encoding 2^28
+FlashProve 2^26 process CUDA pool high water 20753 MiB used, 20800 MiB reserved
+
+[halo_cpu-23.2KqERW] verified
+halo_cpu k=23 setting up 2^24 rows
+halo_cpu k=23 setup 1396.414s
+halo_cpu k=23 rep=0 verified 2048 bytes proof 514772.145 ms, quotient 9454.184 ms
+halo_cpu k=23 rep=1 verified 2048 bytes proof 510566.709 ms, quotient 8792.976 ms
+halo_cpu k=23 rep=2 verified 2048 bytes proof 510809.392 ms, quotient 8562.990 ms
+halo_cpu k=23 rep=3 verified 2048 bytes proof 511386.139 ms, quotient 9069.701 ms
+
+[mega_ops-23.99i1fgj7] verified
+MegaZK verified 2^23 mul against CPU
+MegaZK verified 2^23 ntt against CPU
+MegaZK verified 2^23 ntt_host against CPU
+MegaZK verified 2^23 bare_quotient against CPU
+
+[flash_native-24.1shk310p] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^24 rejected tampered proof
+FlashProve native 2^24 rep 0 verified 494728 bytes, 23563.366393 ms, encoding 2^26
+FlashProve native 2^24 rep 1 verified 494776 bytes, 23468.699531 ms, encoding 2^26
+FlashProve native 2^24 rep 2 verified 497304 bytes, 23147.803679 ms, encoding 2^26
+FlashProve native 2^24 rep 3 verified 492968 bytes, 23315.087956 ms, encoding 2^26
+FlashProve 2^24 process CUDA pool high water 7044 MiB used, 7072 MiB reserved
+
+[mega_sync-24.hvgms9oj] verified
+MegaZK GPU lock waiting k=24 rep=0 unix=1797040543.936678
+MegaZK GPU lock acquired k=24 rep=0 unix=1797041434.734963
+MegaZK CUDA free=21401 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 0
+MegaZK GPU lock released k=24 rep=0 unix=1797041467.591266
+MegaZK GPU lock waiting k=24 rep=1 unix=1797041560.160271
+MegaZK GPU lock acquired k=24 rep=1 unix=1797041978.560701
+MegaZK CUDA free=21257 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 1
+MegaZK GPU lock released k=24 rep=1 unix=1797042012.618691
+MegaZK GPU lock waiting k=24 rep=2 unix=1797042104.923518
+MegaZK GPU lock acquired k=24 rep=2 unix=1797042284.532228
+MegaZK CUDA free=21257 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 2
+MegaZK GPU lock released k=24 rep=2 unix=1797042315.255326
+MegaZK GPU lock waiting k=24 rep=3 unix=1797042406.257171
+MegaZK GPU lock acquired k=24 rep=3 unix=1797042804.115713
+MegaZK CUDA free=21851 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 3
+MegaZK GPU lock released k=24 rep=3 unix=1797042834.985160
+
+[mega_sync-25.y5qwrm1x] verified
+MegaZK GPU lock waiting k=25 rep=0 unix=1797040648.738733
+MegaZK GPU lock acquired k=25 rep=0 unix=1797041467.617524
+MegaZK CUDA free=20808 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 0
+MegaZK GPU lock released k=25 rep=0 unix=1797041529.196364
+MegaZK GPU lock waiting k=25 rep=1 unix=1797041720.317854
+MegaZK GPU lock acquired k=25 rep=1 unix=1797042012.618757
+MegaZK CUDA free=21257 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 1
+MegaZK GPU lock released k=25 rep=1 unix=1797042074.996752
+MegaZK GPU lock waiting k=25 rep=2 unix=1797042268.790892
+MegaZK GPU lock acquired k=25 rep=2 unix=1797042315.255389
+MegaZK CUDA free=21851 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 2
+MegaZK GPU lock released k=25 rep=2 unix=1797042377.462250
+MegaZK GPU lock waiting k=25 rep=3 unix=1797042571.339296
+Original process exited 143 while queued for trial 3, before GPU acquisition and timing. Resuming at 2026-12-12T02:55:07Z.
+c64393d7c0bbb342569232cf48c92982f29c2420dc91ba16cddb64e7bff42a1b  mega/mega_large_sync
+7c3ef6c93e86c2a8245edd91b79634e26076be9e1329521ee7ab631771479ca0  mega/mega_large_sync_resume
+MegaZK resuming 2^25 products from rep 3 with fresh setup
+MegaZK GPU lock waiting k=25 rep=3 unix=1797044291.968383
+MegaZK GPU lock acquired k=25 rep=3 unix=1797044643.902396
+MegaZK CUDA free=22517 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 3
+MegaZK GPU lock released k=25 rep=3 unix=1797044707.173378
+
+Resumed worker verified its final proof and released the GPU. Exit code unavailable.
+
+[cuzk-24.u_mxivix] excluded
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 3720 MiB, tables 16512 MiB, free 21421 MiB
+cuZK line 218: cudaDeviceSynchronize(): an illegal memory access was encountered
+
+[sql_first-27.xsb4si1v] verified
+SQL LIMIT 1 2^27 setup took 324.720s
+window,sql_first,27,0,1797040557821560,1797040779173434
+SQL LIMIT 1 2^27 rejected wrong first product
+SQL LIMIT 1 2^27 rep 0 verified query result with 1 public values, proof 221351.872538 ms
+window,sql_first,27,1,1797040779184270,1797040979877776
+SQL LIMIT 1 2^27 rep 1 verified query result with 1 public values, proof 200693.499841 ms
+window,sql_first,27,2,1797040979887947,1797041201426490
+SQL LIMIT 1 2^27 rep 2 verified query result with 1 public values, proof 221538.536817 ms
+window,sql_first,27,3,1797041201436943,1797041400605587
+SQL LIMIT 1 2^27 rep 3 verified query result with 1 public values, proof 199168.378735 ms
+
+[ntt-24.ppbbul2e] verified
+GPU NVIDIA H100 NVL
+icicle mul 2^24 ... verified
+icicle ntt 2^24 ... verified
+icicle ntt_host 2^24 ... verified
+icicle bare_quotient 2^24 ... verified
+halo_gpu mul 2^24 ... verified
+halo_gpu ntt 2^24 ... verified
+halo_gpu ntt_host 2^24 ... verified
+halo_gpu bare_quotient 2^24 ... verified
+
+[sql-26.eqjkdp9s] verified
+SQL 2^26 setup took 162.214s
+window,sql,26,0,1797041535703023,1797041624077676
+SQL 2^26 rejected wrong first product
+SQL 2^26 rep 0 verified query result with 67108864 public values, proof 88374.652910 ms
+window,sql,26,1,1797041642234279,1797041730371512
+SQL 2^26 rep 1 verified query result with 67108864 public values, proof 88137.231214 ms
+window,sql,26,2,1797041741022816,1797041828752936
+SQL 2^26 rep 2 verified query result with 67108864 public values, proof 87729.880166 ms
+window,sql,26,3,1797041839462941,1797041926849327
+SQL 2^26 rep 3 verified query result with 67108864 public values, proof 87386.385291 ms
+
+[msm-24.myxc1l9y] verified
+GPU NVIDIA H100 NVL
+icicle msm 2^24 ... verified
+icicle msm_host 2^24 ... verified
+Halo2 device 2^24 workspace 3126256416 bytes
+halo_gpu msm 2^24 ... verified
+Halo2 host 2^24 workspace 4199998240 bytes
+halo_gpu msm_host 2^24 ... verified
+blitzar msm_host 2^24 ... verified
+
+[flash_native-25.gmsx2vpb] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^25 rejected tampered proof
+FlashProve native 2^25 rep 0 verified 521912 bytes, 47989.800376 ms, encoding 2^27
+FlashProve native 2^25 rep 1 verified 521640 bytes, 46922.011520 ms, encoding 2^27
+FlashProve native 2^25 rep 2 verified 522224 bytes, 47067.383272 ms, encoding 2^27
+FlashProve native 2^25 rep 3 verified 521624 bytes, 47233.175182 ms, encoding 2^27
+FlashProve 2^25 process CUDA pool high water 14088 MiB used, 14112 MiB reserved
+
+[coset-24.futmpf7m] verified
+FlashProve coset_ntt 2^24 verified against CPU
+FlashProve coset_ntt_host 2^24 verified against CPU
+FlashProve 2^24 process CUDA pool high water 2432 MiB used, 2464 MiB reserved
+
+[cuzk_ops-24.byvsnflr] verified
+cuZK workspace 1378 MiB, tables 3968 MiB, free 21327 MiB
+cuZK ntt 2^24 verified
+cuZK quotient 2^24 verified
+cuZK msm 2^24 verified
+
+[cuzk_split-24.uarorf7f] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 2368 MiB, tables 16512 MiB, free 21327 MiB
+cuZK Groth16 2^24 key loaded
+points 24 0 24d58714400f234dd3c810e7219f4245c09373478bb1c520fdba493ad2313c8d 142854bf61083edc9de472dfdc3bbc3106214df0cfc32fa15cdd5577006fc60d 19e86c8b5a2ddbe7365b2ea3b19ea42bc8ef56410335ea0de45d84d4c1894bbc 153eeb6b86fac7375ef4c3a36523ddb6ba99bdbdb78a296883f534340e291dc6 085655523a4b9f51c5be9da5c316b1d55de74b40be5a64bbc2d30d146dcbea26 14ac9294652e08ae35146b5df310c89e5fbf5f839336e90bed58c5d92143a7a3 286047600e4b00218c695f2c20bc0bafe9129f254c2f0dc118bc6bcf1a53da07 211457296a4d721265f31e7b605bd0fab5ffa5fc59617a7ca7e5abce34c6e31a
+points 24 1 1f96922200aaa5d15c4d163272af4e56e10b3abf1aec138c3f92229140898d44 0a3122f45145cf23b5ca6356644c0df3e12f2755f31f50df3377662db1deb2de 1b7a8df148f2df7c639022384dfa364878049686a1d216a5a7648bcef7e3f679 0ad8332fecfc21f7d6d0508acf90bca933942b13c9e4e00f42b38ac21cc95d00 2eb393817582e990100e536bb5853987b795783331c99d52c88f31049d627223 22edb00887745f0c7812d421758c65f52c25e22c08bc0e5c3b1c3f3ddc22c828 299cff2d443cfaafaef558d2ef3f70c63b06e50ca26f0fbce5c1ebae5f224947 1e8552a152a5279a59f7e7f7499a0955dbf82222fcf0917411efbf6eb54e2ca7
+points 24 2 1cab2f4134db959b19c1b1e76aafc363813b324939e53d0db7739671ea71e6c7 0bbff0dc00202330dbd71f9daccea229c8555773cf94c7aaed6eee8d55ee8803 03220f036c3202e5934b9249c304c5b0faba879900c1b0e289a96ad10de706c4 02deefbe8a7fe25d84ae5116c5de999dd28b8360fbac643e107805e7d4c7154f 270299aab8bfb0e8aa3f33269903ff8da2f0ae33f06203d1e9adb72e03beab71 283e38183b3ce609ed59466a0f1761afcacd2690f0b3261808ee2053143adff1 1810c215b78f228c7803572c47c444ac6dc0d636a92bd594b49a868ec97272dd 22bef7c1dc5871241ab655cfae3dbb25a799f770b503da2dac73c2c8e10d31c2
+points 24 3 1d948c939a942060741e48102aa622138993ec918d800aae362fc33a5e2ec12e 2ca39bb8fec09303b05a924908852e78960095460ebd0224082d8c7643cbb52b 2cb0de1af40c9bc3a1b6f44dce8b01c471eff3d4eda60bc5ea3b3be8c2b86a74 10192b34d206b5dbb9301a41b73c3ea27c377b295aed72ef84bc49acf70671ac 275efe95ce1981976915dae82a10998614d1f0cb41663b9c0a01d1aee3e8566c 1b69cd72a1ff4f902da27a666dd5fac3628b6811560600a68d335a1cf17d99af 027783cabcb624ead15fb0c112b4d2ff3a5d9306eab4ba5cf387c57ffe67890c 0f7e3a4637f65231abe74bb3fc3de265dcd63b3957f4b418035e38a4cbe3cf60
+cuZK proof 2^24 verified
+cuZK 2^24 rep 0 pairing verified
+cuZK 2^24 rep 1 pairing verified
+cuZK 2^24 rep 2 pairing verified
+cuZK 2^24 rep 3 pairing verified
+
+[mega_ops-24.ad6nkoan] verified
+MegaZK verified 2^24 mul against CPU
+MegaZK verified 2^24 ntt against CPU
+MegaZK verified 2^24 ntt_host against CPU
+MegaZK verified 2^24 bare_quotient against CPU
+
+[sql_first-28.sv42gwi3] verified
+SQL LIMIT 1 2^28 setup took 647.998s
+window,sql_first,28,0,1797042865547060,1797043312014539
+SQL LIMIT 1 2^28 rejected wrong first product
+SQL LIMIT 1 2^28 rep 0 verified query result with 1 public values, proof 446467.208672 ms
+window,sql_first,28,1,1797043312057194,1797043759160356
+SQL LIMIT 1 2^28 rep 1 verified query result with 1 public values, proof 447102.861749 ms
+window,sql_first,28,2,1797043759204210,1797044204917421
+SQL LIMIT 1 2^28 rep 2 verified query result with 1 public values, proof 445712.973779 ms
+window,sql_first,28,3,1797044204971239,1797044643681872
+SQL LIMIT 1 2^28 rep 3 verified query result with 1 public values, proof 438710.627911 ms
+
+[ntt-25.swn2cr9h] verified
+GPU NVIDIA H100 NVL
+icicle mul 2^25 ... verified
+icicle ntt 2^25 ... verified
+icicle ntt_host 2^25 ... verified
+icicle bare_quotient 2^25 ... verified
+halo_gpu mul 2^25 ... verified
+halo_gpu ntt 2^25 ... verified
+halo_gpu ntt_host 2^25 ... verified
+halo_gpu bare_quotient 2^25 ... verified
+
+[msm-25.ry8oiuay] verified
+GPU NVIDIA H100 NVL
+icicle msm 2^25 ... verified
+icicle msm_host 2^25 ... verified
+Halo2 device 2^25 workspace 6213264160 bytes
+halo_gpu msm 2^25 ... verified
+Halo2 host 2^25 workspace 8360747808 bytes
+halo_gpu msm_host 2^25 ... verified
+blitzar msm_host 2^25 ... verified
+
+[coset-25.rwuygxja] verified
+FlashProve coset_ntt 2^25 verified against CPU
+FlashProve coset_ntt_host 2^25 verified against CPU
+FlashProve 2^25 process CUDA pool high water 4864 MiB used, 4896 MiB reserved
+
+[mega_ops-25.sdgmeuap] verified
+MegaZK verified 2^25 mul against CPU
+MegaZK verified 2^25 ntt against CPU
+MegaZK verified 2^25 ntt_host against CPU
+MegaZK verified 2^25 bare_quotient against CPU
+
+[cuzk_ops-25.xo23rt4c] incomplete
+cuZK workspace 2564 MiB, tables 7936 MiB, free 22519 MiB
+cuZK ntt 2^25 verified
+cuZK quotient 2^25 verified

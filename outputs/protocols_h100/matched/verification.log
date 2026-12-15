@@ -1,0 +1,690 @@
+[flash-23.k0yn78wx] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^23 rejected wrong public output
+FlashProve 2^23 rejected tampered proof
+FlashProve proof 2^23 rep 0 verified 477744 bytes, 526.013566 ms, encoding 2^25
+FlashProve proof 2^23 rep 1 verified 478488 bytes, 190.640484 ms, encoding 2^25
+FlashProve proof 2^23 rep 2 verified 478616 bytes, 225.276046 ms, encoding 2^25
+FlashProve proof 2^23 rep 3 verified 478424 bytes, 226.872362 ms, encoding 2^25
+FlashProve 2^23 process CUDA pool high water 3522 MiB used, 3552 MiB reserved
+
+[tensor-23.s4xwi8kp] verified
+GPU NVIDIA H100 NVL, 85187 MiB free
+tensor 2^23 workspace 5157.21 MiB, 85187.00 MiB free, mode=resident
+window,tensor,23,0,1797101153269337,1797101153566110
+tensor 2^23 rep 0 verified 13003840 bytes 296.771341 ms
+tensor 2^23 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,23,1,1797101154522065,1797101154821105
+tensor 2^23 rep 1 verified 13003840 bytes 299.039239 ms
+window,tensor,23,2,1797101155354092,1797101155646845
+tensor 2^23 rep 2 verified 13003840 bytes 292.753457 ms
+window,tensor,23,3,1797101156181205,1797101156478187
+tensor 2^23 rep 3 verified 13003840 bytes 296.982010 ms
+
+[flash-22._22y_fuh] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 472448 bytes, 343.486979 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 473480 bytes, 196.539902 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 473416 bytes, 190.647257 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 472832 bytes, 183.593057 ms, encoding 2^24
+FlashProve 2^22 process CUDA pool high water 3425 MiB used, 3456 MiB reserved
+
+[tensor-22.5mi559ap] verified
+GPU NVIDIA H100 NVL, 85187 MiB free
+tensor 2^22 workspace 3477.81 MiB, 85187.00 MiB free, mode=resident
+window,tensor,22,0,1797101159350909,1797101159497317
+tensor 2^22 rep 0 verified 9833408 bytes 146.406188 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,22,1,1797101160070655,1797101160206176
+tensor 2^22 rep 1 verified 9833408 bytes 135.520470 ms
+window,tensor,22,2,1797101160537757,1797101160707342
+tensor 2^22 rep 2 verified 9833408 bytes 169.584671 ms
+window,tensor,22,3,1797101161038728,1797101161176230
+tensor 2^22 rep 3 verified 9833408 bytes 137.501343 ms
+
+[mega_sync-23.bq_g9onc] verified
+MegaZK GPU lock waiting k=23 rep=0 unix=1797101246.231531
+MegaZK GPU lock acquired k=23 rep=0 unix=1797101347.559089
+MegaZK CUDA free=84537 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 0
+MegaZK GPU lock released k=23 rep=0 unix=1797101361.858798
+MegaZK GPU lock waiting k=23 rep=1 unix=1797101407.873741
+MegaZK GPU lock acquired k=23 rep=1 unix=1797101534.324133
+MegaZK CUDA free=84469 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 1
+MegaZK GPU lock released k=23 rep=1 unix=1797101548.963095
+MegaZK GPU lock waiting k=23 rep=2 unix=1797101594.985244
+MegaZK GPU lock acquired k=23 rep=2 unix=1797101624.760161
+MegaZK CUDA free=83945 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 2
+MegaZK GPU lock released k=23 rep=2 unix=1797101639.030977
+MegaZK GPU lock waiting k=23 rep=3 unix=1797101684.739859
+MegaZK GPU lock acquired k=23 rep=3 unix=1797101918.312598
+MegaZK CUDA free=84471 MiB total=95319 MiB
+MegaZK verified 2^23 products on domain 2^19, rep 3
+MegaZK GPU lock released k=23 rep=3 unix=1797101932.673973
+
+[cuzk_split-23._vkjehzf] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 1662 MiB, tables 8256 MiB, free 84663 MiB
+cuZK Groth16 2^23 key loaded
+points 23 0 13033c8b0dec769f42a041d558728b09a8befd7607c7e38be27d4a82e960138f 12aad61ab53465994e260a97d4ed769b38e25aff51bb299f4a92418b5b1ea830 0074b42fedd06b2413ae4129d7145afa97d74517852290afff9aaf937b4836f6 1b7c06a4832e971e29208c0f72b07b7bb8ddb98f932157a284b181ee13a357c1 06266c38f0b4a67d028df6d3625bbee078ad252adf75cd9f2a98554e405583d2 0653fd5e8f2b5b522a4643a2ad53e3e404babb0b95ac3ede9cf71aff6166238f 1aeca194f9a1073247a7af41f7dcaa5e82867095b6c40dc2490eb4cb48946b67 07f0628de289216ee2563f93f52540cbefeba72834aa3b25e40ad477656c2eb6
+points 23 1 074179e2ee3d3c48974aa130d4e651b4d683c9728d320be65116a50f185e9e6e 151ce4f9a446ae96ff9871876d8e0d738d33dca89f9101b3102a7271806213a2 08ab848dbfdbe57e6be1a8da5a993b28de52dc340891a4615b522727ba86e419 28b8f08ed4af676e3f3b9d2e84de466a84cbf1304e0882ae696c5de343ef021b 0eb6775d6a03ffe04e40f03c32955b7ec37465d3d64aeb267b54c06ec968d765 2fe161aead427c202cdf3edb5516216b42363fc0f7f4ace095a75b4a0da12016 278f610326ea0b2b71f45c6838192514a9f7173e51817f1ddd1584337cc6a59f 03d8b7f6d140798d8c3729f03bb2ed2b5dcef716315c07d32240d9c1ae15d57b
+points 23 2 1be9207553eba47cca29ce25a86d19c1a5b466899b3f91a95ae0cdc7111580d4 00531f3faacca171d377bfbf1a3c757e1d39661d4eb391407787cd26dc9c357d 0f980e94d2ccc449498408d29969bd855075571a3d840127bac0d48f32c62894 272e04797ac8a527cb0675aa1a3e17051ea2a145bc2c1a6cca48b64970fdcb19 26aad0a3ddc9098f6a92c3e153ba5f7ed139a5f173f56c09c9666245af561206 14e540bb3d127401279eadc11de8dfcc41fea0a4bb0da4b2ade6cbe950786586 1e9914946acae8bf29184f374a484c9f7e5583a064329f6b5958cb01ccaa64c1 01f35cda5c453c65c73bf14d6665c0e188ef5319cd13322fdfb2c8df7facfbd1
+points 23 3 2d33615b4467f1995896de0d2949686b2e26b09390ca9c7e9e7dfb45956244ea 1c0a6df99ab1e62e5deff74a23cf74806ce75f4e5a0008045119273f7a92e5b1 0e9315f323826adfc6ce188a8f5e4ff1321d097fdb45e23533f4030cb009f2b6 20e7b131f7014e1ebb943ef2ca67e6142b92d11ae1bc850d7641b41d3a5c01a7 03c5b71fb09b37e7ce68678ac3c68441a052aa53b85d02b88df26e432e8e4ceb 0c0a85c465c129ccdfe78e3eb6cb7f91c28398524e9d7232f91021882ad8af1f 22d430d49d2812dc69834fba07e4ba2b969b24fbd486b17f09b4645a27c6927a 28db4eb878db3c78eb1635e74c359ae0a9b172de74d3281c3dcde8444429c389
+cuZK proof 2^23 verified
+cuZK 2^23 rep 0 pairing verified
+cuZK 2^23 rep 1 pairing verified
+cuZK 2^23 rep 2 pairing verified
+cuZK 2^23 rep 3 pairing verified
+
+[sql_first-23.nkf1wbgm] verified
+SQL LIMIT 1 2^23 setup took 20.303s
+window,sql_first,23,0,1797101299057291,1797101310271717
+SQL LIMIT 1 2^23 rejected wrong first product
+SQL LIMIT 1 2^23 rep 0 verified query result with 1 public values, proof 11214.424170 ms
+window,sql_first,23,1,1797101310282262,1797101321287836
+SQL LIMIT 1 2^23 rep 1 verified query result with 1 public values, proof 11005.573733 ms
+window,sql_first,23,2,1797101321293924,1797101332858104
+SQL LIMIT 1 2^23 rep 2 verified query result with 1 public values, proof 11564.178885 ms
+window,sql_first,23,3,1797101332866677,1797101344590989
+SQL LIMIT 1 2^23 rep 3 verified query result with 1 public values, proof 11724.311725 ms
+
+[tensor-22.5labhltw] control
+GPU NVIDIA H100 NVL, 84537 MiB free
+tensor 2^22 workspace 3477.81 MiB, 84537.44 MiB free, mode=resident
+window,tensor,22,0,1797101345313357,1797101345494918
+tensor 2^22 rep 0 verified 9833408 bytes 181.560037 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,22,1,1797101346063230,1797101346197260
+tensor 2^22 rep 1 verified 9833408 bytes 134.028956 ms
+window,tensor,22,2,1797101346528645,1797101346665042
+tensor 2^22 rep 2 verified 9833408 bytes 136.395899 ms
+window,tensor,22,3,1797101346996220,1797101347131856
+tensor 2^22 rep 3 verified 9833408 bytes 135.635269 ms
+
+[cuzk_split-22.1q73fmp5] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 930 MiB, tables 4128 MiB, free 83943 MiB
+cuZK Groth16 2^22 key loaded
+points 22 0 2be5462728926559c0aae031ebe3ee9fd66c8f80bb391ab4f321af9b3f0e5a6e 0ab2e3cc159736962621dfcc378bf48ab7f980788dd36cfca17834facbd98db5 067477872ca4936ce5d99311eb0f1f379efcbc5a6ad5f98d589bc30e1bb4a892 184417ec0c18ffa4559d698188ef9e28a4d452d01d2320c93d2434dd99625734 04a24b1a24a61ca0f625e3c44c48cdc57153e016874cf14aaedc8c4b59463af6 27bef9eacbfe1b65f92b3ce502840dd42f53133ed049d3b48e75310cbc7afd41 2c70370ae6461e6094f5ef86fe230446e9e04de1e1101e0938e9c489a43fa961 22d4c81b7f98ce9d77e9d1aad345a6c8e72afa11824f999b4fcb5d4c02b9c33d
+points 22 1 24e4674b5af70a10f6e9ad566e0d2e8905f0bf0dbdd81a07cd2cc7b6031a8fda 0cb80b420cb391e6a1962b05f26286ac5466aec4f1e990251d6f243a49f1e32c 185876e932a3ad2b12fb062f7660bac8ee47c895e0b371d68ff6d486171e9737 0f64edce70f36899e1538e78a7a29849bf61e8843067e00ff66f554ef7dd2eae 1b209f9bac36a533a6e71b03f44bd0e7e1cd56ddfb55d678c9b765c057ced087 13ce26d671f7fd5d73ae3e6a2773aef1c131120ec5147185ec94c5a8eef41eb9 1f50f8e6844bf455641d705732d038d01c11f3a6d23dc3ca4bd86c74c9ec23b2 2a81fcb5b1ce96ea3da1bbca3c336d61c58dbe569106e2845497949a33a82227
+points 22 2 11e82d93d5c8db2658bb82399b2584596b6e965548066eeaddd3e3656e88c094 02d4014d6675d1012be2da39aae7b3f01b3e5d22f2aecbef9937741520290222 0e9d622f51a1ad54f138b3dfa3be9d97da03e9c817d26a265f969b8d31056ddf 244ac7ed77ea6fe050ced2687ff535ed7039d7379ec649ba5aefc25833c40698 12236fa3caebfaa50449a44d2bd7278895e2bdb2de11cb85ba2c60175d7dbd81 11dd9e45157101338ec0401b48cb4cc2fa22d4cdbc1f6c075a4d01c54dc6c578 0078bca8ec3946f4802b7533338e8eeec3a5d5090f89975f225dbd1734fc1fb0 1ddee7704818d9a5c1ac6ee239ba5128166fe5413e3eb1c9736e89ee47d46a00
+points 22 3 0e8c6902766e9d87e092b5c0b08bca8d6822380d3212261bee6bb04255b35eea 14dbb82712f7d9caa02dafbbe805abcf6d9bfce2aba3d505391482ce63e33935 21e6ada295feaff5669f2d4dee3826e456592cac9238c7ffe3e6d6eb3bcf307e 062f54767a88197c86a61886dfc87d64e5f5c4afaf4b5f08cc36a7de52e91199 122bfe4834c3b2cd3aae516dabd8555fc8d1137cae49154eb0ba607cca655ab4 2af693b8872ea274127ff2003dd4cf6af0bbe68509db22fcf02734b1a6a7d9fe 0e925afb19d5ad410ea498a98a42ca82485b0cd03b5bead9d69c178576b3f032 14ea99392698095bfcb1cebecb9c6f181079b5d8295092f4a1ff6d472b0b11ef
+cuZK proof 2^22 verified
+cuZK 2^22 rep 0 pairing verified
+cuZK 2^22 rep 1 pairing verified
+cuZK 2^22 rep 2 pairing verified
+cuZK 2^22 rep 3 pairing verified
+
+[cuzk-23.8wpm36ha] control
+cuZK workspace 2180 MiB, tables 9216 MiB, free 83943 MiB
+cuZK Groth16 2^23 key loaded
+points 23 0 13033c8b0dec769f42a041d558728b09a8befd7607c7e38be27d4a82e960138f 12aad61ab53465994e260a97d4ed769b38e25aff51bb299f4a92418b5b1ea830 0074b42fedd06b2413ae4129d7145afa97d74517852290afff9aaf937b4836f6 1b7c06a4832e971e29208c0f72b07b7bb8ddb98f932157a284b181ee13a357c1 06266c38f0b4a67d028df6d3625bbee078ad252adf75cd9f2a98554e405583d2 0653fd5e8f2b5b522a4643a2ad53e3e404babb0b95ac3ede9cf71aff6166238f 1aeca194f9a1073247a7af41f7dcaa5e82867095b6c40dc2490eb4cb48946b67 07f0628de289216ee2563f93f52540cbefeba72834aa3b25e40ad477656c2eb6
+points 23 1 074179e2ee3d3c48974aa130d4e651b4d683c9728d320be65116a50f185e9e6e 151ce4f9a446ae96ff9871876d8e0d738d33dca89f9101b3102a7271806213a2 08ab848dbfdbe57e6be1a8da5a993b28de52dc340891a4615b522727ba86e419 28b8f08ed4af676e3f3b9d2e84de466a84cbf1304e0882ae696c5de343ef021b 0eb6775d6a03ffe04e40f03c32955b7ec37465d3d64aeb267b54c06ec968d765 2fe161aead427c202cdf3edb5516216b42363fc0f7f4ace095a75b4a0da12016 278f610326ea0b2b71f45c6838192514a9f7173e51817f1ddd1584337cc6a59f 03d8b7f6d140798d8c3729f03bb2ed2b5dcef716315c07d32240d9c1ae15d57b
+points 23 2 1be9207553eba47cca29ce25a86d19c1a5b466899b3f91a95ae0cdc7111580d4 00531f3faacca171d377bfbf1a3c757e1d39661d4eb391407787cd26dc9c357d 0f980e94d2ccc449498408d29969bd855075571a3d840127bac0d48f32c62894 272e04797ac8a527cb0675aa1a3e17051ea2a145bc2c1a6cca48b64970fdcb19 26aad0a3ddc9098f6a92c3e153ba5f7ed139a5f173f56c09c9666245af561206 14e540bb3d127401279eadc11de8dfcc41fea0a4bb0da4b2ade6cbe950786586 1e9914946acae8bf29184f374a484c9f7e5583a064329f6b5958cb01ccaa64c1 01f35cda5c453c65c73bf14d6665c0e188ef5319cd13322fdfb2c8df7facfbd1
+points 23 3 2d33615b4467f1995896de0d2949686b2e26b09390ca9c7e9e7dfb45956244ea 1c0a6df99ab1e62e5deff74a23cf74806ce75f4e5a0008045119273f7a92e5b1 0e9315f323826adfc6ce188a8f5e4ff1321d097fdb45e23533f4030cb009f2b6 20e7b131f7014e1ebb943ef2ca67e6142b92d11ae1bc850d7641b41d3a5c01a7 03c5b71fb09b37e7ce68678ac3c68441a052aa53b85d02b88df26e432e8e4ceb 0c0a85c465c129ccdfe78e3eb6cb7f91c28398524e9d7232f91021882ad8af1f 22d430d49d2812dc69834fba07e4ba2b969b24fbd486b17f09b4645a27c6927a 28db4eb878db3c78eb1635e74c359ae0a9b172de74d3281c3dcde8444429c389
+cuZK proof 2^23 verified
+cuZK 2^23 rep 0 pairing verified
+cuZK 2^23 rep 1 pairing verified
+cuZK 2^23 rep 2 pairing verified
+cuZK 2^23 rep 3 pairing verified
+
+[flash-22.ktxklsbo] control
+GPU NVIDIA H100 NVL
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 473032 bytes, 315.566679 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 473608 bytes, 180.394755 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 472928 bytes, 198.539048 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 473128 bytes, 187.219750 ms, encoding 2^24
+FlashProve 2^22 process CUDA pool high water 3425 MiB used, 3456 MiB reserved
+
+[sql_first-22.8ypqu6mk] verified
+SQL LIMIT 1 2^22 setup took 10.155s
+window,sql_first,22,0,1797101509756173,1797101515945287
+SQL LIMIT 1 2^22 rejected wrong first product
+SQL LIMIT 1 2^22 rep 0 verified query result with 1 public values, proof 6189.106298 ms
+window,sql_first,22,1,1797101515950980,1797101522123233
+SQL LIMIT 1 2^22 rep 1 verified query result with 1 public values, proof 6172.252190 ms
+window,sql_first,22,2,1797101522129470,1797101528201712
+SQL LIMIT 1 2^22 rep 2 verified query result with 1 public values, proof 6072.241211 ms
+window,sql_first,22,3,1797101528212649,1797101534179040
+SQL LIMIT 1 2^22 rep 3 verified query result with 1 public values, proof 5966.390537 ms
+
+[halo_gpu_public-23.yi7s2onr] verified
+halo_gpu_public k=23 setting up 2^24 rows
+halo_gpu_public k=23 parameters ready
+halo_gpu_public k=23 setup 360.005s
+halo_gpu_public k=23 rejected wrong public output
+halo_gpu_public k=23 rep=0 verified 448 bytes proof 3589.403 ms, quotient 369.657 ms
+halo_gpu_public k=23 rep=1 verified 448 bytes proof 3032.494 ms, quotient 277.356 ms
+halo_gpu_public k=23 rep=2 verified 448 bytes proof 3026.311 ms, quotient 248.901 ms
+halo_gpu_public k=23 rep=3 verified 448 bytes proof 3081.697 ms, quotient 244.437 ms
+
+[cuzk-22.m3r9j1ws] control
+cuZK workspace 1186 MiB, tables 4608 MiB, free 83945 MiB
+cuZK Groth16 2^22 key loaded
+points 22 0 2be5462728926559c0aae031ebe3ee9fd66c8f80bb391ab4f321af9b3f0e5a6e 0ab2e3cc159736962621dfcc378bf48ab7f980788dd36cfca17834facbd98db5 067477872ca4936ce5d99311eb0f1f379efcbc5a6ad5f98d589bc30e1bb4a892 184417ec0c18ffa4559d698188ef9e28a4d452d01d2320c93d2434dd99625734 04a24b1a24a61ca0f625e3c44c48cdc57153e016874cf14aaedc8c4b59463af6 27bef9eacbfe1b65f92b3ce502840dd42f53133ed049d3b48e75310cbc7afd41 2c70370ae6461e6094f5ef86fe230446e9e04de1e1101e0938e9c489a43fa961 22d4c81b7f98ce9d77e9d1aad345a6c8e72afa11824f999b4fcb5d4c02b9c33d
+points 22 1 24e4674b5af70a10f6e9ad566e0d2e8905f0bf0dbdd81a07cd2cc7b6031a8fda 0cb80b420cb391e6a1962b05f26286ac5466aec4f1e990251d6f243a49f1e32c 185876e932a3ad2b12fb062f7660bac8ee47c895e0b371d68ff6d486171e9737 0f64edce70f36899e1538e78a7a29849bf61e8843067e00ff66f554ef7dd2eae 1b209f9bac36a533a6e71b03f44bd0e7e1cd56ddfb55d678c9b765c057ced087 13ce26d671f7fd5d73ae3e6a2773aef1c131120ec5147185ec94c5a8eef41eb9 1f50f8e6844bf455641d705732d038d01c11f3a6d23dc3ca4bd86c74c9ec23b2 2a81fcb5b1ce96ea3da1bbca3c336d61c58dbe569106e2845497949a33a82227
+points 22 2 11e82d93d5c8db2658bb82399b2584596b6e965548066eeaddd3e3656e88c094 02d4014d6675d1012be2da39aae7b3f01b3e5d22f2aecbef9937741520290222 0e9d622f51a1ad54f138b3dfa3be9d97da03e9c817d26a265f969b8d31056ddf 244ac7ed77ea6fe050ced2687ff535ed7039d7379ec649ba5aefc25833c40698 12236fa3caebfaa50449a44d2bd7278895e2bdb2de11cb85ba2c60175d7dbd81 11dd9e45157101338ec0401b48cb4cc2fa22d4cdbc1f6c075a4d01c54dc6c578 0078bca8ec3946f4802b7533338e8eeec3a5d5090f89975f225dbd1734fc1fb0 1ddee7704818d9a5c1ac6ee239ba5128166fe5413e3eb1c9736e89ee47d46a00
+points 22 3 0e8c6902766e9d87e092b5c0b08bca8d6822380d3212261bee6bb04255b35eea 14dbb82712f7d9caa02dafbbe805abcf6d9bfce2aba3d505391482ce63e33935 21e6ada295feaff5669f2d4dee3826e456592cac9238c7ffe3e6d6eb3bcf307e 062f54767a88197c86a61886dfc87d64e5f5c4afaf4b5f08cc36a7de52e91199 122bfe4834c3b2cd3aae516dabd8555fc8d1137cae49154eb0ba607cca655ab4 2af693b8872ea274127ff2003dd4cf6af0bbe68509db22fcf02734b1a6a7d9fe 0e925afb19d5ad410ea498a98a42ca82485b0cd03b5bead9d69c178576b3f032 14ea99392698095bfcb1cebecb9c6f181079b5d8295092f4a1ff6d472b0b11ef
+cuZK proof 2^22 verified
+cuZK 2^22 rep 0 pairing verified
+cuZK 2^22 rep 1 pairing verified
+cuZK 2^22 rep 2 pairing verified
+cuZK 2^22 rep 3 pairing verified
+
+[tensor-23.d1abe6rs] control
+GPU NVIDIA H100 NVL, 83422 MiB free
+tensor 2^23 workspace 5157.21 MiB, 83422.25 MiB free, mode=resident
+window,tensor,23,0,1797101620954229,1797101621263579
+tensor 2^23 rep 0 verified 13003840 bytes 309.348487 ms
+tensor 2^23 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,23,1,1797101622221925,1797101622492315
+tensor 2^23 rep 1 verified 13003840 bytes 270.390044 ms
+window,tensor,23,2,1797101623025525,1797101623332668
+tensor 2^23 rep 2 verified 13003840 bytes 307.143135 ms
+window,tensor,23,3,1797101623864762,1797101624148775
+tensor 2^23 rep 3 verified 13003840 bytes 284.012262 ms
+
+[sql_first-24.tj0vg2ey] verified
+SQL LIMIT 1 2^24 setup took 40.578s
+window,sql_first,24,0,1797101641320792,1797101664315130
+SQL LIMIT 1 2^24 rejected wrong first product
+SQL LIMIT 1 2^24 rep 0 verified query result with 1 public values, proof 22994.337172 ms
+window,sql_first,24,1,1797101664320031,1797101687212190
+SQL LIMIT 1 2^24 rep 1 verified query result with 1 public values, proof 22892.157739 ms
+window,sql_first,24,2,1797101687218335,1797101710070822
+SQL LIMIT 1 2^24 rep 2 verified query result with 1 public values, proof 22852.486423 ms
+window,sql_first,24,3,1797101710080154,1797101732414471
+SQL LIMIT 1 2^24 rep 3 verified query result with 1 public values, proof 22334.315517 ms
+
+[halo_cpu-23.n75xl5] incomplete
+halo_cpu k=23 setting up 2^24 rows
+halo_cpu k=23 setup 1394.518s
+halo_cpu k=23 rep=0 verified 2048 bytes proof 508186.613 ms, quotient 9379.668 ms
+halo_cpu k=23 rep=1 verified 2048 bytes proof 507050.193 ms, quotient 8837.354 ms
+
+[flash-23.zplwmoo4] control
+GPU NVIDIA H100 NVL
+FlashProve 2^23 rejected wrong public output
+FlashProve 2^23 rejected tampered proof
+FlashProve proof 2^23 rep 0 verified 477776 bytes, 447.981444 ms, encoding 2^25
+FlashProve proof 2^23 rep 1 verified 478936 bytes, 207.284633 ms, encoding 2^25
+FlashProve proof 2^23 rep 2 verified 477016 bytes, 177.688403 ms, encoding 2^25
+FlashProve proof 2^23 rep 3 verified 476536 bytes, 135.603192 ms, encoding 2^25
+FlashProve 2^23 process CUDA pool high water 3522 MiB used, 3552 MiB reserved
+
+[cuzk_split-24.95gvjcax] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 2368 MiB, tables 16512 MiB, free 83424 MiB
+cuZK Groth16 2^24 key loaded
+points 24 0 24d58714400f234dd3c810e7219f4245c09373478bb1c520fdba493ad2313c8d 142854bf61083edc9de472dfdc3bbc3106214df0cfc32fa15cdd5577006fc60d 19e86c8b5a2ddbe7365b2ea3b19ea42bc8ef56410335ea0de45d84d4c1894bbc 153eeb6b86fac7375ef4c3a36523ddb6ba99bdbdb78a296883f534340e291dc6 085655523a4b9f51c5be9da5c316b1d55de74b40be5a64bbc2d30d146dcbea26 14ac9294652e08ae35146b5df310c89e5fbf5f839336e90bed58c5d92143a7a3 286047600e4b00218c695f2c20bc0bafe9129f254c2f0dc118bc6bcf1a53da07 211457296a4d721265f31e7b605bd0fab5ffa5fc59617a7ca7e5abce34c6e31a
+points 24 1 1f96922200aaa5d15c4d163272af4e56e10b3abf1aec138c3f92229140898d44 0a3122f45145cf23b5ca6356644c0df3e12f2755f31f50df3377662db1deb2de 1b7a8df148f2df7c639022384dfa364878049686a1d216a5a7648bcef7e3f679 0ad8332fecfc21f7d6d0508acf90bca933942b13c9e4e00f42b38ac21cc95d00 2eb393817582e990100e536bb5853987b795783331c99d52c88f31049d627223 22edb00887745f0c7812d421758c65f52c25e22c08bc0e5c3b1c3f3ddc22c828 299cff2d443cfaafaef558d2ef3f70c63b06e50ca26f0fbce5c1ebae5f224947 1e8552a152a5279a59f7e7f7499a0955dbf82222fcf0917411efbf6eb54e2ca7
+points 24 2 1cab2f4134db959b19c1b1e76aafc363813b324939e53d0db7739671ea71e6c7 0bbff0dc00202330dbd71f9daccea229c8555773cf94c7aaed6eee8d55ee8803 03220f036c3202e5934b9249c304c5b0faba879900c1b0e289a96ad10de706c4 02deefbe8a7fe25d84ae5116c5de999dd28b8360fbac643e107805e7d4c7154f 270299aab8bfb0e8aa3f33269903ff8da2f0ae33f06203d1e9adb72e03beab71 283e38183b3ce609ed59466a0f1761afcacd2690f0b3261808ee2053143adff1 1810c215b78f228c7803572c47c444ac6dc0d636a92bd594b49a868ec97272dd 22bef7c1dc5871241ab655cfae3dbb25a799f770b503da2dac73c2c8e10d31c2
+points 24 3 1d948c939a942060741e48102aa622138993ec918d800aae362fc33a5e2ec12e 2ca39bb8fec09303b05a924908852e78960095460ebd0224082d8c7643cbb52b 2cb0de1af40c9bc3a1b6f44dce8b01c471eff3d4eda60bc5ea3b3be8c2b86a74 10192b34d206b5dbb9301a41b73c3ea27c377b295aed72ef84bc49acf70671ac 275efe95ce1981976915dae82a10998614d1f0cb41663b9c0a01d1aee3e8566c 1b69cd72a1ff4f902da27a666dd5fac3628b6811560600a68d335a1cf17d99af 027783cabcb624ead15fb0c112b4d2ff3a5d9306eab4ba5cf387c57ffe67890c 0f7e3a4637f65231abe74bb3fc3de265dcd63b3957f4b418035e38a4cbe3cf60
+cuZK proof 2^24 verified
+cuZK 2^24 rep 0 pairing verified
+cuZK 2^24 rep 1 pairing verified
+cuZK 2^24 rep 2 pairing verified
+cuZK 2^24 rep 3 pairing verified
+
+[tensor-24.pczouh77] verified
+GPU NVIDIA H100 NVL, 83424 MiB free
+tensor 2^24 workspace 10027.25 MiB, 83424.25 MiB free, mode=resident
+window,tensor,24,0,1797101897349480,1797101897880394
+tensor 2^24 rep 0 verified 19295424 bytes 530.912800 ms
+tensor 2^24 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,24,1,1797101899221034,1797101899779077
+tensor 2^24 rep 1 verified 19295424 bytes 558.042876 ms
+window,tensor,24,2,1797101900467680,1797101901011551
+tensor 2^24 rep 2 verified 19295424 bytes 543.870245 ms
+window,tensor,24,3,1797101901695286,1797101902210877
+tensor 2^24 rep 3 verified 19295424 bytes 515.591470 ms
+
+[halo_gpu_public-22.sp45b2qb] verified
+halo_gpu_public k=22 setting up 2^23 rows
+halo_gpu_public k=22 parameters ready
+halo_gpu_public k=22 setup 332.863s
+halo_gpu_public k=22 rejected wrong public output
+halo_gpu_public k=22 rep=0 verified 448 bytes proof 1956.342 ms, quotient 149.152 ms
+halo_gpu_public k=22 rep=1 verified 448 bytes proof 1598.785 ms, quotient 86.605 ms
+halo_gpu_public k=22 rep=2 verified 448 bytes proof 1675.833 ms, quotient 128.210 ms
+halo_gpu_public k=22 rep=3 verified 448 bytes proof 1626.682 ms, quotient 123.423 ms
+
+[flash-16.y39cixxr] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^16 rejected wrong public output
+FlashProve 2^16 rejected tampered proof
+FlashProve proof 2^16 rep 0 verified 271232 bytes, 145.445331 ms, encoding 2^18
+FlashProve proof 2^16 rep 1 verified 273160 bytes, 62.661967 ms, encoding 2^18
+FlashProve proof 2^16 rep 2 verified 272136 bytes, 59.866950 ms, encoding 2^18
+FlashProve proof 2^16 rep 3 verified 273320 bytes, 13.017515 ms, encoding 2^18
+FlashProve 2^16 process CUDA pool high water 180 MiB used, 192 MiB reserved
+
+[mega_sync-22.ejim7_ra] verified
+MegaZK GPU lock waiting k=22 rep=0 unix=1797101954.190927
+MegaZK GPU lock acquired k=22 rep=0 unix=1797102125.466900
+MegaZK CUDA free=84543 MiB total=95319 MiB
+MegaZK verified 2^22 products on domain 2^18, rep 0
+MegaZK GPU lock released k=22 rep=0 unix=1797102133.118086
+MegaZK GPU lock waiting k=22 rep=1 unix=1797102156.107167
+MegaZK GPU lock acquired k=22 rep=1 unix=1797102236.444976
+MegaZK CUDA free=83879 MiB total=95319 MiB
+MegaZK verified 2^22 products on domain 2^18, rep 1
+MegaZK GPU lock released k=22 rep=1 unix=1797102243.709676
+MegaZK GPU lock waiting k=22 rep=2 unix=1797102266.046559
+MegaZK GPU lock acquired k=22 rep=2 unix=1797102275.889011
+MegaZK CUDA free=84999 MiB total=95319 MiB
+MegaZK verified 2^22 products on domain 2^18, rep 2
+MegaZK GPU lock released k=22 rep=2 unix=1797102283.034771
+MegaZK GPU lock waiting k=22 rep=3 unix=1797102305.996475
+MegaZK GPU lock acquired k=22 rep=3 unix=1797102666.452445
+MegaZK CUDA free=83883 MiB total=95319 MiB
+MegaZK verified 2^22 products on domain 2^18, rep 3
+MegaZK GPU lock released k=22 rep=3 unix=1797102673.620789
+
+[sql_first-25.gu3jzx5l] verified
+SQL LIMIT 1 2^25 setup took 81.070s
+window,sql_first,25,0,1797101937392117,1797101982931697
+SQL LIMIT 1 2^25 rejected wrong first product
+SQL LIMIT 1 2^25 rep 0 verified query result with 1 public values, proof 45539.576539 ms
+window,sql_first,25,1,1797101982937263,1797102029336419
+SQL LIMIT 1 2^25 rep 1 verified query result with 1 public values, proof 46398.884505 ms
+window,sql_first,25,2,1797102029389110,1797102075666510
+SQL LIMIT 1 2^25 rep 2 verified query result with 1 public values, proof 46277.394717 ms
+window,sql_first,25,3,1797102075672115,1797102121660776
+SQL LIMIT 1 2^25 rep 3 verified query result with 1 public values, proof 45988.660765 ms
+
+[mega_sync-16.7lza8a3u] verified
+MegaZK GPU lock waiting k=16 rep=0 unix=1797101954.366686
+MegaZK GPU lock acquired k=16 rep=0 unix=1797102133.118136
+MegaZK CUDA free=83949 MiB total=95319 MiB
+MegaZK verified 2^16 products on domain 2^12, rep 0
+MegaZK GPU lock released k=16 rep=0 unix=1797102133.648495
+MegaZK GPU lock waiting k=16 rep=1 unix=1797102133.939075
+MegaZK GPU lock acquired k=16 rep=1 unix=1797102236.142212
+MegaZK CUDA free=84403 MiB total=95319 MiB
+MegaZK verified 2^16 products on domain 2^12, rep 1
+MegaZK GPU lock released k=16 rep=1 unix=1797102236.444919
+MegaZK GPU lock waiting k=16 rep=2 unix=1797102236.699239
+MegaZK GPU lock acquired k=16 rep=2 unix=1797102249.035928
+MegaZK CUDA free=83879 MiB total=95319 MiB
+MegaZK verified 2^16 products on domain 2^12, rep 2
+MegaZK GPU lock released k=16 rep=2 unix=1797102249.367420
+MegaZK GPU lock waiting k=16 rep=3 unix=1797102249.618465
+MegaZK GPU lock acquired k=16 rep=3 unix=1797102273.667394
+MegaZK CUDA free=84403 MiB total=95319 MiB
+MegaZK verified 2^16 products on domain 2^12, rep 3
+MegaZK GPU lock released k=16 rep=3 unix=1797102273.940858
+
+[flash-24.8hdqesne] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^24 rejected wrong public output
+FlashProve 2^24 rejected tampered proof
+FlashProve proof 2^24 rep 0 verified 494608 bytes, 847.256732 ms, encoding 2^26
+FlashProve proof 2^24 rep 1 verified 497240 bytes, 312.317330 ms, encoding 2^26
+FlashProve proof 2^24 rep 2 verified 495792 bytes, 353.534162 ms, encoding 2^26
+FlashProve proof 2^24 rep 3 verified 495288 bytes, 320.476467 ms, encoding 2^26
+FlashProve 2^24 process CUDA pool high water 7044 MiB used, 7072 MiB reserved
+
+[tensor-16.501q0jre] verified
+GPU NVIDIA H100 NVL, 84543 MiB free
+tensor 2^16 workspace 56.99 MiB, 84543.38 MiB free, mode=resident
+window,tensor,16,0,1797102125157082,1797102125179386
+tensor 2^16 rep 0 verified 1501376 bytes 22.301714 ms
+tensor 2^16 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,16,1,1797102125230503,1797102125243026
+tensor 2^16 rep 1 verified 1501376 bytes 12.522947 ms
+window,tensor,16,2,1797102125279915,1797102125289480
+tensor 2^16 rep 2 verified 1501376 bytes 9.565078 ms
+window,tensor,16,3,1797102125325770,1797102125341308
+tensor 2^16 rep 3 verified 1501376 bytes 15.537716 ms
+
+[halo_gpu_public-24.oczq7_tz] verified
+halo_gpu_public k=24 setting up 2^25 rows
+halo_gpu_public k=24 parameters ready
+halo_gpu_public k=24 setup 575.278s
+halo_gpu_public k=24 rejected wrong public output
+halo_gpu_public k=24 rep=0 verified 448 bytes proof 7759.296 ms, quotient 899.525 ms
+halo_gpu_public k=24 rep=1 verified 448 bytes proof 6180.754 ms, quotient 661.530 ms
+halo_gpu_public k=24 rep=2 verified 448 bytes proof 6146.671 ms, quotient 673.215 ms
+halo_gpu_public k=24 rep=3 verified 448 bytes proof 6148.026 ms, quotient 672.275 ms
+
+[tensor-25.gldgst5i] verified
+GPU NVIDIA H100 NVL, 83879 MiB free
+tensor 2^25 workspace 19786.03 MiB, 83879.88 MiB free, mode=resident
+window,tensor,25,0,1797102197161066,1797102198318157
+tensor 2^25 rep 0 verified 25611584 bytes 1157.089166 ms
+tensor 2^25 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,25,1,1797102200845592,1797102202005323
+tensor 2^25 rep 1 verified 25611584 bytes 1159.730909 ms
+window,tensor,25,2,1797102203123083,1797102204292265
+tensor 2^25 rep 2 verified 25611584 bytes 1169.181402 ms
+window,tensor,25,3,1797102205408408,1797102206547871
+tensor 2^25 rep 3 verified 25611584 bytes 1139.462020 ms
+
+[cuzk_split-16.lv8eu5mi] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 174 MiB, tables 64 MiB, free 83879 MiB
+cuZK Groth16 2^16 key loaded
+points 16 0 282461d47b94aaf1256eb51f9e6b0f6597ea264f61c7dea6b66688b68fe046ec 28367e56febd60a489062ec63b1ad5f3c8716e94e81407090f58c4f5aa50c75c 0e35af728da8ac90c4bf157d972fb82296203fa7f6a0229d9310e8a627c1b50c 22b6ed5f30beed6941fe392b332ed890ff3dcc47f742d8726d372cb057fb360f 2fe8f5132859833f856b1ebfc4e7bc219586df74af848bff1271d8921954a20a 103f4da5347c77d481915768e7f5e6d3a46ca980bc45cb17676540c81c8c88d1 133b246f336d15c18a3424f1b6fc0e3e3c3c2420ff7fa60945e0e7731bb4f881 1a5854c5b6b8831db6cd9ab4036014db4a7f030cae28e8d36c179276c4ca3da1
+points 16 1 1aecd2f514637dd9b665cfaf2e317ac58959ae7636b9340ec931b1738903e873 05fe0e83d1cf3bb0d43debea9ac66119590c638334148ef44e3d23507af6f309 000708c0fb4a954e7c4bbf4ecd6db4ed39acd543ba6c60ab9aafb69410ece7c7 1b62b927e4434e625985c4c20729468544c17b60aac5ba68d430559679343a02 0503c84cdc4694cfbda924151f06226aa9bc3499acfa1ea41f6d84e0aeb321ca 1cc459e703b48bc63ccdfd35e30e817aed195c69ad9add43042ade41b0bed6e1 039401bd43c28591139b33f10dc4277d7a20f56459c3bbcee4e588e9e3824cb9 04c7eda134278aafda9586f255e73a38d3f369351dbd0e6bc4208da78a7b421e
+points 16 2 1883d07b8c5708f9afdebdcd3cc23ecd973cd0d73ec6519738fd92fbdb83fdad 2c2842ff8a856281b104ab9fb11b834ab752f63bbe7471e03d30c74324798552 0381a036aa73138365a4b88baeb705e1361f129bb4a30f17a50dd22ad1107289 18619be27d6b4dbcd939cdee378256680b6034b69870bb89b31dc14e8065b864 0896901c55409454f528793e13e88b30a20821ae5ae602458c42ded822a18519 0b03513c2b761a6628c21936d704574e331e25f67786ab6904e44ccd11cffce7 1be30f5c04d22c733b5d865c0d955f4e680d14cb580a963c946b0853da3863c2 0edfe453374e450862d191bbeb1b9f72044debc70b9e8d48e216a0ea5f772af2
+points 16 3 1fa578e3ab96ba3c0da0527b0778b5ec96021f859dc452699b205c27a0807f9d 2eba4026839f350b42694eddaae74f08758e2621c0ba7626c5c88644506d02e8 1ad5fade7ce66c14e52d8bc08d891c23f02f2c5548ca0d4165dede86a6958978 0a154c37353691b22c9a77a5a1c92d89f97e749170f5246e498513a10ef7ed9a 2738ff1b02bf4c54eba2f1ffc2ac2865a26e2b4f595a53c416ea3d58444aac75 2c66bc322e7a1604583b98dd64acf97ed307516d57e21e1254e41016e0d67c56 29c025108355f2eac6431fade6d1ecf057f1713c97cd83b237f335bedd508b56 02eae43a811544863cedc86d6a91f54b6a892594ded567be993420b3b68143c1
+cuZK proof 2^16 verified
+cuZK 2^16 rep 0 pairing verified
+cuZK 2^16 rep 1 pairing verified
+cuZK 2^16 rep 2 pairing verified
+cuZK 2^16 rep 3 pairing verified
+
+[flash-25.82vszcj6] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^25 rejected wrong public output
+FlashProve 2^25 rejected tampered proof
+FlashProve proof 2^25 rep 0 verified 522704 bytes, 1530.372644 ms, encoding 2^27
+FlashProve proof 2^25 rep 1 verified 522456 bytes, 558.375617 ms, encoding 2^27
+FlashProve proof 2^25 rep 2 verified 523064 bytes, 584.592832 ms, encoding 2^27
+FlashProve proof 2^25 rep 3 verified 521392 bytes, 556.355252 ms, encoding 2^27
+FlashProve 2^25 process CUDA pool high water 14088 MiB used, 14112 MiB reserved
+
+[halo_gpu_public-16.egsqnzgn] verified
+halo_gpu_public k=16 setting up 2^17 rows
+halo_gpu_public k=16 parameters ready
+halo_gpu_public k=16 setup 13.141s
+halo_gpu_public k=16 rejected wrong public output
+halo_gpu_public k=16 rep=0 verified 448 bytes proof 77.204 ms, quotient 4.782 ms
+halo_gpu_public k=16 rep=1 verified 448 bytes proof 95.773 ms, quotient 4.331 ms
+halo_gpu_public k=16 rep=2 verified 448 bytes proof 75.146 ms, quotient 3.717 ms
+halo_gpu_public k=16 rep=3 verified 448 bytes proof 73.638 ms, quotient 4.060 ms
+
+[tensor-26.zvib5k2u] verified
+GPU NVIDIA H100 NVL, 83879 MiB free
+tensor 2^26 workspace 39254.12 MiB, 83879.88 MiB free, mode=resident
+window,tensor,26,0,1797102256159754,1797102258456856
+tensor 2^26 rep 0 verified 38194624 bytes 2297.100715 ms
+tensor 2^26 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,26,1,1797102262436375,1797102264725716
+tensor 2^26 rep 1 verified 38194624 bytes 2289.340307 ms
+window,tensor,26,2,1797102266146284,1797102268420279
+tensor 2^26 rep 2 verified 38194624 bytes 2273.995498 ms
+window,tensor,26,3,1797102269837012,1797102272115374
+tensor 2^26 rep 3 verified 38194624 bytes 2278.360834 ms
+
+[sql_first-16.7_ghw85k] verified
+SQL LIMIT 1 2^16 setup took 1.067s
+window,sql_first,16,0,1797102275093573,1797102275258152
+SQL LIMIT 1 2^16 rejected wrong first product
+SQL LIMIT 1 2^16 rep 0 verified query result with 1 public values, proof 164.577733 ms
+window,sql_first,16,1,1797102275262445,1797102275408330
+SQL LIMIT 1 2^16 rep 1 verified query result with 1 public values, proof 145.884419 ms
+window,sql_first,16,2,1797102275418081,1797102275590261
+SQL LIMIT 1 2^16 rep 2 verified query result with 1 public values, proof 172.178726 ms
+window,sql_first,16,3,1797102275597062,1797102275781336
+SQL LIMIT 1 2^16 rep 3 verified query result with 1 public values, proof 184.273265 ms
+
+[mega_sync-18.mwdi689r] incomplete
+MegaZK GPU lock waiting k=18 rep=0 unix=1797102275.133000
+MegaZK GPU lock acquired k=18 rep=0 unix=1797102292.794146
+MegaZK CUDA free=84475 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 0
+MegaZK GPU lock released k=18 rep=0 unix=1797102293.652809
+MegaZK GPU lock waiting k=18 rep=1 unix=1797102294.765103
+MegaZK GPU lock acquired k=18 rep=1 unix=1797102665.877845
+MegaZK CUDA free=83883 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 1
+MegaZK GPU lock released k=18 rep=1 unix=1797102666.452398
+MegaZK GPU lock waiting k=18 rep=2 unix=1797102667.662771
+
+[flash-26.epfw3pek] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^26 rejected wrong public output
+FlashProve 2^26 rejected tampered proof
+FlashProve proof 2^26 rep 0 verified 566160 bytes, 2930.481557 ms, encoding 2^28
+FlashProve proof 2^26 rep 1 verified 568888 bytes, 1067.654966 ms, encoding 2^28
+FlashProve proof 2^26 rep 2 verified 565800 bytes, 1066.321747 ms, encoding 2^28
+FlashProve proof 2^26 rep 3 verified 565520 bytes, 1084.017610 ms, encoding 2^28
+FlashProve 2^26 process CUDA pool high water 28176 MiB used, 28192 MiB reserved
+
+[flash-18.j_nlo7ak] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^18 rejected wrong public output
+FlashProve 2^18 rejected tampered proof
+FlashProve proof 2^18 rep 0 verified 333000 bytes, 146.623084 ms, encoding 2^20
+FlashProve proof 2^18 rep 1 verified 333472 bytes, 51.901393 ms, encoding 2^20
+FlashProve proof 2^18 rep 2 verified 331520 bytes, 69.726896 ms, encoding 2^20
+FlashProve proof 2^18 rep 3 verified 333512 bytes, 70.045625 ms, encoding 2^20
+FlashProve 2^18 process CUDA pool high water 239 MiB used, 288 MiB reserved
+
+[sql_first-26.00tqoots] verified
+SQL LIMIT 1 2^26 setup took 162.085s
+window,sql_first,26,0,1797102300185503,1797102391179113
+SQL LIMIT 1 2^26 rejected wrong first product
+SQL LIMIT 1 2^26 rep 0 verified query result with 1 public values, proof 90993.608349 ms
+window,sql_first,26,1,1797102391187542,1797102483004966
+SQL LIMIT 1 2^26 rep 1 verified query result with 1 public values, proof 91817.423869 ms
+window,sql_first,26,2,1797102483015788,1797102573493427
+SQL LIMIT 1 2^26 rep 2 verified query result with 1 public values, proof 90477.638840 ms
+window,sql_first,26,3,1797102573501410,1797102664949794
+SQL LIMIT 1 2^26 rep 3 verified query result with 1 public values, proof 91448.383491 ms
+
+[mega_sync-25.gy_i4a9w] incomplete
+MegaZK GPU lock waiting k=25 rep=0 unix=1797102508.156147
+MegaZK GPU lock acquired k=25 rep=0 unix=1797102749.287602
+MegaZK CUDA free=84477 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 0
+MegaZK GPU lock released k=25 rep=0 unix=1797102811.143085
+MegaZK GPU lock waiting k=25 rep=1 unix=1797103017.287310
+MegaZK GPU lock acquired k=25 rep=1 unix=1797103975.519129
+MegaZK CUDA free=83294 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 1
+MegaZK GPU lock released k=25 rep=1 unix=1797104036.124143
+MegaZK GPU lock waiting k=25 rep=2 unix=1797104240.325160
+MegaZK GPU lock acquired k=25 rep=2 unix=1797104315.254776
+MegaZK CUDA free=83817 MiB total=95319 MiB
+MegaZK verified 2^25 products on domain 2^21, rep 2
+MegaZK GPU lock released k=25 rep=2 unix=1797104375.835614
+
+[mega_sync-24.e6jfoyp0] verified
+MegaZK GPU lock waiting k=24 rep=0 unix=1797102400.067819
+MegaZK GPU lock acquired k=24 rep=0 unix=1797102719.294307
+MegaZK CUDA free=85071 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 0
+MegaZK GPU lock released k=24 rep=0 unix=1797102749.286700
+MegaZK GPU lock waiting k=24 rep=1 unix=1797102847.040299
+MegaZK GPU lock acquired k=24 rep=1 unix=1797102858.407823
+MegaZK CUDA free=83290 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 1
+MegaZK GPU lock released k=24 rep=1 unix=1797102887.607502
+MegaZK GPU lock waiting k=24 rep=2 unix=1797102982.602494
+MegaZK GPU lock acquired k=24 rep=2 unix=1797103207.325573
+MegaZK CUDA free=83292 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 2
+MegaZK GPU lock released k=24 rep=2 unix=1797103236.969758
+MegaZK GPU lock waiting k=24 rep=3 unix=1797103332.962705
+MegaZK GPU lock acquired k=24 rep=3 unix=1797104166.031073
+MegaZK CUDA free=82700 MiB total=95319 MiB
+MegaZK verified 2^24 products on domain 2^20, rep 3
+MegaZK GPU lock released k=24 rep=3 unix=1797104195.378965
+
+[mega_sync-26.29c5c_lk] incomplete
+
+[tensor-18.b9jdea5r] verified
+GPU NVIDIA H100 NVL, 83360 MiB free
+tensor 2^18 workspace 221.69 MiB, 83360.25 MiB free, mode=resident
+window,tensor,18,0,1797102665351790,1797102665367606
+tensor 2^18 rep 0 verified 2705856 bytes 15.814218 ms
+tensor 2^18 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,18,1,1797102665489342,1797102665529777
+tensor 2^18 rep 1 verified 2705856 bytes 40.434553 ms
+window,tensor,18,2,1797102665608261,1797102665621588
+tensor 2^18 rep 2 verified 2705856 bytes 13.326470 ms
+window,tensor,18,3,1797102665697799,1797102665713812
+tensor 2^18 rep 3 verified 2705856 bytes 16.012527 ms
+
+[tensor-27.wlyth3kc] verified
+GPU NVIDIA H100 NVL, 83953 MiB free
+tensor 2^27 workspace 78227.65 MiB, 83953.81 MiB free, mode=resident
+window,tensor,27,0,1797102686103449,1797102690811571
+tensor 2^27 rep 0 verified 50802240 bytes 4708.120020 ms
+tensor 2^27 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,27,1,1797102698280413,1797102702798375
+tensor 2^27 rep 1 verified 50802240 bytes 4517.961877 ms
+window,tensor,27,2,1797102705135793,1797102709765123
+tensor 2^27 rep 2 verified 50802240 bytes 4629.329261 ms
+window,tensor,27,3,1797102712100870,1797102716735493
+tensor 2^27 rep 3 verified 50802240 bytes 4634.622351 ms
+
+[cuzk_split-18.wu1mhkfx] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 224 MiB, tables 258 MiB, free 83883 MiB
+cuZK Groth16 2^18 key loaded
+points 18 0 2c8894376d4b79bde88cd42080b8678ec983b157e47d5ac61fb415fd8040a7cb 23fcea9fa6b7a0ff325930365347015f9b637572bad98f3ef0c3fb000d3c1903 1bc01298b3d261d9a25376af87cdaf37548e61b5d8a82c0299e9c190dd46fb4e 1dc1033a0a363b9373e95f9cf07fbe0cff633c3b9a4f4e56234a50a85a5f8a65 1c31a88e741304b857355d61ba5a7fba9cadc3b66951026d2b99ade770c4e1b5 228ded64802509c4986e3cc9f6203dd1869fd11d9070e5bc9c88fa589d7e5a12 02979b06a65ec51e40e025605b18e1a86284d37cedba2c554f502348c7abccf5 26fe2810d8cd57c91547b0f0e7c6f9a5dc6d44d6d116c77c7bda21f8d4e8451e
+points 18 1 1d74db51b120a4065e7df5eebc7f57a9c3cdfb9aeaddff7f90b0fddeb9a18147 1af50b914fe889553e301566e3d84b9b6c03da493f7138e7d01bfe26931d14ef 04141a5dd2b64f8ffde2e3e02981bbe8e3fa7be3eab3634112c770a07983cb12 115c14ec42fd6c225d84f17f50c88ebde530f9ead41367de9276a7b78b092017 238d585da8044b18675107cdd2964d34f3e6c4b457601d57e8210e170854dbd8 0a36f15abd47159ea1f0daaafc8574da6a77ec24c4b21a38b17adf4eb1b5d2cd 2903296725353fbd0e38f8a463ea6e5d4c9f0c1cb002c335b1b63c16a8ff2a18 25170fa3bad325c3723174cc5d85fcf65727a92fd09c2a4e46a7e2990847fc24
+points 18 2 23ea4e4d7febd78263b7187994f8e46d439691eaa9d5a33e1bb8de2bc6096143 25657dda2f74e8f384286746f7fbd7e4d76843bfb22c772f9844e1272f9c1c45 07ba559b867d02173067fb237d93fc15462d51aa834b3fdbe436e0f4a796ffb1 133b4dca174e2412115e604deff3b180532887176455e9cc15b2f0c4062a385f 005892cb3344c7549c6c0c4368363aa4ab069b6ade8938435fc9ec7fb5c90ea9 2b7608e8bb9dfdcb46e918120eb3020734865e51daf5ad6e53c7415a00db0211 0215d510c8565c6fd50858fcfc5fa958eb29feaaf67f9cb975bf4a9ec0714367 1223b372f3fa79e59bb354b3bcf9110d873f0893b329ba50d10b5d1193a54e41
+points 18 3 0a1729a4af14c81fb5db1242b215d4b9c3c2360a48365c3fd5ce3d7e43209939 0f977135352b39ccc7e2ed6f74aedc7b1691fcc84635cc0f871fd1ddf828bfcf 27ec170db8f395934601bd4fc2ad7ac1e88ee0008a9b99f8245563efde37eefe 212b39b3f0c383ee1702b4d29bd37dba2d05f51eee861ef16f667d29778b968f 1d9967df3d876d9327d432217a539f755ef96d1bd2c8ab80d7a078e84fcfdf9c 2011faefa780b94a404dec46267c229be8f4669d79b000197754b117d8487d55 11905084b6f966cfd7663f42850d12fb0f5ab30518ec7905af97e13ceb916c6d 2b5924e05e88e3d3bd995ac495b76bfafe7b8cbbd5723593b20daeccfe3f4a57
+cuZK proof 2^18 verified
+cuZK 2^18 rep 0 pairing verified
+cuZK 2^18 rep 1 pairing verified
+cuZK 2^18 rep 2 pairing verified
+cuZK 2^18 rep 3 pairing verified
+
+[flash-27.lnkrp18s] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^27 rejected wrong public output
+FlashProve 2^27 rejected tampered proof
+FlashProve proof 2^27 rep 0 verified 629880 bytes, 5638.889799 ms, encoding 2^29
+FlashProve proof 2^27 rep 1 verified 629816 bytes, 1850.555039 ms, encoding 2^29
+FlashProve proof 2^27 rep 2 verified 631128 bytes, 1945.126337 ms, encoding 2^29
+FlashProve proof 2^27 rep 3 verified 630456 bytes, 1917.252679 ms, encoding 2^29
+FlashProve 2^27 process CUDA pool high water 56352 MiB used, 56384 MiB reserved
+
+[mega_sync-18.b0jf2gtz] verified
+MegaZK GPU lock waiting k=18 rep=0 unix=1797102845.444392
+MegaZK GPU lock acquired k=18 rep=0 unix=1797102857.595611
+MegaZK CUDA free=83360 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 0
+MegaZK GPU lock released k=18 rep=0 unix=1797102858.407782
+MegaZK GPU lock waiting k=18 rep=1 unix=1797102859.695453
+MegaZK GPU lock acquired k=18 rep=1 unix=1797103206.674089
+MegaZK CUDA free=83292 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 1
+MegaZK GPU lock released k=18 rep=1 unix=1797103207.325512
+MegaZK GPU lock waiting k=18 rep=2 unix=1797103208.522012
+MegaZK GPU lock acquired k=18 rep=2 unix=1797104037.469471
+MegaZK CUDA free=83294 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 2
+MegaZK GPU lock released k=18 rep=2 unix=1797104038.083225
+MegaZK GPU lock waiting k=18 rep=3 unix=1797104039.283413
+MegaZK GPU lock acquired k=18 rep=3 unix=1797104314.568942
+MegaZK CUDA free=83817 MiB total=95319 MiB
+MegaZK verified 2^18 products on domain 2^14, rep 3
+MegaZK GPU lock released k=18 rep=3 unix=1797104315.254721
+
+[mega_sync-26.zs33o749] incomplete
+MegaZK GPU lock waiting k=26 rep=0 unix=1797103259.844647
+MegaZK GPU lock acquired k=26 rep=0 unix=1797104038.083290
+MegaZK CUDA free=82770 MiB total=95319 MiB
+MegaZK verified 2^26 products on domain 2^22, rep 0
+MegaZK GPU lock released k=26 rep=0 unix=1797104166.030950
+
+[halo_gpu_public-18.vwuroh7u] verified
+halo_gpu_public k=18 setting up 2^19 rows
+halo_gpu_public k=18 parameters ready
+halo_gpu_public k=18 setup 18.459s
+halo_gpu_public k=18 rejected wrong public output
+halo_gpu_public k=18 rep=0 verified 448 bytes proof 148.560 ms, quotient 14.031 ms
+halo_gpu_public k=18 rep=1 verified 448 bytes proof 169.863 ms, quotient 10.654 ms
+halo_gpu_public k=18 rep=2 verified 448 bytes proof 117.307 ms, quotient 9.926 ms
+halo_gpu_public k=18 rep=3 verified 448 bytes proof 137.898 ms, quotient 9.978 ms
+
+[cuzk_split-25.h0kztuyb] verified
+cuZK 2^14 matched all four reference proofs
+cuZK private MSM split into 2N + N points
+cuZK reusing all three quotient columns for MSM scratch
+cuZK workspace 4608 MiB, tables 33024 MiB, free 82766 MiB
+cuZK Groth16 2^25 key loaded
+points 25 0 0d44447f8d7b2f16e5ee64278cf649f948056807e6e42bb04b266a0fb5d5e713 130574713aac9a19be58496e5e88874b162247b5da0a59c2cc75f86f1f45fb21 01ad2f770b6239236334f51cd3ee7031fd0c0b4b05372ad4efcad141aa7ea49f 08506fe212cd88a003264c6f56131b0e57320120961f46e46c4de8e1bff12ccf 29a59987d1cded6c9a798af115f900be5c39cbcf62c5f1c30052d7fb09062b8a 0b953d036a0fa9d97cbb2580d5a0bdb90dda3b5f4af9960de94d057b46bcd082 21e32da90e8a347059989a5134232abaa37cc2a067bb9fc85c52c6c8a3f27987 15111e46109586960603dd110b7e58bafb310b29cb103ea904a57bd34bf9abb8
+points 25 1 2450a88a28d258963240dc9a12c35c3a4976fc2201e1f9f8ae7934aa6a5318f4 15164d3f77e5a2890fb5d8cb65d643d8cac45d3959ff0d084b0df0b56e93c5c4 07a0abfd9233ab41ee489dc82cf5887f21a8c7f2763eb8a43bb7c843a69c6b5a 1c62c4d594e023572801b1d21e9cb18af94caef73e9d4015dbab4290e027fddc 2c078260eb53741eca8c96540f23f2f179a72838eb85c9903b0d19e1f9dfc49d 1c9ab37b61999a29c2148a3fc57b72c2f70e527cad3471ae3f0470bf0338f0f0 19c3777c8a845befadda582cdb605ca3d29ea6c047bea7ee7626561f71b480f2 2653c0d108beb74cc7f51de0c5e99538a5cdfa21917b9fccf83afd8e54d28615
+points 25 2 24b42f83dab59afaa6c1c9cfc8987d1d863796d0c68f434f736d6aa068a4897b 0b606201e4b8bc621c044039daa2cf16f8ce2cbdb269ab664e7f6b918caa5a52 07ddc5d648e5134b6b5e218632e71756547e1b495f5933fcad81881acfbbacba 19c1a761ab1469d60286b571cf93c8565eabbfc9e662dbf80f861c81597fe6a8 1792596529c8958e4a162b549890511ff8723767fdb19ed2e99b57fdb3e2c1fc 0f3e08cd0cc2aa944ccc996eda42ffc4e2a4cd0011e7672932eb084a370ebb16 24552357f6e66629996c51210efd7f5b42e2621f66158a9a1469f39a3f801026 2fc2b91748e1a7e948a0ebad16000138a8f4426fe03cc4f41a3e8e986f51bcc1
+points 25 3 2b23578cb539d06c8d86164f575b2ccefc775752c921f21e3e5734e513d82144 214ca6d1f60be1c0bf8e8ef399816719ed6bba9355ebcf7285d2790fef0b5e13 1197d86aa580fd5d61a44e7839de8af1fa3c2895b073e0801c516434262598c8 1a6cc56e52019f7981b25859ac4a555de230e2877408d3f18654d6c1ca9d7a4d 1c584008fc2fb916937913bb661b977f3e939ddd700f8a59573221723591076b 1739e840de7431c2cf09a900ceb6b29a3a10bd23c97bb15f18a911151ea94907 07b3208d0c6b1b2ecc4df184519de175d4b3edc29c7222f066cdd8c94a0801f9 0aa935a6026e125ec4d44731920a29e0b0a0fc580b00eef94d15211ccbb95bdf
+cuZK proof 2^25 verified
+cuZK 2^25 rep 0 pairing verified
+cuZK 2^25 rep 1 pairing verified
+cuZK 2^25 rep 2 pairing verified
+cuZK 2^25 rep 3 pairing verified
+
+[sql_first-18.0nbxlgfo] verified
+SQL LIMIT 1 2^18 setup took 0.683s
+window,sql_first,18,0,1797103202843215,1797103204758556
+SQL LIMIT 1 2^18 rejected wrong first product
+SQL LIMIT 1 2^18 rep 0 verified query result with 1 public values, proof 1915.340199 ms
+window,sql_first,18,1,1797103205094011,1797103205528741
+SQL LIMIT 1 2^18 rep 1 verified query result with 1 public values, proof 434.729247 ms
+window,sql_first,18,2,1797103205562550,1797103206080980
+SQL LIMIT 1 2^18 rep 2 verified query result with 1 public values, proof 518.427571 ms
+window,sql_first,18,3,1797103206085550,1797103206562378
+SQL LIMIT 1 2^18 rep 3 verified query result with 1 public values, proof 476.826751 ms
+
+[sql_first-27.t5j8hykw] verified
+SQL LIMIT 1 2^27 setup took 324.430s
+window,sql_first,27,0,1797103246093362,1797103423018112
+SQL LIMIT 1 2^27 rejected wrong first product
+SQL LIMIT 1 2^27 rep 0 verified query result with 1 public values, proof 176924.748534 ms
+window,sql_first,27,1,1797103423024659,1797103604806618
+SQL LIMIT 1 2^27 rep 1 verified query result with 1 public values, proof 181781.712914 ms
+window,sql_first,27,2,1797103604859849,1797103788691860
+SQL LIMIT 1 2^27 rep 2 verified query result with 1 public values, proof 183832.010147 ms
+window,sql_first,27,3,1797103788702988,1797103975241388
+SQL LIMIT 1 2^27 rep 3 verified query result with 1 public values, proof 186538.104878 ms
+
+[flash-20.ioncdy_h] verified
+GPU NVIDIA H100 NVL
+FlashProve 2^20 rejected wrong public output
+FlashProve 2^20 rejected tampered proof
+FlashProve proof 2^20 rep 0 verified 372736 bytes, 172.054297 ms, encoding 2^22
+FlashProve proof 2^20 rep 1 verified 370272 bytes, 97.341535 ms, encoding 2^22
+FlashProve proof 2^20 rep 2 verified 370408 bytes, 80.865450 ms, encoding 2^22
+FlashProve proof 2^20 rep 3 verified 371272 bytes, 78.152404 ms, encoding 2^22
+FlashProve 2^20 process CUDA pool high water 856 MiB used, 864 MiB reserved
+
+[halo_gpu_public-25.kjjybppp] verified
+halo_gpu_public k=25 setting up 2^26 rows
+halo_gpu_public k=25 parameters ready
+halo_gpu_public k=25 setup 1416.186s
+halo_gpu_public k=25 rejected wrong public output
+halo_gpu_public k=25 rep=0 verified 448 bytes proof 14138.357 ms, quotient 1527.797 ms
+halo_gpu_public k=25 rep=1 verified 448 bytes proof 12255.888 ms, quotient 1041.385 ms
+halo_gpu_public k=25 rep=2 verified 448 bytes proof 12222.013 ms, quotient 1087.990 ms
+halo_gpu_public k=25 rep=3 verified 448 bytes proof 12257.149 ms, quotient 1070.078 ms
+
+[tensor-20.yqd6mfwi] verified
+GPU NVIDIA H100 NVL, 83294 MiB free
+tensor 2^20 workspace 875.07 MiB, 83294.25 MiB free, mode=resident
+window,tensor,20,0,1797104313552088,1797104313608193
+tensor 2^20 rep 0 verified 5089984 bytes 56.103626 ms
+tensor 2^20 rejected incorrect public result, round message, Merkle path and last product
+window,tensor,20,1,1797104313854437,1797104313898378
+tensor 2^20 rep 1 verified 5089984 bytes 43.941283 ms
+window,tensor,20,2,1797104314057296,1797104314110069
+tensor 2^20 rep 2 verified 5089984 bytes 52.772437 ms
+window,tensor,20,3,1797104314269690,1797104314314160
+tensor 2^20 rep 3 verified 5089984 bytes 44.469995 ms
+
+[mega_sync-20.5zbu9_lm] incomplete
+MegaZK GPU lock waiting k=20 rep=0 unix=1797104320.347027
+
+[cuzk_split-20.klptxqnk] incomplete

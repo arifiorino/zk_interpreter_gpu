@@ -1,0 +1,1185 @@
+[primitives/msm]
+GPU NVIDIA H100 NVL
+icicle msm 2^10 ... verified
+icicle msm_host 2^10 ... verified
+halo_gpu msm 2^10 ... verified
+halo_gpu msm_host 2^10 ... verified
+blitzar msm_host 2^10 ... verified
+icicle msm 2^12 ... verified
+icicle msm_host 2^12 ... verified
+halo_gpu msm 2^12 ... verified
+halo_gpu msm_host 2^12 ... verified
+blitzar msm_host 2^12 ... verified
+icicle msm 2^14 ... verified
+icicle msm_host 2^14 ... verified
+halo_gpu msm 2^14 ... verified
+halo_gpu msm_host 2^14 ... verified
+blitzar msm_host 2^14 ... verified
+icicle msm 2^16 ... verified
+icicle msm_host 2^16 ... verified
+halo_gpu msm 2^16 ... verified
+halo_gpu msm_host 2^16 ... verified
+blitzar msm_host 2^16 ... verified
+icicle msm 2^18 ... verified
+icicle msm_host 2^18 ... verified
+halo_gpu msm 2^18 ... verified
+halo_gpu msm_host 2^18 ... verified
+blitzar msm_host 2^18 ... verified
+icicle msm 2^20 ... verified
+icicle msm_host 2^20 ... verified
+halo_gpu msm 2^20 ... verified
+halo_gpu msm_host 2^20 ... verified
+blitzar msm_host 2^20 ... verified
+icicle msm 2^22 ... verified
+icicle msm_host 2^22 ... verified
+halo_gpu msm 2^22 ... verified
+halo_gpu msm_host 2^22 ... verified
+blitzar msm_host 2^22 ... verified
+
+[primitives/ntt]
+GPU NVIDIA H100 NVL
+icicle mul 2^10 ... verified
+icicle ntt 2^10 ... verified
+icicle ntt_host 2^10 ... verified
+icicle bare_quotient 2^10 ... verified
+halo_gpu mul 2^10 ... verified
+halo_gpu ntt 2^10 ... verified
+halo_gpu ntt_host 2^10 ... verified
+halo_gpu bare_quotient 2^10 ... verified
+icicle mul 2^12 ... verified
+icicle ntt 2^12 ... verified
+icicle ntt_host 2^12 ... verified
+icicle bare_quotient 2^12 ... verified
+halo_gpu mul 2^12 ... verified
+halo_gpu ntt 2^12 ... verified
+halo_gpu ntt_host 2^12 ... verified
+halo_gpu bare_quotient 2^12 ... verified
+icicle mul 2^14 ... verified
+icicle ntt 2^14 ... verified
+icicle ntt_host 2^14 ... verified
+icicle bare_quotient 2^14 ... verified
+halo_gpu mul 2^14 ... verified
+halo_gpu ntt 2^14 ... verified
+halo_gpu ntt_host 2^14 ... verified
+halo_gpu bare_quotient 2^14 ... verified
+icicle mul 2^16 ... verified
+icicle ntt 2^16 ... verified
+icicle ntt_host 2^16 ... verified
+icicle bare_quotient 2^16 ... verified
+halo_gpu mul 2^16 ... verified
+halo_gpu ntt 2^16 ... verified
+halo_gpu ntt_host 2^16 ... verified
+halo_gpu bare_quotient 2^16 ... verified
+icicle mul 2^18 ... verified
+icicle ntt 2^18 ... verified
+icicle ntt_host 2^18 ... verified
+icicle bare_quotient 2^18 ... verified
+halo_gpu mul 2^18 ... verified
+halo_gpu ntt 2^18 ... verified
+halo_gpu ntt_host 2^18 ... verified
+halo_gpu bare_quotient 2^18 ... verified
+icicle mul 2^20 ... verified
+icicle ntt 2^20 ... verified
+icicle ntt_host 2^20 ... verified
+icicle bare_quotient 2^20 ... verified
+halo_gpu mul 2^20 ... verified
+halo_gpu ntt 2^20 ... verified
+halo_gpu ntt_host 2^20 ... verified
+halo_gpu bare_quotient 2^20 ... verified
+icicle mul 2^22 ... verified
+icicle ntt 2^22 ... verified
+icicle ntt_host 2^22 ... verified
+icicle bare_quotient 2^22 ... verified
+halo_gpu mul 2^22 ... verified
+halo_gpu ntt 2^22 ... verified
+halo_gpu ntt_host 2^22 ... verified
+halo_gpu bare_quotient 2^22 ... verified
+
+[primitives/flash]
+FlashProve coset_ntt 2^10 verified against CPU
+FlashProve coset_ntt_host 2^10 verified against CPU
+FlashProve coset_ntt 2^12 verified against CPU
+FlashProve coset_ntt_host 2^12 verified against CPU
+FlashProve coset_ntt 2^14 verified against CPU
+FlashProve coset_ntt_host 2^14 verified against CPU
+FlashProve coset_ntt 2^16 verified against CPU
+FlashProve coset_ntt_host 2^16 verified against CPU
+FlashProve coset_ntt 2^18 verified against CPU
+FlashProve coset_ntt_host 2^18 verified against CPU
+FlashProve coset_ntt 2^20 verified against CPU
+FlashProve coset_ntt_host 2^20 verified against CPU
+FlashProve coset_ntt 2^22 verified against CPU
+FlashProve coset_ntt_host 2^22 verified against CPU
+
+[halo/gpu]
+halo_gpu k=10 rep=0 verified 416 bytes proof 30.297 ms, quotient 1.410 ms
+halo_gpu k=10 rep=1 verified 416 bytes proof 29.809 ms, quotient 1.359 ms
+halo_gpu k=10 rep=2 verified 416 bytes proof 29.433 ms, quotient 1.354 ms
+halo_gpu k=10 rep=3 verified 416 bytes proof 29.459 ms, quotient 1.355 ms
+halo_gpu k=12 rep=0 verified 416 bytes proof 71.656 ms, quotient 1.502 ms
+halo_gpu k=12 rep=1 verified 416 bytes proof 71.460 ms, quotient 1.498 ms
+halo_gpu k=12 rep=2 verified 416 bytes proof 71.612 ms, quotient 1.504 ms
+halo_gpu k=12 rep=3 verified 416 bytes proof 71.438 ms, quotient 1.498 ms
+halo_gpu k=14 rep=0 verified 416 bytes proof 30.547 ms, quotient 1.756 ms
+halo_gpu k=14 rep=1 verified 416 bytes proof 28.803 ms, quotient 1.764 ms
+halo_gpu k=14 rep=2 verified 416 bytes proof 28.082 ms, quotient 1.762 ms
+halo_gpu k=14 rep=3 verified 416 bytes proof 28.129 ms, quotient 1.765 ms
+halo_gpu k=16 rep=0 verified 416 bytes proof 56.306 ms, quotient 2.760 ms
+halo_gpu k=16 rep=1 verified 416 bytes proof 47.411 ms, quotient 2.411 ms
+halo_gpu k=16 rep=2 verified 416 bytes proof 44.813 ms, quotient 2.414 ms
+halo_gpu k=16 rep=3 verified 416 bytes proof 44.025 ms, quotient 2.409 ms
+halo_gpu k=18 rep=0 verified 416 bytes proof 117.441 ms, quotient 9.553 ms
+halo_gpu k=18 rep=1 verified 416 bytes proof 93.148 ms, quotient 7.771 ms
+halo_gpu k=18 rep=2 verified 416 bytes proof 90.291 ms, quotient 7.733 ms
+halo_gpu k=18 rep=3 verified 416 bytes proof 91.819 ms, quotient 7.779 ms
+halo_gpu k=20 rep=0 verified 416 bytes proof 382.939 ms, quotient 42.682 ms
+halo_gpu k=20 rep=1 verified 416 bytes proof 312.432 ms, quotient 17.653 ms
+halo_gpu k=20 rep=2 verified 416 bytes proof 323.181 ms, quotient 17.711 ms
+halo_gpu k=20 rep=3 verified 416 bytes proof 335.276 ms, quotient 17.684 ms
+halo_gpu k=22 rep=0 verified 416 bytes proof 1526.807 ms, quotient 218.051 ms
+halo_gpu k=22 rep=1 verified 416 bytes proof 1205.937 ms, quotient 58.998 ms
+halo_gpu k=22 rep=2 verified 416 bytes proof 1207.988 ms, quotient 58.526 ms
+halo_gpu k=22 rep=3 verified 416 bytes proof 1206.819 ms, quotient 58.819 ms
+
+[halo/gpu_public]
+halo_gpu_public k=10 rejected wrong public output
+halo_gpu_public k=10 rep=0 verified 448 bytes proof 31.798 ms, quotient 1.873 ms
+halo_gpu_public k=10 rep=1 verified 448 bytes proof 31.114 ms, quotient 1.839 ms
+halo_gpu_public k=10 rep=2 verified 448 bytes proof 30.857 ms, quotient 1.840 ms
+halo_gpu_public k=10 rep=3 verified 448 bytes proof 30.901 ms, quotient 1.841 ms
+halo_gpu_public k=12 rejected wrong public output
+halo_gpu_public k=12 rep=0 verified 448 bytes proof 73.368 ms, quotient 2.009 ms
+halo_gpu_public k=12 rep=1 verified 448 bytes proof 74.027 ms, quotient 2.008 ms
+halo_gpu_public k=12 rep=2 verified 448 bytes proof 74.205 ms, quotient 2.008 ms
+halo_gpu_public k=12 rep=3 verified 448 bytes proof 74.408 ms, quotient 2.012 ms
+halo_gpu_public k=14 rejected wrong public output
+halo_gpu_public k=14 rep=0 verified 448 bytes proof 31.915 ms, quotient 2.337 ms
+halo_gpu_public k=14 rep=1 verified 448 bytes proof 30.233 ms, quotient 2.338 ms
+halo_gpu_public k=14 rep=2 verified 448 bytes proof 29.327 ms, quotient 2.334 ms
+halo_gpu_public k=14 rep=3 verified 448 bytes proof 29.126 ms, quotient 2.328 ms
+halo_gpu_public k=16 rejected wrong public output
+halo_gpu_public k=16 rep=0 verified 448 bytes proof 56.249 ms, quotient 3.998 ms
+halo_gpu_public k=16 rep=1 verified 448 bytes proof 48.919 ms, quotient 3.171 ms
+halo_gpu_public k=16 rep=2 verified 448 bytes proof 46.458 ms, quotient 3.158 ms
+halo_gpu_public k=16 rep=3 verified 448 bytes proof 46.746 ms, quotient 3.143 ms
+halo_gpu_public k=18 rejected wrong public output
+halo_gpu_public k=18 rep=0 verified 448 bytes proof 132.681 ms, quotient 13.296 ms
+halo_gpu_public k=18 rep=1 verified 448 bytes proof 105.315 ms, quotient 9.879 ms
+halo_gpu_public k=18 rep=2 verified 448 bytes proof 103.830 ms, quotient 9.892 ms
+halo_gpu_public k=18 rep=3 verified 448 bytes proof 102.103 ms, quotient 9.873 ms
+halo_gpu_public k=20 rejected wrong public output
+halo_gpu_public k=20 rep=0 verified 448 bytes proof 426.936 ms, quotient 49.678 ms
+halo_gpu_public k=20 rep=1 verified 448 bytes proof 358.577 ms, quotient 22.211 ms
+halo_gpu_public k=20 rep=2 verified 448 bytes proof 358.031 ms, quotient 22.216 ms
+halo_gpu_public k=20 rep=3 verified 448 bytes proof 357.279 ms, quotient 22.274 ms
+halo_gpu_public k=22 rejected wrong public output
+halo_gpu_public k=22 rep=0 verified 448 bytes proof 1928.699 ms, quotient 155.611 ms
+halo_gpu_public k=22 rep=1 verified 448 bytes proof 1366.381 ms, quotient 73.257 ms
+halo_gpu_public k=22 rep=2 verified 448 bytes proof 1371.477 ms, quotient 73.944 ms
+halo_gpu_public k=22 rep=3 verified 448 bytes proof 1367.964 ms, quotient 73.618 ms
+
+[halo/cpu]
+halo_cpu k=10 rep=0 verified 1216 bytes proof 110.577 ms, quotient 1.329 ms
+halo_cpu k=10 rep=1 verified 1216 bytes proof 110.401 ms, quotient 1.281 ms
+halo_cpu k=10 rep=2 verified 1216 bytes proof 110.523 ms, quotient 1.351 ms
+halo_cpu k=10 rep=3 verified 1216 bytes proof 110.041 ms, quotient 1.192 ms
+halo_cpu k=12 rep=0 verified 1344 bytes proof 342.115 ms, quotient 4.351 ms
+halo_cpu k=12 rep=1 verified 1344 bytes proof 354.251 ms, quotient 4.314 ms
+halo_cpu k=12 rep=2 verified 1344 bytes proof 353.930 ms, quotient 4.455 ms
+halo_cpu k=12 rep=3 verified 1344 bytes proof 353.569 ms, quotient 4.366 ms
+halo_cpu k=14 rep=0 verified 1472 bytes proof 1231.999 ms, quotient 13.463 ms
+halo_cpu k=14 rep=1 verified 1472 bytes proof 1206.141 ms, quotient 12.663 ms
+halo_cpu k=14 rep=2 verified 1472 bytes proof 1201.506 ms, quotient 12.898 ms
+halo_cpu k=14 rep=3 verified 1472 bytes proof 1204.530 ms, quotient 12.730 ms
+halo_cpu k=16 rep=0 verified 1600 bytes proof 4403.228 ms, quotient 53.138 ms
+halo_cpu k=16 rep=1 verified 1600 bytes proof 4394.762 ms, quotient 51.778 ms
+halo_cpu k=16 rep=2 verified 1600 bytes proof 4387.074 ms, quotient 53.643 ms
+halo_cpu k=16 rep=3 verified 1600 bytes proof 4388.419 ms, quotient 52.112 ms
+halo_cpu k=18 rep=0 verified 1728 bytes proof 16938.512 ms, quotient 241.108 ms
+halo_cpu k=18 rep=1 verified 1728 bytes proof 16838.491 ms, quotient 239.248 ms
+halo_cpu k=18 rep=2 verified 1728 bytes proof 16944.932 ms, quotient 238.701 ms
+halo_cpu k=18 rep=3 verified 1728 bytes proof 16838.946 ms, quotient 218.943 ms
+
+[halo/ntt]
+halo_cpu Pasta Fp forward NTT k=10 verified
+halo_cpu Pasta Fp forward NTT k=12 verified
+halo_cpu Pasta Fp forward NTT k=14 verified
+halo_cpu Pasta Fp forward NTT k=16 verified
+halo_cpu Pasta Fp forward NTT k=18 verified
+halo_cpu Pasta Fp forward NTT k=20 verified
+halo_cpu Pasta Fp forward NTT k=22 verified
+
+[halo/msm]
+halo_cpu Vesta MSM k=10 verified
+halo_cpu Vesta MSM k=12 verified
+halo_cpu Vesta MSM k=14 verified
+halo_cpu Vesta MSM k=16 verified
+halo_cpu Vesta MSM k=18 verified
+halo_cpu Vesta MSM k=20 verified
+halo_cpu Vesta MSM k=22 verified
+
+[halo/mul]
+halo_cpu Pasta Fp mul k=10 verified
+halo_cpu Pasta Fp mul k=12 verified
+halo_cpu Pasta Fp mul k=14 verified
+halo_cpu Pasta Fp mul k=16 verified
+halo_cpu Pasta Fp mul k=18 verified
+halo_cpu Pasta Fp mul k=20 verified
+halo_cpu Pasta Fp mul k=22 verified
+
+[halo/bare_quotient]
+halo_cpu Pasta Fp bare_quotient k=10 verified
+halo_cpu Pasta Fp bare_quotient k=12 verified
+halo_cpu Pasta Fp bare_quotient k=14 verified
+halo_cpu Pasta Fp bare_quotient k=16 verified
+halo_cpu Pasta Fp bare_quotient k=18 verified
+halo_cpu Pasta Fp bare_quotient k=20 verified
+halo_cpu Pasta Fp bare_quotient k=22 verified
+
+[cuzk/cuzk]
+cuZK ntt 2^10 verified
+cuZK quotient 2^10 verified
+cuZK msm 2^10 verified
+cuZK ntt 2^12 verified
+cuZK quotient 2^12 verified
+cuZK msm 2^12 verified
+cuZK ntt 2^14 verified
+cuZK quotient 2^14 verified
+cuZK msm 2^14 verified
+cuZK ntt 2^16 verified
+cuZK quotient 2^16 verified
+cuZK msm 2^16 verified
+cuZK ntt 2^18 verified
+cuZK quotient 2^18 verified
+cuZK msm 2^18 verified
+cuZK ntt 2^20 verified
+cuZK quotient 2^20 verified
+cuZK msm 2^20 verified
+cuZK ntt 2^22 verified
+cuZK quotient 2^22 verified
+cuZK msm 2^22 verified
+
+[cuzk/proof]
+cuZK proof 2^10 verified
+cuZK proof 2^12 verified
+cuZK proof 2^14 verified
+cuZK proof 2^16 verified
+cuZK proof 2^18 verified
+cuZK proof 2^20 verified
+cuZK proof 2^22 verified
+
+[mega/proof]
+MegaZK verified 2^10 products on domain 2^10, rep 0
+MegaZK verified 2^10 products on domain 2^10, rep 1
+MegaZK verified 2^10 products on domain 2^10, rep 2
+MegaZK verified 2^10 products on domain 2^10, rep 3
+MegaZK verified 2^12 products on domain 2^10, rep 0
+MegaZK verified 2^12 products on domain 2^10, rep 1
+MegaZK verified 2^12 products on domain 2^10, rep 2
+MegaZK verified 2^12 products on domain 2^10, rep 3
+MegaZK verified 2^14 products on domain 2^10, rep 0
+MegaZK verified 2^14 products on domain 2^10, rep 1
+MegaZK verified 2^14 products on domain 2^10, rep 2
+MegaZK verified 2^14 products on domain 2^10, rep 3
+MegaZK verified 2^16 products on domain 2^12, rep 0
+MegaZK verified 2^16 products on domain 2^12, rep 1
+MegaZK verified 2^16 products on domain 2^12, rep 2
+MegaZK verified 2^16 products on domain 2^12, rep 3
+MegaZK verified 2^18 products on domain 2^14, rep 0
+MegaZK verified 2^18 products on domain 2^14, rep 1
+MegaZK verified 2^18 products on domain 2^14, rep 2
+MegaZK verified 2^18 products on domain 2^14, rep 3
+MegaZK verified 2^20 products on domain 2^16, rep 0
+MegaZK verified 2^20 products on domain 2^16, rep 1
+MegaZK verified 2^20 products on domain 2^16, rep 2
+MegaZK verified 2^20 products on domain 2^16, rep 3
+MegaZK verified 2^22 products on domain 2^18, rep 0
+MegaZK verified 2^22 products on domain 2^18, rep 1
+MegaZK verified 2^22 products on domain 2^18, rep 2
+MegaZK verified 2^22 products on domain 2^18, rep 3
+
+[mega/primitives]
+MegaZK verified 2^10 mul against CPU
+MegaZK verified 2^10 ntt against CPU
+MegaZK verified 2^10 ntt_host against CPU
+MegaZK verified 2^10 bare_quotient against CPU
+MegaZK verified 2^12 mul against CPU
+MegaZK verified 2^12 ntt against CPU
+MegaZK verified 2^12 ntt_host against CPU
+MegaZK verified 2^12 bare_quotient against CPU
+MegaZK verified 2^14 mul against CPU
+MegaZK verified 2^14 ntt against CPU
+MegaZK verified 2^14 ntt_host against CPU
+MegaZK verified 2^14 bare_quotient against CPU
+MegaZK verified 2^16 mul against CPU
+MegaZK verified 2^16 ntt against CPU
+MegaZK verified 2^16 ntt_host against CPU
+MegaZK verified 2^16 bare_quotient against CPU
+MegaZK verified 2^18 mul against CPU
+MegaZK verified 2^18 ntt against CPU
+MegaZK verified 2^18 ntt_host against CPU
+MegaZK verified 2^18 bare_quotient against CPU
+MegaZK verified 2^20 mul against CPU
+MegaZK verified 2^20 ntt against CPU
+MegaZK verified 2^20 ntt_host against CPU
+MegaZK verified 2^20 bare_quotient against CPU
+MegaZK verified 2^22 mul against CPU
+MegaZK verified 2^22 ntt against CPU
+MegaZK verified 2^22 ntt_host against CPU
+MegaZK verified 2^22 bare_quotient against CPU
+
+[final/flash]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected wrong public output
+FlashProve 2^10 rejected tampered proof
+FlashProve proof 2^10 rep 0 verified 129192 bytes, 49.567484 ms, encoding 2^12
+FlashProve proof 2^10 rep 1 verified 129816 bytes, 8.815362 ms, encoding 2^12
+FlashProve proof 2^10 rep 2 verified 130320 bytes, 8.751432 ms, encoding 2^12
+FlashProve proof 2^10 rep 3 verified 129464 bytes, 8.640355 ms, encoding 2^12
+FlashProve 2^12 rejected wrong public output
+FlashProve 2^12 rejected tampered proof
+FlashProve proof 2^12 rep 0 verified 186088 bytes, 19.856195 ms, encoding 2^14
+FlashProve proof 2^12 rep 1 verified 186408 bytes, 11.309684 ms, encoding 2^14
+FlashProve proof 2^12 rep 2 verified 186584 bytes, 11.213339 ms, encoding 2^14
+FlashProve proof 2^12 rep 3 verified 185552 bytes, 11.145390 ms, encoding 2^14
+FlashProve 2^14 rejected wrong public output
+FlashProve 2^14 rejected tampered proof
+FlashProve proof 2^14 rep 0 verified 214328 bytes, 13.436564 ms, encoding 2^16
+FlashProve proof 2^14 rep 1 verified 214096 bytes, 12.212996 ms, encoding 2^16
+FlashProve proof 2^14 rep 2 verified 214392 bytes, 12.096363 ms, encoding 2^16
+FlashProve proof 2^14 rep 3 verified 213736 bytes, 12.080826 ms, encoding 2^16
+FlashProve 2^16 rejected wrong public output
+FlashProve 2^16 rejected tampered proof
+FlashProve proof 2^16 rep 0 verified 273352 bytes, 16.270290 ms, encoding 2^18
+FlashProve proof 2^16 rep 1 verified 271808 bytes, 13.340102 ms, encoding 2^18
+FlashProve proof 2^16 rep 2 verified 274312 bytes, 13.230843 ms, encoding 2^18
+FlashProve proof 2^16 rep 3 verified 273960 bytes, 13.183179 ms, encoding 2^18
+FlashProve 2^18 rejected wrong public output
+FlashProve 2^18 rejected tampered proof
+FlashProve proof 2^18 rep 0 verified 332712 bytes, 26.614711 ms, encoding 2^20
+FlashProve proof 2^18 rep 1 verified 332456 bytes, 18.985417 ms, encoding 2^20
+FlashProve proof 2^18 rep 2 verified 332744 bytes, 18.833112 ms, encoding 2^20
+FlashProve proof 2^18 rep 3 verified 333216 bytes, 18.960642 ms, encoding 2^20
+FlashProve 2^20 rejected wrong public output
+FlashProve 2^20 rejected tampered proof
+FlashProve proof 2^20 rep 0 verified 371480 bytes, 55.498042 ms, encoding 2^22
+FlashProve proof 2^20 rep 1 verified 371392 bytes, 28.510113 ms, encoding 2^22
+FlashProve proof 2^20 rep 2 verified 370792 bytes, 28.126524 ms, encoding 2^22
+FlashProve proof 2^20 rep 3 verified 371448 bytes, 28.129592 ms, encoding 2^22
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 472776 bytes, 178.089685 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 473384 bytes, 68.428606 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 472072 bytes, 68.468793 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 473672 bytes, 68.814502 ms, encoding 2^24
+
+[final/flash_native]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected tampered proof
+FlashProve native 2^10 rep 0 verified 128776 bytes, 47.303142 ms, encoding 2^12
+FlashProve native 2^10 rep 1 verified 129336 bytes, 9.035038 ms, encoding 2^12
+FlashProve native 2^10 rep 2 verified 129832 bytes, 9.035389 ms, encoding 2^12
+FlashProve native 2^10 rep 3 verified 128896 bytes, 9.021661 ms, encoding 2^12
+FlashProve 2^12 rejected tampered proof
+FlashProve native 2^12 rep 0 verified 183504 bytes, 23.010170 ms, encoding 2^14
+FlashProve native 2^12 rep 1 verified 184872 bytes, 14.119741 ms, encoding 2^14
+FlashProve native 2^12 rep 2 verified 186296 bytes, 14.154861 ms, encoding 2^14
+FlashProve native 2^12 rep 3 verified 184232 bytes, 14.081111 ms, encoding 2^14
+FlashProve 2^14 rejected tampered proof
+FlashProve native 2^14 rep 0 verified 214488 bytes, 27.769796 ms, encoding 2^16
+FlashProve native 2^14 rep 1 verified 215000 bytes, 26.510470 ms, encoding 2^16
+FlashProve native 2^14 rep 2 verified 213464 bytes, 26.566382 ms, encoding 2^16
+FlashProve native 2^14 rep 3 verified 214296 bytes, 26.426731 ms, encoding 2^16
+FlashProve 2^16 rejected tampered proof
+FlashProve native 2^16 rep 0 verified 271968 bytes, 83.203026 ms, encoding 2^18
+FlashProve native 2^16 rep 1 verified 274312 bytes, 78.949232 ms, encoding 2^18
+FlashProve native 2^16 rep 2 verified 273536 bytes, 78.441873 ms, encoding 2^18
+FlashProve native 2^16 rep 3 verified 271520 bytes, 79.030932 ms, encoding 2^18
+FlashProve 2^18 rejected tampered proof
+FlashProve native 2^18 rep 0 verified 331744 bytes, 310.408381 ms, encoding 2^20
+FlashProve native 2^18 rep 1 verified 333128 bytes, 307.867094 ms, encoding 2^20
+FlashProve native 2^18 rep 2 verified 333088 bytes, 304.353795 ms, encoding 2^20
+FlashProve native 2^18 rep 3 verified 332672 bytes, 302.760068 ms, encoding 2^20
+FlashProve 2^20 rejected tampered proof
+FlashProve native 2^20 rep 0 verified 371432 bytes, 1273.756195 ms, encoding 2^22
+FlashProve native 2^20 rep 1 verified 369504 bytes, 1247.135831 ms, encoding 2^22
+FlashProve native 2^20 rep 2 verified 371432 bytes, 1250.053287 ms, encoding 2^22
+FlashProve native 2^20 rep 3 verified 370600 bytes, 1254.913591 ms, encoding 2^22
+FlashProve 2^22 rejected tampered proof
+FlashProve native 2^22 rep 0 verified 473064 bytes, 5381.874766 ms, encoding 2^24
+FlashProve native 2^22 rep 1 verified 472072 bytes, 5289.824030 ms, encoding 2^24
+FlashProve native 2^22 rep 2 verified 472864 bytes, 5287.515759 ms, encoding 2^24
+FlashProve native 2^22 rep 3 verified 474088 bytes, 5286.419690 ms, encoding 2^24
+
+[final/tensor]
+GPU NVIDIA H100 NVL, 21741 MiB free
+tensor 2^10 rep 0 verified 394688 bytes 4.311559 ms
+tensor 2^10 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^10 rep 1 verified 394688 bytes 1.923282 ms
+tensor 2^10 rep 2 verified 394688 bytes 1.970773 ms
+tensor 2^10 rep 3 verified 394688 bytes 1.929676 ms
+tensor 2^12 rep 0 verified 566976 bytes 2.568546 ms
+tensor 2^12 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^12 rep 1 verified 566976 bytes 2.506422 ms
+tensor 2^12 rep 2 verified 566976 bytes 2.475168 ms
+tensor 2^12 rep 3 verified 566976 bytes 2.471730 ms
+tensor 2^14 rep 0 verified 886720 bytes 3.626666 ms
+tensor 2^14 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^14 rep 1 verified 886720 bytes 3.484951 ms
+tensor 2^14 rep 2 verified 886720 bytes 3.496823 ms
+tensor 2^14 rep 3 verified 886720 bytes 3.507284 ms
+tensor 2^16 rep 0 verified 1501376 bytes 6.296322 ms
+tensor 2^16 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^16 rep 1 verified 1501376 bytes 6.244285 ms
+tensor 2^16 rep 2 verified 1501376 bytes 6.268566 ms
+tensor 2^16 rep 3 verified 1501376 bytes 6.308496 ms
+tensor 2^18 rep 0 verified 2705856 bytes 13.246776 ms
+tensor 2^18 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^18 rep 1 verified 2705856 bytes 13.536448 ms
+tensor 2^18 rep 2 verified 2705856 bytes 13.219659 ms
+tensor 2^18 rep 3 verified 2705856 bytes 13.167941 ms
+tensor 2^20 rep 0 verified 5089984 bytes 36.060804 ms
+tensor 2^20 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^20 rep 1 verified 5089984 bytes 35.049815 ms
+tensor 2^20 rep 2 verified 5089984 bytes 35.632413 ms
+tensor 2^20 rep 3 verified 5089984 bytes 38.562591 ms
+tensor 2^22 rep 0 verified 9833408 bytes 119.930906 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^22 rep 1 verified 9833408 bytes 120.782802 ms
+tensor 2^22 rep 2 verified 9833408 bytes 119.077448 ms
+tensor 2^22 rep 3 verified 9833408 bytes 130.961744 ms
+
+[final/sql]
+SQL 2^10 rejected wrong first product
+SQL 2^10 rep 0 verified query result with 1024 public values, proof 2173.231955 ms
+SQL 2^10 rep 1 verified query result with 1024 public values, proof 2122.233184 ms
+SQL 2^10 rep 2 verified query result with 1024 public values, proof 2119.943373 ms
+SQL 2^10 rep 3 verified query result with 1024 public values, proof 2122.909950 ms
+SQL 2^12 rejected wrong first product
+SQL 2^12 rep 0 verified query result with 4096 public values, proof 2139.298889 ms
+SQL 2^12 rep 1 verified query result with 4096 public values, proof 2135.198696 ms
+SQL 2^12 rep 2 verified query result with 4096 public values, proof 2135.129452 ms
+SQL 2^12 rep 3 verified query result with 4096 public values, proof 2135.713575 ms
+SQL 2^14 rejected wrong first product
+SQL 2^14 rep 0 verified query result with 16384 public values, proof 125.434947 ms
+SQL 2^14 rep 1 verified query result with 16384 public values, proof 119.163285 ms
+SQL 2^14 rep 2 verified query result with 16384 public values, proof 118.075217 ms
+SQL 2^14 rep 3 verified query result with 16384 public values, proof 121.334963 ms
+SQL 2^16 rejected wrong first product
+SQL 2^16 rep 0 verified query result with 65536 public values, proof 210.565742 ms
+SQL 2^16 rep 1 verified query result with 65536 public values, proof 210.116660 ms
+SQL 2^16 rep 2 verified query result with 65536 public values, proof 212.489753 ms
+SQL 2^16 rep 3 verified query result with 65536 public values, proof 207.778947 ms
+SQL 2^18 rejected wrong first product
+SQL 2^18 rep 0 verified query result with 262144 public values, proof 519.476588 ms
+SQL 2^18 rep 1 verified query result with 262144 public values, proof 514.071084 ms
+SQL 2^18 rep 2 verified query result with 262144 public values, proof 511.871235 ms
+SQL 2^18 rep 3 verified query result with 262144 public values, proof 516.614848 ms
+SQL 2^20 rejected wrong first product
+SQL 2^20 rep 0 verified query result with 1048576 public values, proof 1729.152542 ms
+SQL 2^20 rep 1 verified query result with 1048576 public values, proof 1733.828424 ms
+SQL 2^20 rep 2 verified query result with 1048576 public values, proof 1731.210739 ms
+SQL 2^20 rep 3 verified query result with 1048576 public values, proof 1718.044874 ms
+SQL 2^22 rejected wrong first product
+SQL 2^22 rep 0 verified query result with 4194304 public values, proof 5862.429014 ms
+SQL 2^22 rep 1 verified query result with 4194304 public values, proof 5757.380811 ms
+SQL 2^22 rep 2 verified query result with 4194304 public values, proof 5701.018494 ms
+SQL 2^22 rep 3 verified query result with 4194304 public values, proof 5701.002019 ms
+
+[final/sql_first]
+SQL LIMIT 1 2^10 rejected wrong first product
+SQL LIMIT 1 2^10 rep 0 verified query result with 1 public values, proof 750.476077 ms
+SQL LIMIT 1 2^10 rep 1 verified query result with 1 public values, proof 722.253466 ms
+SQL LIMIT 1 2^10 rep 2 verified query result with 1 public values, proof 711.591329 ms
+SQL LIMIT 1 2^10 rep 3 verified query result with 1 public values, proof 710.439166 ms
+SQL LIMIT 1 2^12 rejected wrong first product
+SQL LIMIT 1 2^12 rep 0 verified query result with 1 public values, proof 724.516453 ms
+SQL LIMIT 1 2^12 rep 1 verified query result with 1 public values, proof 722.353498 ms
+SQL LIMIT 1 2^12 rep 2 verified query result with 1 public values, proof 726.908761 ms
+SQL LIMIT 1 2^12 rep 3 verified query result with 1 public values, proof 1472.871060 ms
+SQL LIMIT 1 2^14 rejected wrong first product
+SQL LIMIT 1 2^14 rep 0 verified query result with 1 public values, proof 135.285611 ms
+SQL LIMIT 1 2^14 rep 1 verified query result with 1 public values, proof 132.827540 ms
+SQL LIMIT 1 2^14 rep 2 verified query result with 1 public values, proof 131.564307 ms
+SQL LIMIT 1 2^14 rep 3 verified query result with 1 public values, proof 133.832263 ms
+SQL LIMIT 1 2^16 rejected wrong first product
+SQL LIMIT 1 2^16 rep 0 verified query result with 1 public values, proof 230.820971 ms
+SQL LIMIT 1 2^16 rep 1 verified query result with 1 public values, proof 226.824951 ms
+SQL LIMIT 1 2^16 rep 2 verified query result with 1 public values, proof 226.650756 ms
+SQL LIMIT 1 2^16 rep 3 verified query result with 1 public values, proof 224.482580 ms
+SQL LIMIT 1 2^18 rejected wrong first product
+SQL LIMIT 1 2^18 rep 0 verified query result with 1 public values, proof 596.877212 ms
+SQL LIMIT 1 2^18 rep 1 verified query result with 1 public values, proof 595.166348 ms
+SQL LIMIT 1 2^18 rep 2 verified query result with 1 public values, proof 605.963769 ms
+SQL LIMIT 1 2^18 rep 3 verified query result with 1 public values, proof 603.155617 ms
+SQL LIMIT 1 2^20 rejected wrong first product
+SQL LIMIT 1 2^20 rep 0 verified query result with 1 public values, proof 2008.771665 ms
+SQL LIMIT 1 2^20 rep 1 verified query result with 1 public values, proof 2004.086495 ms
+SQL LIMIT 1 2^20 rep 2 verified query result with 1 public values, proof 1977.368622 ms
+SQL LIMIT 1 2^20 rep 3 verified query result with 1 public values, proof 1985.416459 ms
+SQL LIMIT 1 2^22 rejected wrong first product
+SQL LIMIT 1 2^22 rep 0 verified query result with 1 public values, proof 7546.948653 ms
+SQL LIMIT 1 2^22 rep 1 verified query result with 1 public values, proof 7369.198773 ms
+SQL LIMIT 1 2^22 rep 2 verified query result with 1 public values, proof 7154.957501 ms
+SQL LIMIT 1 2^22 rep 3 verified query result with 1 public values, proof 7238.121774 ms
+
+[flash_full/proof]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected wrong public output
+FlashProve 2^10 rejected tampered proof
+FlashProve proof 2^10 rep 0 verified 128408 bytes, 133.818524 ms, encoding 2^12
+FlashProve proof 2^10 rep 1 verified 131792 bytes, 107.292403 ms, encoding 2^12
+FlashProve proof 2^10 rep 2 verified 129896 bytes, 8.869920 ms, encoding 2^12
+FlashProve proof 2^10 rep 3 verified 129328 bytes, 8.724071 ms, encoding 2^12
+FlashProve 2^12 rejected wrong public output
+FlashProve 2^12 rejected tampered proof
+FlashProve proof 2^12 rep 0 verified 184576 bytes, 30.846622 ms, encoding 2^14
+FlashProve proof 2^12 rep 1 verified 185984 bytes, 21.025094 ms, encoding 2^14
+FlashProve proof 2^12 rep 2 verified 182864 bytes, 17.163517 ms, encoding 2^14
+FlashProve proof 2^12 rep 3 verified 185248 bytes, 15.538989 ms, encoding 2^14
+FlashProve 2^14 rejected wrong public output
+FlashProve 2^14 rejected tampered proof
+FlashProve proof 2^14 rep 0 verified 214280 bytes, 14.553036 ms, encoding 2^16
+FlashProve proof 2^14 rep 1 verified 213456 bytes, 43.825281 ms, encoding 2^16
+FlashProve proof 2^14 rep 2 verified 213056 bytes, 91.122096 ms, encoding 2^16
+FlashProve proof 2^14 rep 3 verified 212064 bytes, 26.137810 ms, encoding 2^16
+FlashProve 2^16 rejected wrong public output
+FlashProve 2^16 rejected tampered proof
+FlashProve proof 2^16 rep 0 verified 273640 bytes, 15.914693 ms, encoding 2^18
+FlashProve proof 2^16 rep 1 verified 272320 bytes, 48.550703 ms, encoding 2^18
+FlashProve proof 2^16 rep 2 verified 273064 bytes, 55.661380 ms, encoding 2^18
+FlashProve proof 2^16 rep 3 verified 272832 bytes, 17.031891 ms, encoding 2^18
+FlashProve 2^18 rejected wrong public output
+FlashProve 2^18 rejected tampered proof
+FlashProve proof 2^18 rep 0 verified 332488 bytes, 27.167166 ms, encoding 2^20
+FlashProve proof 2^18 rep 1 verified 331456 bytes, 37.386961 ms, encoding 2^20
+FlashProve proof 2^18 rep 2 verified 333256 bytes, 49.368597 ms, encoding 2^20
+FlashProve proof 2^18 rep 3 verified 331136 bytes, 352.945449 ms, encoding 2^20
+FlashProve 2^20 rejected wrong public output
+FlashProve 2^20 rejected tampered proof
+FlashProve proof 2^20 rep 0 verified 372008 bytes, 181.567026 ms, encoding 2^22
+FlashProve proof 2^20 rep 1 verified 370952 bytes, 112.852706 ms, encoding 2^22
+FlashProve proof 2^20 rep 2 verified 372256 bytes, 95.742328 ms, encoding 2^22
+FlashProve proof 2^20 rep 3 verified 370168 bytes, 201.229625 ms, encoding 2^22
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 474856 bytes, 191.995187 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 473536 bytes, 77.853396 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 473224 bytes, 74.981841 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 473280 bytes, 83.923376 ms, encoding 2^24
+
+[flash_full/proof9]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected wrong public output
+FlashProve 2^10 rejected tampered proof
+FlashProve proof 2^10 rep 0 verified 129536 bytes, 59.982199 ms, encoding 2^12
+FlashProve proof 2^10 rep 1 verified 129976 bytes, 13.013887 ms, encoding 2^12
+FlashProve proof 2^10 rep 2 verified 129984 bytes, 8.929790 ms, encoding 2^12
+FlashProve proof 2^10 rep 3 verified 129480 bytes, 8.774351 ms, encoding 2^12
+FlashProve proof 2^10 rep 4 verified 129656 bytes, 19.426949 ms, encoding 2^12
+FlashProve proof 2^10 rep 5 verified 130024 bytes, 16.572082 ms, encoding 2^12
+FlashProve proof 2^10 rep 6 verified 130080 bytes, 8.708058 ms, encoding 2^12
+FlashProve proof 2^10 rep 7 verified 129872 bytes, 20.138700 ms, encoding 2^12
+FlashProve proof 2^10 rep 8 verified 129504 bytes, 11.054583 ms, encoding 2^12
+FlashProve proof 2^10 rep 9 verified 129296 bytes, 12.654057 ms, encoding 2^12
+FlashProve 2^12 rejected wrong public output
+FlashProve 2^12 rejected tampered proof
+FlashProve proof 2^12 rep 0 verified 184424 bytes, 37.742971 ms, encoding 2^14
+FlashProve proof 2^12 rep 1 verified 185096 bytes, 15.637739 ms, encoding 2^14
+FlashProve proof 2^12 rep 2 verified 185000 bytes, 11.298076 ms, encoding 2^14
+FlashProve proof 2^12 rep 3 verified 185992 bytes, 11.408774 ms, encoding 2^14
+FlashProve proof 2^12 rep 4 verified 185360 bytes, 11.288722 ms, encoding 2^14
+FlashProve proof 2^12 rep 5 verified 186400 bytes, 16.093389 ms, encoding 2^14
+FlashProve proof 2^12 rep 6 verified 185560 bytes, 18.464849 ms, encoding 2^14
+FlashProve proof 2^12 rep 7 verified 184384 bytes, 13.884151 ms, encoding 2^14
+FlashProve proof 2^12 rep 8 verified 185200 bytes, 19.146612 ms, encoding 2^14
+FlashProve proof 2^12 rep 9 verified 185608 bytes, 24.068132 ms, encoding 2^14
+FlashProve 2^14 rejected wrong public output
+FlashProve 2^14 rejected tampered proof
+FlashProve proof 2^14 rep 0 verified 214456 bytes, 23.877652 ms, encoding 2^16
+FlashProve proof 2^14 rep 1 verified 212888 bytes, 19.123822 ms, encoding 2^16
+FlashProve proof 2^14 rep 2 verified 214296 bytes, 12.282549 ms, encoding 2^16
+FlashProve proof 2^14 rep 3 verified 213976 bytes, 12.377299 ms, encoding 2^16
+FlashProve proof 2^14 rep 4 verified 213880 bytes, 14.159607 ms, encoding 2^16
+FlashProve proof 2^14 rep 5 verified 213328 bytes, 13.142855 ms, encoding 2^16
+FlashProve proof 2^14 rep 6 verified 215512 bytes, 24.335776 ms, encoding 2^16
+FlashProve proof 2^14 rep 7 verified 214488 bytes, 28.982175 ms, encoding 2^16
+FlashProve proof 2^14 rep 8 verified 214104 bytes, 48.523014 ms, encoding 2^16
+FlashProve proof 2^14 rep 9 verified 215928 bytes, 15.787011 ms, encoding 2^16
+FlashProve 2^16 rejected wrong public output
+FlashProve 2^16 rejected tampered proof
+FlashProve proof 2^16 rep 0 verified 274024 bytes, 16.357400 ms, encoding 2^18
+FlashProve proof 2^16 rep 1 verified 269624 bytes, 17.204924 ms, encoding 2^18
+FlashProve proof 2^16 rep 2 verified 273832 bytes, 16.463546 ms, encoding 2^18
+FlashProve proof 2^16 rep 3 verified 271976 bytes, 15.902583 ms, encoding 2^18
+FlashProve proof 2^16 rep 4 verified 273024 bytes, 19.273885 ms, encoding 2^18
+FlashProve proof 2^16 rep 5 verified 272736 bytes, 44.417700 ms, encoding 2^18
+FlashProve proof 2^16 rep 6 verified 273448 bytes, 42.224710 ms, encoding 2^18
+FlashProve proof 2^16 rep 7 verified 272104 bytes, 14.233986 ms, encoding 2^18
+FlashProve proof 2^16 rep 8 verified 273416 bytes, 13.382464 ms, encoding 2^18
+FlashProve proof 2^16 rep 9 verified 272744 bytes, 13.484073 ms, encoding 2^18
+FlashProve 2^18 rejected wrong public output
+FlashProve 2^18 rejected tampered proof
+FlashProve proof 2^18 rep 0 verified 332384 bytes, 40.380739 ms, encoding 2^20
+FlashProve proof 2^18 rep 1 verified 333864 bytes, 61.668602 ms, encoding 2^20
+FlashProve proof 2^18 rep 2 verified 331336 bytes, 55.926495 ms, encoding 2^20
+FlashProve proof 2^18 rep 3 verified 331968 bytes, 23.098241 ms, encoding 2^20
+FlashProve proof 2^18 rep 4 verified 330656 bytes, 38.102662 ms, encoding 2^20
+FlashProve proof 2^18 rep 5 verified 332512 bytes, 67.836349 ms, encoding 2^20
+FlashProve proof 2^18 rep 6 verified 332520 bytes, 50.786677 ms, encoding 2^20
+FlashProve proof 2^18 rep 7 verified 332480 bytes, 38.239768 ms, encoding 2^20
+FlashProve proof 2^18 rep 8 verified 334024 bytes, 18.915342 ms, encoding 2^20
+FlashProve proof 2^18 rep 9 verified 332872 bytes, 23.464053 ms, encoding 2^20
+FlashProve 2^20 rejected wrong public output
+FlashProve 2^20 rejected tampered proof
+FlashProve proof 2^20 rep 0 verified 371816 bytes, 119.791215 ms, encoding 2^22
+FlashProve proof 2^20 rep 1 verified 372392 bytes, 28.671971 ms, encoding 2^22
+FlashProve proof 2^20 rep 2 verified 372328 bytes, 51.140465 ms, encoding 2^22
+FlashProve proof 2^20 rep 3 verified 372000 bytes, 52.406514 ms, encoding 2^22
+FlashProve proof 2^20 rep 4 verified 371648 bytes, 34.254843 ms, encoding 2^22
+FlashProve proof 2^20 rep 5 verified 373736 bytes, 28.395740 ms, encoding 2^22
+FlashProve proof 2^20 rep 6 verified 369392 bytes, 39.577192 ms, encoding 2^22
+FlashProve proof 2^20 rep 7 verified 370344 bytes, 62.270208 ms, encoding 2^22
+FlashProve proof 2^20 rep 8 verified 372128 bytes, 103.648755 ms, encoding 2^22
+FlashProve proof 2^20 rep 9 verified 373256 bytes, 71.972656 ms, encoding 2^22
+FlashProve 2^22 rejected wrong public output
+FlashProve 2^22 rejected tampered proof
+FlashProve proof 2^22 rep 0 verified 472808 bytes, 273.259323 ms, encoding 2^24
+FlashProve proof 2^22 rep 1 verified 474728 bytes, 108.149259 ms, encoding 2^24
+FlashProve proof 2^22 rep 2 verified 473280 bytes, 91.410392 ms, encoding 2^24
+FlashProve proof 2^22 rep 3 verified 472008 bytes, 82.806917 ms, encoding 2^24
+FlashProve proof 2^22 rep 4 verified 473576 bytes, 85.991043 ms, encoding 2^24
+FlashProve proof 2^22 rep 5 verified 472616 bytes, 85.636351 ms, encoding 2^24
+FlashProve proof 2^22 rep 6 verified 470912 bytes, 82.254851 ms, encoding 2^24
+FlashProve proof 2^22 rep 7 verified 471296 bytes, 78.044733 ms, encoding 2^24
+FlashProve proof 2^22 rep 8 verified 472384 bytes, 80.652796 ms, encoding 2^24
+FlashProve proof 2^22 rep 9 verified 472808 bytes, 90.766001 ms, encoding 2^24
+
+[flash_full/native]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected tampered proof
+FlashProve native 2^10 rep 0 verified 129552 bytes, 48.257336 ms, encoding 2^12
+FlashProve native 2^10 rep 1 verified 130136 bytes, 9.124612 ms, encoding 2^12
+FlashProve native 2^10 rep 2 verified 129272 bytes, 9.039251 ms, encoding 2^12
+FlashProve native 2^10 rep 3 verified 128920 bytes, 9.066721 ms, encoding 2^12
+FlashProve 2^12 rejected tampered proof
+FlashProve native 2^12 rep 0 verified 185752 bytes, 22.651415 ms, encoding 2^14
+FlashProve native 2^12 rep 1 verified 186256 bytes, 14.219782 ms, encoding 2^14
+FlashProve native 2^12 rep 2 verified 185528 bytes, 14.184170 ms, encoding 2^14
+FlashProve native 2^12 rep 3 verified 185416 bytes, 14.093125 ms, encoding 2^14
+FlashProve 2^14 rejected tampered proof
+FlashProve native 2^14 rep 0 verified 215160 bytes, 27.570507 ms, encoding 2^16
+FlashProve native 2^14 rep 1 verified 214312 bytes, 32.489844 ms, encoding 2^16
+FlashProve native 2^14 rep 2 verified 213888 bytes, 35.090807 ms, encoding 2^16
+FlashProve native 2^14 rep 3 verified 214776 bytes, 44.829158 ms, encoding 2^16
+FlashProve 2^16 rejected tampered proof
+FlashProve native 2^16 rep 0 verified 275208 bytes, 109.819339 ms, encoding 2^18
+FlashProve native 2^16 rep 1 verified 273888 bytes, 218.343204 ms, encoding 2^18
+FlashProve native 2^16 rep 2 verified 272736 bytes, 165.244049 ms, encoding 2^18
+FlashProve native 2^16 rep 3 verified 272648 bytes, 95.956461 ms, encoding 2^18
+FlashProve 2^18 rejected tampered proof
+FlashProve native 2^18 rep 0 verified 332480 bytes, 333.633616 ms, encoding 2^20
+FlashProve native 2^18 rep 1 verified 331192 bytes, 565.798111 ms, encoding 2^20
+FlashProve native 2^18 rep 2 verified 331208 bytes, 337.012090 ms, encoding 2^20
+FlashProve native 2^18 rep 3 verified 331240 bytes, 414.516422 ms, encoding 2^20
+FlashProve 2^20 rejected tampered proof
+FlashProve native 2^20 rep 0 verified 371976 bytes, 1322.133341 ms, encoding 2^22
+FlashProve native 2^20 rep 1 verified 371208 bytes, 1277.612849 ms, encoding 2^22
+FlashProve native 2^20 rep 2 verified 371272 bytes, 1268.583340 ms, encoding 2^22
+FlashProve native 2^20 rep 3 verified 371752 bytes, 1404.529139 ms, encoding 2^22
+FlashProve 2^22 rejected tampered proof
+FlashProve native 2^22 rep 0 verified 473832 bytes, 5501.243221 ms, encoding 2^24
+FlashProve native 2^22 rep 1 verified 473184 bytes, 5379.365283 ms, encoding 2^24
+FlashProve native 2^22 rep 2 verified 474176 bytes, 5354.942039 ms, encoding 2^24
+FlashProve native 2^22 rep 3 verified 472904 bytes, 5359.584693 ms, encoding 2^24
+
+[flash_full/native9]
+GPU NVIDIA H100 NVL
+FlashProve 2^10 rejected tampered proof
+FlashProve native 2^10 rep 0 verified 128544 bytes, 68.152150 ms, encoding 2^12
+FlashProve native 2^10 rep 1 verified 130624 bytes, 31.168759 ms, encoding 2^12
+FlashProve native 2^10 rep 2 verified 130104 bytes, 15.607419 ms, encoding 2^12
+FlashProve native 2^10 rep 3 verified 130032 bytes, 9.390482 ms, encoding 2^12
+FlashProve native 2^10 rep 4 verified 130536 bytes, 24.882924 ms, encoding 2^12
+FlashProve native 2^10 rep 5 verified 128536 bytes, 38.860687 ms, encoding 2^12
+FlashProve native 2^10 rep 6 verified 129248 bytes, 33.828462 ms, encoding 2^12
+FlashProve native 2^10 rep 7 verified 130128 bytes, 42.464176 ms, encoding 2^12
+FlashProve native 2^10 rep 8 verified 129928 bytes, 21.771118 ms, encoding 2^12
+FlashProve native 2^10 rep 9 verified 130720 bytes, 17.719110 ms, encoding 2^12
+FlashProve 2^12 rejected tampered proof
+FlashProve native 2^12 rep 0 verified 185656 bytes, 32.386076 ms, encoding 2^14
+FlashProve native 2^12 rep 1 verified 184472 bytes, 48.105522 ms, encoding 2^14
+FlashProve native 2^12 rep 2 verified 184208 bytes, 15.043964 ms, encoding 2^14
+FlashProve native 2^12 rep 3 verified 185624 bytes, 14.276957 ms, encoding 2^14
+FlashProve native 2^12 rep 4 verified 184896 bytes, 14.782683 ms, encoding 2^14
+FlashProve native 2^12 rep 5 verified 182904 bytes, 18.138213 ms, encoding 2^14
+FlashProve native 2^12 rep 6 verified 185528 bytes, 22.370505 ms, encoding 2^14
+FlashProve native 2^12 rep 7 verified 186184 bytes, 23.492516 ms, encoding 2^14
+FlashProve native 2^12 rep 8 verified 185264 bytes, 15.948034 ms, encoding 2^14
+FlashProve native 2^12 rep 9 verified 184776 bytes, 22.576738 ms, encoding 2^14
+FlashProve 2^14 rejected tampered proof
+FlashProve native 2^14 rep 0 verified 213720 bytes, 43.227762 ms, encoding 2^16
+FlashProve native 2^14 rep 1 verified 212880 bytes, 35.288912 ms, encoding 2^16
+FlashProve native 2^14 rep 2 verified 214168 bytes, 36.223843 ms, encoding 2^16
+FlashProve native 2^14 rep 3 verified 214776 bytes, 29.498292 ms, encoding 2^16
+FlashProve native 2^14 rep 4 verified 213720 bytes, 27.469738 ms, encoding 2^16
+FlashProve native 2^14 rep 5 verified 212920 bytes, 33.605280 ms, encoding 2^16
+FlashProve native 2^14 rep 6 verified 214648 bytes, 54.626467 ms, encoding 2^16
+FlashProve native 2^14 rep 7 verified 214256 bytes, 27.450727 ms, encoding 2^16
+FlashProve native 2^14 rep 8 verified 214744 bytes, 27.157069 ms, encoding 2^16
+FlashProve native 2^14 rep 9 verified 213656 bytes, 29.865647 ms, encoding 2^16
+FlashProve 2^16 rejected tampered proof
+FlashProve native 2^16 rep 0 verified 272808 bytes, 106.572426 ms, encoding 2^18
+FlashProve native 2^16 rep 1 verified 273376 bytes, 95.110751 ms, encoding 2^18
+FlashProve native 2^16 rep 2 verified 273000 bytes, 88.540336 ms, encoding 2^18
+FlashProve native 2^16 rep 3 verified 273480 bytes, 113.926709 ms, encoding 2^18
+FlashProve native 2^16 rep 4 verified 272744 bytes, 85.502830 ms, encoding 2^18
+FlashProve native 2^16 rep 5 verified 272904 bytes, 91.763379 ms, encoding 2^18
+FlashProve native 2^16 rep 6 verified 272800 bytes, 106.247457 ms, encoding 2^18
+FlashProve native 2^16 rep 7 verified 272744 bytes, 112.116501 ms, encoding 2^18
+FlashProve native 2^16 rep 8 verified 272512 bytes, 99.038662 ms, encoding 2^18
+FlashProve native 2^16 rep 9 verified 271912 bytes, 81.989841 ms, encoding 2^18
+FlashProve 2^18 rejected tampered proof
+FlashProve native 2^18 rep 0 verified 332520 bytes, 350.883616 ms, encoding 2^20
+FlashProve native 2^18 rep 1 verified 332168 bytes, 313.391525 ms, encoding 2^20
+FlashProve native 2^18 rep 2 verified 331944 bytes, 309.636274 ms, encoding 2^20
+FlashProve native 2^18 rep 3 verified 332992 bytes, 307.399681 ms, encoding 2^20
+FlashProve native 2^18 rep 4 verified 332616 bytes, 310.689349 ms, encoding 2^20
+FlashProve native 2^18 rep 5 verified 331112 bytes, 309.129747 ms, encoding 2^20
+FlashProve native 2^18 rep 6 verified 330648 bytes, 323.093078 ms, encoding 2^20
+FlashProve native 2^18 rep 7 verified 332328 bytes, 316.485621 ms, encoding 2^20
+FlashProve native 2^18 rep 8 verified 332888 bytes, 332.416899 ms, encoding 2^20
+FlashProve native 2^18 rep 9 verified 332192 bytes, 310.443876 ms, encoding 2^20
+FlashProve 2^20 rejected tampered proof
+FlashProve native 2^20 rep 0 verified 372608 bytes, 1334.570977 ms, encoding 2^22
+FlashProve native 2^20 rep 1 verified 371400 bytes, 1281.794730 ms, encoding 2^22
+FlashProve native 2^20 rep 2 verified 370952 bytes, 1322.573963 ms, encoding 2^22
+FlashProve native 2^20 rep 3 verified 370080 bytes, 1270.261139 ms, encoding 2^22
+FlashProve native 2^20 rep 4 verified 372456 bytes, 1265.781697 ms, encoding 2^22
+FlashProve native 2^20 rep 5 verified 373664 bytes, 1334.647726 ms, encoding 2^22
+FlashProve native 2^20 rep 6 verified 372544 bytes, 1279.727348 ms, encoding 2^22
+FlashProve native 2^20 rep 7 verified 370848 bytes, 1270.892883 ms, encoding 2^22
+FlashProve native 2^20 rep 8 verified 370680 bytes, 1295.580781 ms, encoding 2^22
+FlashProve native 2^20 rep 9 verified 371592 bytes, 1276.085866 ms, encoding 2^22
+FlashProve 2^22 rejected tampered proof
+FlashProve native 2^22 rep 0 verified 471808 bytes, 5541.409355 ms, encoding 2^24
+FlashProve native 2^22 rep 1 verified 473544 bytes, 5427.296409 ms, encoding 2^24
+FlashProve native 2^22 rep 2 verified 473000 bytes, 5439.337893 ms, encoding 2^24
+FlashProve native 2^22 rep 3 verified 473000 bytes, 5430.166063 ms, encoding 2^24
+FlashProve native 2^22 rep 4 verified 474024 bytes, 5350.471054 ms, encoding 2^24
+FlashProve native 2^22 rep 5 verified 472896 bytes, 5328.574407 ms, encoding 2^24
+FlashProve native 2^22 rep 6 verified 472520 bytes, 5400.443355 ms, encoding 2^24
+FlashProve native 2^22 rep 7 verified 474120 bytes, 5421.273177 ms, encoding 2^24
+FlashProve native 2^22 rep 8 verified 472872 bytes, 5435.062170 ms, encoding 2^24
+FlashProve native 2^22 rep 9 verified 473192 bytes, 5548.452511 ms, encoding 2^24
+
+[tensor_full/proof]
+GPU NVIDIA H100 NVL, 43245 MiB free
+tensor 2^10 rep 0 verified 394688 bytes 5.105611 ms
+tensor 2^10 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^10 rep 1 verified 394688 bytes 5.821224 ms
+tensor 2^10 rep 2 verified 394688 bytes 7.943992 ms
+tensor 2^10 rep 3 verified 394688 bytes 2.279691 ms
+tensor 2^12 rep 0 verified 566976 bytes 3.815892 ms
+tensor 2^12 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^12 rep 1 verified 566976 bytes 6.921398 ms
+tensor 2^12 rep 2 verified 566976 bytes 27.132104 ms
+tensor 2^12 rep 3 verified 566976 bytes 4.796284 ms
+tensor 2^14 rep 0 verified 886720 bytes 14.212105 ms
+tensor 2^14 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^14 rep 1 verified 886720 bytes 6.214527 ms
+tensor 2^14 rep 2 verified 886720 bytes 27.397904 ms
+tensor 2^14 rep 3 verified 886720 bytes 15.853175 ms
+tensor 2^16 rep 0 verified 1501376 bytes 35.016922 ms
+tensor 2^16 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^16 rep 1 verified 1501376 bytes 34.366586 ms
+tensor 2^16 rep 2 verified 1501376 bytes 7.390069 ms
+tensor 2^16 rep 3 verified 1501376 bytes 10.088861 ms
+tensor 2^18 rep 0 verified 2705856 bytes 15.359555 ms
+tensor 2^18 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^18 rep 1 verified 2705856 bytes 21.952266 ms
+tensor 2^18 rep 2 verified 2705856 bytes 23.769344 ms
+tensor 2^18 rep 3 verified 2705856 bytes 43.912041 ms
+tensor 2^20 rep 0 verified 5089984 bytes 66.698904 ms
+tensor 2^20 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^20 rep 1 verified 5089984 bytes 52.684573 ms
+tensor 2^20 rep 2 verified 5089984 bytes 64.573668 ms
+tensor 2^20 rep 3 verified 5089984 bytes 78.251298 ms
+tensor 2^22 rep 0 verified 9833408 bytes 240.367175 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^22 rep 1 verified 9833408 bytes 164.051741 ms
+tensor 2^22 rep 2 verified 9833408 bytes 179.726744 ms
+tensor 2^22 rep 3 verified 9833408 bytes 212.398989 ms
+
+[tensor_full/proof9]
+GPU NVIDIA H100 NVL, 53633 MiB free
+tensor 2^10 rep 0 verified 394688 bytes 4.436476 ms
+tensor 2^10 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^10 rep 1 verified 394688 bytes 1.925039 ms
+tensor 2^10 rep 2 verified 394688 bytes 2.087910 ms
+tensor 2^10 rep 3 verified 394688 bytes 1.930050 ms
+tensor 2^10 rep 4 verified 394688 bytes 1.936988 ms
+tensor 2^10 rep 5 verified 394688 bytes 1.922919 ms
+tensor 2^10 rep 6 verified 394688 bytes 1.919183 ms
+tensor 2^10 rep 7 verified 394688 bytes 1.908486 ms
+tensor 2^10 rep 8 verified 394688 bytes 1.904495 ms
+tensor 2^10 rep 9 verified 394688 bytes 1.905111 ms
+tensor 2^12 rep 0 verified 566976 bytes 2.543569 ms
+tensor 2^12 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^12 rep 1 verified 566976 bytes 2.472427 ms
+tensor 2^12 rep 2 verified 566976 bytes 2.455274 ms
+tensor 2^12 rep 3 verified 566976 bytes 2.453215 ms
+tensor 2^12 rep 4 verified 566976 bytes 2.448455 ms
+tensor 2^12 rep 5 verified 566976 bytes 2.458905 ms
+tensor 2^12 rep 6 verified 566976 bytes 2.448719 ms
+tensor 2^12 rep 7 verified 566976 bytes 2.443772 ms
+tensor 2^12 rep 8 verified 566976 bytes 2.457550 ms
+tensor 2^12 rep 9 verified 566976 bytes 2.449279 ms
+tensor 2^14 rep 0 verified 886720 bytes 3.572180 ms
+tensor 2^14 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^14 rep 1 verified 886720 bytes 3.432125 ms
+tensor 2^14 rep 2 verified 886720 bytes 3.446657 ms
+tensor 2^14 rep 3 verified 886720 bytes 3.447963 ms
+tensor 2^14 rep 4 verified 886720 bytes 3.470179 ms
+tensor 2^14 rep 5 verified 886720 bytes 3.451907 ms
+tensor 2^14 rep 6 verified 886720 bytes 3.451850 ms
+tensor 2^14 rep 7 verified 886720 bytes 3.445877 ms
+tensor 2^14 rep 8 verified 886720 bytes 3.460982 ms
+tensor 2^14 rep 9 verified 886720 bytes 3.457491 ms
+tensor 2^16 rep 0 verified 1501376 bytes 6.219477 ms
+tensor 2^16 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^16 rep 1 verified 1501376 bytes 6.170170 ms
+tensor 2^16 rep 2 verified 1501376 bytes 6.227091 ms
+tensor 2^16 rep 3 verified 1501376 bytes 6.237969 ms
+tensor 2^16 rep 4 verified 1501376 bytes 6.266398 ms
+tensor 2^16 rep 5 verified 1501376 bytes 6.240694 ms
+tensor 2^16 rep 6 verified 1501376 bytes 6.248512 ms
+tensor 2^16 rep 7 verified 1501376 bytes 6.209716 ms
+tensor 2^16 rep 8 verified 1501376 bytes 6.232202 ms
+tensor 2^16 rep 9 verified 1501376 bytes 6.205624 ms
+tensor 2^18 rep 0 verified 2705856 bytes 15.888556 ms
+tensor 2^18 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^18 rep 1 verified 2705856 bytes 13.387045 ms
+tensor 2^18 rep 2 verified 2705856 bytes 13.061170 ms
+tensor 2^18 rep 3 verified 2705856 bytes 13.076861 ms
+tensor 2^18 rep 4 verified 2705856 bytes 13.129563 ms
+tensor 2^18 rep 5 verified 2705856 bytes 13.133999 ms
+tensor 2^18 rep 6 verified 2705856 bytes 13.101063 ms
+tensor 2^18 rep 7 verified 2705856 bytes 13.139565 ms
+tensor 2^18 rep 8 verified 2705856 bytes 13.095507 ms
+tensor 2^18 rep 9 verified 2705856 bytes 13.185454 ms
+tensor 2^20 rep 0 verified 5089984 bytes 35.566784 ms
+tensor 2^20 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^20 rep 1 verified 5089984 bytes 35.522457 ms
+tensor 2^20 rep 2 verified 5089984 bytes 35.665662 ms
+tensor 2^20 rep 3 verified 5089984 bytes 38.113262 ms
+tensor 2^20 rep 4 verified 5089984 bytes 35.760006 ms
+tensor 2^20 rep 5 verified 5089984 bytes 35.500959 ms
+tensor 2^20 rep 6 verified 5089984 bytes 35.536603 ms
+tensor 2^20 rep 7 verified 5089984 bytes 35.532104 ms
+tensor 2^20 rep 8 verified 5089984 bytes 35.584374 ms
+tensor 2^20 rep 9 verified 5089984 bytes 35.694562 ms
+tensor 2^22 rep 0 verified 9833408 bytes 125.683199 ms
+tensor 2^22 rejected incorrect public result, round message, Merkle path and last product
+tensor 2^22 rep 1 verified 9833408 bytes 120.636267 ms
+tensor 2^22 rep 2 verified 9833408 bytes 118.623469 ms
+tensor 2^22 rep 3 verified 9833408 bytes 125.755221 ms
+tensor 2^22 rep 4 verified 9833408 bytes 118.719929 ms
+tensor 2^22 rep 5 verified 9833408 bytes 118.420914 ms
+tensor 2^22 rep 6 verified 9833408 bytes 118.857431 ms
+tensor 2^22 rep 7 verified 9833408 bytes 118.710994 ms
+tensor 2^22 rep 8 verified 9833408 bytes 119.646731 ms
+tensor 2^22 rep 9 verified 9833408 bytes 118.733896 ms
+
+[sql_full/proof]
+SQL 2^10 rejected wrong first product
+SQL 2^10 rep 0 verified 1024 products in query result, proof 1431.132899 ms
+SQL 2^10 rep 1 verified 1024 products in query result, proof 1279.909021 ms
+SQL 2^10 rep 2 verified 1024 products in query result, proof 1099.247611 ms
+SQL 2^10 rep 3 verified 1024 products in query result, proof 1167.193046 ms
+SQL 2^12 rejected wrong first product
+SQL 2^12 rep 0 verified 4096 products in query result, proof 1156.927890 ms
+SQL 2^12 rep 1 verified 4096 products in query result, proof 1157.248341 ms
+SQL 2^12 rep 2 verified 4096 products in query result, proof 1124.750739 ms
+SQL 2^12 rep 3 verified 4096 products in query result, proof 1122.148006 ms
+SQL 2^14 rejected wrong first product
+SQL 2^14 rep 0 verified 16384 products in query result, proof 61.578979 ms
+SQL 2^14 rep 1 verified 16384 products in query result, proof 66.280507 ms
+SQL 2^14 rep 2 verified 16384 products in query result, proof 62.357507 ms
+SQL 2^14 rep 3 verified 16384 products in query result, proof 70.238321 ms
+SQL 2^16 rejected wrong first product
+SQL 2^16 rep 0 verified 65536 products in query result, proof 146.285470 ms
+SQL 2^16 rep 1 verified 65536 products in query result, proof 124.662500 ms
+SQL 2^16 rep 2 verified 65536 products in query result, proof 134.559798 ms
+SQL 2^16 rep 3 verified 65536 products in query result, proof 126.178323 ms
+SQL 2^18 rejected wrong first product
+SQL 2^18 rep 0 verified 262144 products in query result, proof 419.157650 ms
+SQL 2^18 rep 1 verified 262144 products in query result, proof 365.675477 ms
+SQL 2^18 rep 2 verified 262144 products in query result, proof 359.201189 ms
+SQL 2^18 rep 3 verified 262144 products in query result, proof 364.633731 ms
+SQL 2^20 rejected wrong first product
+SQL 2^20 rep 0 verified 1048576 products in query result, proof 1415.167745 ms
+SQL 2^20 rep 1 verified 1048576 products in query result, proof 1404.161218 ms
+SQL 2^20 rep 2 verified 1048576 products in query result, proof 1589.217406 ms
+SQL 2^20 rep 3 verified 1048576 products in query result, proof 1390.002825 ms
+SQL 2^22 rejected wrong first product
+SQL 2^22 rep 0 verified 4194304 products in query result, proof 4818.136517 ms
+SQL 2^22 rep 1 verified 4194304 products in query result, proof 4599.059969 ms
+SQL 2^22 rep 2 verified 4194304 products in query result, proof 4650.608938 ms
+SQL 2^22 rep 3 verified 4194304 products in query result, proof 4614.835390 ms
+
+[sql_full/proof9]
+SQL 2^10 rejected wrong first product
+SQL 2^10 rep 0 verified query result with 1024 public values, proof 990.936183 ms
+SQL 2^10 rep 1 verified query result with 1024 public values, proof 950.642924 ms
+SQL 2^10 rep 2 verified query result with 1024 public values, proof 939.395857 ms
+SQL 2^10 rep 3 verified query result with 1024 public values, proof 950.275320 ms
+SQL 2^10 rep 4 verified query result with 1024 public values, proof 943.383317 ms
+SQL 2^10 rep 5 verified query result with 1024 public values, proof 949.883637 ms
+SQL 2^10 rep 6 verified query result with 1024 public values, proof 936.568751 ms
+SQL 2^10 rep 7 verified query result with 1024 public values, proof 936.641076 ms
+SQL 2^10 rep 8 verified query result with 1024 public values, proof 937.738632 ms
+SQL 2^10 rep 9 verified query result with 1024 public values, proof 936.973414 ms
+SQL 2^12 rejected wrong first product
+SQL 2^12 rep 0 verified query result with 4096 public values, proof 949.835737 ms
+SQL 2^12 rep 1 verified query result with 4096 public values, proof 946.339226 ms
+SQL 2^12 rep 2 verified query result with 4096 public values, proof 947.855463 ms
+SQL 2^12 rep 3 verified query result with 4096 public values, proof 948.177657 ms
+SQL 2^12 rep 4 verified query result with 4096 public values, proof 948.742974 ms
+SQL 2^12 rep 5 verified query result with 4096 public values, proof 949.162816 ms
+SQL 2^12 rep 6 verified query result with 4096 public values, proof 718.449861 ms
+SQL 2^12 rep 7 verified query result with 4096 public values, proof 947.262998 ms
+SQL 2^12 rep 8 verified query result with 4096 public values, proof 946.678589 ms
+SQL 2^12 rep 9 verified query result with 4096 public values, proof 948.210779 ms
+SQL 2^14 rejected wrong first product
+SQL 2^14 rep 0 verified query result with 16384 public values, proof 57.297825 ms
+SQL 2^14 rep 1 verified query result with 16384 public values, proof 52.940957 ms
+SQL 2^14 rep 2 verified query result with 16384 public values, proof 53.636419 ms
+SQL 2^14 rep 3 verified query result with 16384 public values, proof 52.873230 ms
+SQL 2^14 rep 4 verified query result with 16384 public values, proof 53.911911 ms
+SQL 2^14 rep 5 verified query result with 16384 public values, proof 53.530242 ms
+SQL 2^14 rep 6 verified query result with 16384 public values, proof 52.511551 ms
+SQL 2^14 rep 7 verified query result with 16384 public values, proof 53.704881 ms
+SQL 2^14 rep 8 verified query result with 16384 public values, proof 53.344849 ms
+SQL 2^14 rep 9 verified query result with 16384 public values, proof 55.932508 ms
+SQL 2^16 rejected wrong first product
+SQL 2^16 rep 0 verified query result with 65536 public values, proof 121.802398 ms
+SQL 2^16 rep 1 verified query result with 65536 public values, proof 118.488052 ms
+SQL 2^16 rep 2 verified query result with 65536 public values, proof 119.558739 ms
+SQL 2^16 rep 3 verified query result with 65536 public values, proof 119.652065 ms
+SQL 2^16 rep 4 verified query result with 65536 public values, proof 120.556848 ms
+SQL 2^16 rep 5 verified query result with 65536 public values, proof 119.254849 ms
+SQL 2^16 rep 6 verified query result with 65536 public values, proof 118.289998 ms
+SQL 2^16 rep 7 verified query result with 65536 public values, proof 118.322065 ms
+SQL 2^16 rep 8 verified query result with 65536 public values, proof 118.532454 ms
+SQL 2^16 rep 9 verified query result with 65536 public values, proof 118.768416 ms
+SQL 2^18 rejected wrong first product
+SQL 2^18 rep 0 verified query result with 262144 public values, proof 341.337283 ms
+SQL 2^18 rep 1 verified query result with 262144 public values, proof 342.590591 ms
+SQL 2^18 rep 2 verified query result with 262144 public values, proof 341.497432 ms
+SQL 2^18 rep 3 verified query result with 262144 public values, proof 341.618344 ms
+SQL 2^18 rep 4 verified query result with 262144 public values, proof 338.472691 ms
+SQL 2^18 rep 5 verified query result with 262144 public values, proof 340.074839 ms
+SQL 2^18 rep 6 verified query result with 262144 public values, proof 340.452482 ms
+SQL 2^18 rep 7 verified query result with 262144 public values, proof 340.551187 ms
+SQL 2^18 rep 8 verified query result with 262144 public values, proof 337.698907 ms
+SQL 2^18 rep 9 verified query result with 262144 public values, proof 336.958215 ms
+SQL 2^20 rejected wrong first product
+SQL 2^20 rep 0 verified query result with 1048576 public values, proof 1197.362176 ms
+SQL 2^20 rep 1 verified query result with 1048576 public values, proof 1201.909871 ms
+SQL 2^20 rep 2 verified query result with 1048576 public values, proof 1208.710991 ms
+SQL 2^20 rep 3 verified query result with 1048576 public values, proof 1205.542796 ms
+SQL 2^20 rep 4 verified query result with 1048576 public values, proof 1199.001503 ms
+SQL 2^20 rep 5 verified query result with 1048576 public values, proof 1200.273767 ms
+SQL 2^20 rep 6 verified query result with 1048576 public values, proof 1197.237805 ms
+SQL 2^20 rep 7 verified query result with 1048576 public values, proof 1200.215739 ms
+SQL 2^20 rep 8 verified query result with 1048576 public values, proof 1158.076552 ms
+SQL 2^20 rep 9 verified query result with 1048576 public values, proof 1148.906237 ms
+SQL 2^22 rejected wrong first product
+SQL 2^22 rep 0 verified query result with 4194304 public values, proof 4171.639405 ms
+SQL 2^22 rep 1 verified query result with 4194304 public values, proof 4042.725995 ms
+SQL 2^22 rep 2 verified query result with 4194304 public values, proof 4082.461888 ms
+SQL 2^22 rep 3 verified query result with 4194304 public values, proof 4110.332396 ms
+SQL 2^22 rep 4 verified query result with 4194304 public values, proof 4115.207916 ms
+SQL 2^22 rep 5 verified query result with 4194304 public values, proof 4018.667014 ms
+SQL 2^22 rep 6 verified query result with 4194304 public values, proof 4061.014747 ms
+SQL 2^22 rep 7 verified query result with 4194304 public values, proof 4097.578336 ms
+SQL 2^22 rep 8 verified query result with 4194304 public values, proof 4134.504295 ms
+SQL 2^22 rep 9 verified query result with 4194304 public values, proof 4088.848073 ms
+
+[sql_full/proof_first]
+SQL LIMIT 1 2^10 rejected wrong first product
+SQL LIMIT 1 2^10 rep 0 verified 1 products in query result, proof 289.504478 ms
+SQL LIMIT 1 2^10 rep 1 verified 1 products in query result, proof 912.527772 ms
+SQL LIMIT 1 2^10 rep 2 verified 1 products in query result, proof 689.320546 ms
+SQL LIMIT 1 2^10 rep 3 verified 1 products in query result, proof 874.924580 ms
+SQL LIMIT 1 2^12 rejected wrong first product
+SQL LIMIT 1 2^12 rep 0 verified 1 products in query result, proof 870.417770 ms
+SQL LIMIT 1 2^12 rep 1 verified 1 products in query result, proof 865.411500 ms
+SQL LIMIT 1 2^12 rep 2 verified 1 products in query result, proof 901.931240 ms
+SQL LIMIT 1 2^12 rep 3 verified 1 products in query result, proof 850.162211 ms
+SQL LIMIT 1 2^14 rejected wrong first product
+SQL LIMIT 1 2^14 rep 0 verified 1 products in query result, proof 58.150795 ms
+SQL LIMIT 1 2^14 rep 1 verified 1 products in query result, proof 60.353465 ms
+SQL LIMIT 1 2^14 rep 2 verified 1 products in query result, proof 61.326324 ms
+SQL LIMIT 1 2^14 rep 3 verified 1 products in query result, proof 66.688077 ms
+SQL LIMIT 1 2^16 rejected wrong first product
+SQL LIMIT 1 2^16 rep 0 verified 1 products in query result, proof 140.172201 ms
+SQL LIMIT 1 2^16 rep 1 verified 1 products in query result, proof 148.971886 ms
+SQL LIMIT 1 2^16 rep 2 verified 1 products in query result, proof 130.368996 ms
+SQL LIMIT 1 2^16 rep 3 verified 1 products in query result, proof 154.531414 ms
+SQL LIMIT 1 2^18 rejected wrong first product
+SQL LIMIT 1 2^18 rep 0 verified 1 products in query result, proof 456.918899 ms
+SQL LIMIT 1 2^18 rep 1 verified 1 products in query result, proof 444.910550 ms
+SQL LIMIT 1 2^18 rep 2 verified 1 products in query result, proof 460.457486 ms
+SQL LIMIT 1 2^18 rep 3 verified 1 products in query result, proof 430.136102 ms
+SQL LIMIT 1 2^20 rejected wrong first product
+SQL LIMIT 1 2^20 rep 0 verified 1 products in query result, proof 1505.714211 ms
+SQL LIMIT 1 2^20 rep 1 verified 1 products in query result, proof 1487.202488 ms
+SQL LIMIT 1 2^20 rep 2 verified 1 products in query result, proof 1509.165331 ms
+SQL LIMIT 1 2^20 rep 3 verified 1 products in query result, proof 1424.050653 ms
+SQL LIMIT 1 2^22 rejected wrong first product
+SQL LIMIT 1 2^22 rep 0 verified 1 products in query result, proof 6289.723605 ms
+SQL LIMIT 1 2^22 rep 1 verified 1 products in query result, proof 5511.867174 ms
+SQL LIMIT 1 2^22 rep 2 verified 1 products in query result, proof 5457.446224 ms
+SQL LIMIT 1 2^22 rep 3 verified 1 products in query result, proof 5983.739511 ms
+
+[sql_full/proof_first9]
+SQL LIMIT 1 2^10 rejected wrong first product
+SQL LIMIT 1 2^10 rep 0 verified query result with 1 public values, proof 937.853603 ms
+SQL LIMIT 1 2^10 rep 1 verified query result with 1 public values, proof 879.098397 ms
+SQL LIMIT 1 2^10 rep 2 verified query result with 1 public values, proof 760.612176 ms
+SQL LIMIT 1 2^10 rep 3 verified query result with 1 public values, proof 846.484175 ms
+SQL LIMIT 1 2^10 rep 4 verified query result with 1 public values, proof 980.549112 ms
+SQL LIMIT 1 2^10 rep 5 verified query result with 1 public values, proof 876.962824 ms
+SQL LIMIT 1 2^10 rep 6 verified query result with 1 public values, proof 914.534025 ms
+SQL LIMIT 1 2^10 rep 7 verified query result with 1 public values, proof 809.956499 ms
+SQL LIMIT 1 2^10 rep 8 verified query result with 1 public values, proof 906.633385 ms
+SQL LIMIT 1 2^10 rep 9 verified query result with 1 public values, proof 838.913528 ms
+SQL LIMIT 1 2^12 rejected wrong first product
+SQL LIMIT 1 2^12 rep 0 verified query result with 1 public values, proof 756.077255 ms
+SQL LIMIT 1 2^12 rep 1 verified query result with 1 public values, proof 901.396086 ms
+SQL LIMIT 1 2^12 rep 2 verified query result with 1 public values, proof 1137.640583 ms
+SQL LIMIT 1 2^12 rep 3 verified query result with 1 public values, proof 899.968021 ms
+SQL LIMIT 1 2^12 rep 4 verified query result with 1 public values, proof 875.587076 ms
+SQL LIMIT 1 2^12 rep 5 verified query result with 1 public values, proof 913.403180 ms
+SQL LIMIT 1 2^12 rep 6 verified query result with 1 public values, proof 1377.343370 ms
+SQL LIMIT 1 2^12 rep 7 verified query result with 1 public values, proof 1050.079996 ms
+SQL LIMIT 1 2^12 rep 8 verified query result with 1 public values, proof 787.154233 ms
+SQL LIMIT 1 2^12 rep 9 verified query result with 1 public values, proof 843.652660 ms
+SQL LIMIT 1 2^14 rejected wrong first product
+SQL LIMIT 1 2^14 rep 0 verified query result with 1 public values, proof 111.140059 ms
+SQL LIMIT 1 2^14 rep 1 verified query result with 1 public values, proof 140.419831 ms
+SQL LIMIT 1 2^14 rep 2 verified query result with 1 public values, proof 93.839324 ms
+SQL LIMIT 1 2^14 rep 3 verified query result with 1 public values, proof 86.534900 ms
+SQL LIMIT 1 2^14 rep 4 verified query result with 1 public values, proof 57.817010 ms
+SQL LIMIT 1 2^14 rep 5 verified query result with 1 public values, proof 61.804934 ms
+SQL LIMIT 1 2^14 rep 6 verified query result with 1 public values, proof 64.847927 ms
+SQL LIMIT 1 2^14 rep 7 verified query result with 1 public values, proof 79.547988 ms
+SQL LIMIT 1 2^14 rep 8 verified query result with 1 public values, proof 130.173931 ms
+SQL LIMIT 1 2^14 rep 9 verified query result with 1 public values, proof 132.316145 ms
+SQL LIMIT 1 2^16 rejected wrong first product
+SQL LIMIT 1 2^16 rep 0 verified query result with 1 public values, proof 160.912348 ms
+SQL LIMIT 1 2^16 rep 1 verified query result with 1 public values, proof 140.754481 ms
+SQL LIMIT 1 2^16 rep 2 verified query result with 1 public values, proof 167.154133 ms
+SQL LIMIT 1 2^16 rep 3 verified query result with 1 public values, proof 218.499092 ms
+SQL LIMIT 1 2^16 rep 4 verified query result with 1 public values, proof 178.915339 ms
+SQL LIMIT 1 2^16 rep 5 verified query result with 1 public values, proof 146.666960 ms
+SQL LIMIT 1 2^16 rep 6 verified query result with 1 public values, proof 178.189213 ms
+SQL LIMIT 1 2^16 rep 7 verified query result with 1 public values, proof 231.397466 ms
+SQL LIMIT 1 2^16 rep 8 verified query result with 1 public values, proof 190.996182 ms
+SQL LIMIT 1 2^16 rep 9 verified query result with 1 public values, proof 144.903417 ms
+SQL LIMIT 1 2^18 rejected wrong first product
+SQL LIMIT 1 2^18 rep 0 verified query result with 1 public values, proof 562.836625 ms
+SQL LIMIT 1 2^18 rep 1 verified query result with 1 public values, proof 534.080129 ms
+SQL LIMIT 1 2^18 rep 2 verified query result with 1 public values, proof 477.719547 ms
+SQL LIMIT 1 2^18 rep 3 verified query result with 1 public values, proof 531.581576 ms
+SQL LIMIT 1 2^18 rep 4 verified query result with 1 public values, proof 506.740149 ms
+SQL LIMIT 1 2^18 rep 5 verified query result with 1 public values, proof 492.346763 ms
+SQL LIMIT 1 2^18 rep 6 verified query result with 1 public values, proof 505.941847 ms
+SQL LIMIT 1 2^18 rep 7 verified query result with 1 public values, proof 488.528856 ms
+SQL LIMIT 1 2^18 rep 8 verified query result with 1 public values, proof 506.175390 ms
+SQL LIMIT 1 2^18 rep 9 verified query result with 1 public values, proof 496.164520 ms
+SQL LIMIT 1 2^20 rejected wrong first product
+SQL LIMIT 1 2^20 rep 0 verified query result with 1 public values, proof 1783.599502 ms
+SQL LIMIT 1 2^20 rep 1 verified query result with 1 public values, proof 1387.060339 ms
+SQL LIMIT 1 2^20 rep 2 verified query result with 1 public values, proof 1342.662098 ms
+SQL LIMIT 1 2^20 rep 3 verified query result with 1 public values, proof 1346.610714 ms
+SQL LIMIT 1 2^20 rep 4 verified query result with 1 public values, proof 1329.432914 ms
+SQL LIMIT 1 2^20 rep 5 verified query result with 1 public values, proof 1359.213964 ms
+SQL LIMIT 1 2^20 rep 6 verified query result with 1 public values, proof 1343.913695 ms
+SQL LIMIT 1 2^20 rep 7 verified query result with 1 public values, proof 1337.138740 ms
+SQL LIMIT 1 2^20 rep 8 verified query result with 1 public values, proof 1382.224867 ms
+SQL LIMIT 1 2^20 rep 9 verified query result with 1 public values, proof 1341.033350 ms
+SQL LIMIT 1 2^22 rejected wrong first product
+SQL LIMIT 1 2^22 rep 0 verified query result with 1 public values, proof 5223.759552 ms
+SQL LIMIT 1 2^22 rep 1 verified query result with 1 public values, proof 5063.961192 ms
+SQL LIMIT 1 2^22 rep 2 verified query result with 1 public values, proof 5017.856479 ms
+SQL LIMIT 1 2^22 rep 3 verified query result with 1 public values, proof 5105.905972 ms
+SQL LIMIT 1 2^22 rep 4 verified query result with 1 public values, proof 5341.338973 ms
+SQL LIMIT 1 2^22 rep 5 verified query result with 1 public values, proof 5725.328157 ms
+SQL LIMIT 1 2^22 rep 6 verified query result with 1 public values, proof 5126.605090 ms
+SQL LIMIT 1 2^22 rep 7 verified query result with 1 public values, proof 5050.262436 ms
+SQL LIMIT 1 2^22 rep 8 verified query result with 1 public values, proof 5066.517994 ms
+SQL LIMIT 1 2^22 rep 9 verified query result with 1 public values, proof 5074.108657 ms
+
+[flash_full/crosscheck]
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 1024 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 4096 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 16384 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 65536 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 262144 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 1048576 products
+FlashProve verified bit-identical CPU and GPU sumcheck proofs for 4194304 products
+
+[tensor_full/pcs_test_shared]
+k=10 verified independently folded value and rejected five corruptions, opening bytes=131072
+k=16 verified independently folded value and rejected five corruptions, opening bytes=499712
+k=22 verified independently folded value and rejected five corruptions, opening bytes=3276800
+
+[halo_cpu extended reference]
+halo_cpu k=20 setting up 2^21 rows
+halo_cpu k=20 setup 536.724s
+halo_cpu k=20 rep=0 verified 1856 bytes proof 64373.097 ms, quotient 882.949 ms
+halo_cpu k=20 rep=1 verified 1856 bytes proof 64379.409 ms, quotient 878.599 ms
+halo_cpu k=20 rep=2 verified 1856 bytes proof 64613.773 ms, quotient 937.292 ms
+halo_cpu k=20 rep=3 verified 1856 bytes proof 64493.815 ms, quotient 919.762 ms
+
+[halo_cpu extended reference]
+halo_cpu k=22 setting up 2^23 rows
+halo_cpu k=22 setup 669.498s
+halo_cpu k=22 rep=0 verified 1984 bytes proof 265551.058 ms, quotient 4161.301 ms
+halo_cpu k=22 rep=1 verified 1984 bytes proof 256628.867 ms, quotient 4097.973 ms
+halo_cpu k=22 rep=2 verified 1984 bytes proof 258235.709 ms, quotient 4607.024 ms
+halo_cpu k=22 rep=3 verified 1984 bytes proof 259460.556 ms, quotient 4518.774 ms
+
+[cuZK independent pairing check]
+cuZK 2^10 rep 0 pairing verified
+cuZK 2^10 rep 1 pairing verified
+cuZK 2^10 rep 2 pairing verified
+cuZK 2^10 rep 3 pairing verified
+cuZK 2^12 rep 0 pairing verified
+cuZK 2^12 rep 1 pairing verified
+cuZK 2^12 rep 2 pairing verified
+cuZK 2^12 rep 3 pairing verified
+cuZK 2^14 rep 0 pairing verified
+cuZK 2^14 rep 1 pairing verified
+cuZK 2^14 rep 2 pairing verified
+cuZK 2^14 rep 3 pairing verified
+cuZK 2^16 rep 0 pairing verified
+cuZK 2^16 rep 1 pairing verified
+cuZK 2^16 rep 2 pairing verified
+cuZK 2^16 rep 3 pairing verified
+cuZK 2^18 rep 0 pairing verified
+cuZK 2^18 rep 1 pairing verified
+cuZK 2^18 rep 2 pairing verified
+cuZK 2^18 rep 3 pairing verified
+cuZK 2^20 rep 0 pairing verified
+cuZK 2^20 rep 1 pairing verified
+cuZK 2^20 rep 2 pairing verified
+cuZK 2^20 rep 3 pairing verified
+cuZK 2^22 rep 0 pairing verified
+cuZK 2^22 rep 1 pairing verified
+cuZK 2^22 rep 2 pairing verified
+cuZK 2^22 rep 3 pairing verified
+Rejected a proof with the C point from a different trial.

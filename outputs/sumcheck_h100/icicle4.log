@@ -1,0 +1,7 @@
+[DEBUG]  Registering DEVICE: device=CPU
+[DEBUG]  Registering DEVICE: device=CUDA
+[WARNING] Defaulting to Ingonyama icicle-cuda-license-server at `5053@license.icicle.ingonyama.com`. For more information about icicle-cuda-license, please contact support@ingonyama.com.
+[ERROR] [CUDA] License checkout failed: Communications error with license server (-17)
+Connection refused at server (-111)
+[ERROR] Failed to checkout license for device Device(type: CUDA, id: 0). Current device remains Device(type: CPU, id: 0)
+icicle4: Icicle API fails with code eIcicleError::LICENSE_CHECK_ERROR in ../icicle/bench.cpp:53

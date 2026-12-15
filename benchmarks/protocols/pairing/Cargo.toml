@@ -1,0 +1,12 @@
+[package]
+name = "check-cuzk-proof"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "check-cuzk-proof"
+path = "verify.rs"
+
+[dependencies]
+halo2curves-axiom = "=0.7.3"

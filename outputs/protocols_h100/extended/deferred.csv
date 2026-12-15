@@ -1,0 +1,6 @@
+id,configuration,log2_n,checked_utc,gpu_free_mib,minimum_requested_mib
+cuzk_split-24.4tlccboz,cuzk_split,24,2026-12-12T02:11:07.000+00:00,21332,21600
+flash_compact-27.ch5s5f5p,flash_compact,27,2026-12-12T03:04:03.000+00:00,23041,44000
+tensor_compact-27.kuijv_p7,tensor_compact,27,2026-12-12T03:05:07.000+00:00,22447,32000
+tensor_compact-28.w_aeohjp,tensor_compact,28,2026-12-12T03:05:07.000+00:00,22447,61000
+flash_compact-28._pgmf7pp,flash_compact,28,2026-12-12T03:05:07.000+00:00,22447,88000
