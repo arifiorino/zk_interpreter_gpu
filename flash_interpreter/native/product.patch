@@ -1,0 +1,74 @@
+--- upstream
++++ backend
+@@ -115,6 +115,7 @@
+ }
+ 
+ struct ToyShape {
++  E first = E::zero();
+   Setting set;
+   std::string text; // the public file
+   Codes codes;      // base[0]: the rows a, b, c; mask[0]: the mask row
+@@ -151,7 +152,13 @@
+ }
+ 
+ // Adds what PSC leaves to group g, as three linear claims. Both sides call it.
+-inline void toy_rows(Statement &st, GroupId g, OracleId o, PscOutput<E> &&out) {
++inline void toy_rows(Statement &st, GroupId g, OracleId o, PscOutput<E> &&out, const E &first) {
++  Row published;
++  published.name = "first product";
++  std::vector<E> zero(out.point.size(), E::zero());
++  published.add(o, Part::MAIN, toy_row_at(st, o, 2, zero, E::one()));
++  published.target = first;
++  st.add_row(g, std::move(published));
+   Row u;
+   u.name = "hiding polynomial and c";
+   for (MaskTerm<E> &m : out.row_masks) u.add_mask(std::move(m));
+@@ -182,9 +189,9 @@
+ }
+ 
+ // Handles to a run's public inputs in the first query (hashed before the prover speaks) of the
+-// hash chain (the Fiat-Shamir transcript). All are parameters: the statement (the prover knows
+-// such vectors, of the length that the codes fix) has no public part.
++// hash chain (the Fiat-Shamir transcript), including the verifier-supplied first product.
+ struct ToyPublic {
++  Public<E> first;
+   Public<Digest> configuration;
+   Public<Codes> codes;
+   Public<OracleNotice> oracle;
+@@ -199,6 +206,7 @@
+   in.oracle = binder.parameter("the oracle message a, b, c", OracleNotice{shape.oracle(), 0});
+   in.stages = binder.parameter("the stages of the proximity test", stages);
+   in.choice = binder.parameter("the choices of the proximity test", toy_choice());
++  in.first = binder.statement("first product", shape.first);
+   return in;
+ }
+ 
+@@ -211,8 +219,8 @@
+   plan_zero(plan, "a b = c", shape.vars());
+   plan_psc(plan, "a b = c", psc_size(toy_claim(std::vector<E>(shape.vars())), toy_summand())); // sizes read off what is run
+ }
+-// Linear claims that the proximity test takes in: three from PSC, one for each sample answer.
+-inline u64 toy_rows_batched(const Setting &set) { return 3 + set.samples; }
++// Linear claims tested together: first product, three from PSC, and one per sample answer.
++inline u64 toy_rows_batched(const Setting &set) { return 4 + set.samples; }
+ 
+ // abc: the rows a, b, c. If some a[i] * b[i] != c[i], psc_prove() ends the process, with
+ // overwhelming probability. Returns the group still to be tested. mask: receives the first fold's
+@@ -251,7 +259,7 @@
+                                   [&pr](u32 oracle, u32 index) { return pr.behind[oracle].mask.entry(index); });
+   const GroupId g = pr.st.new_group("a, b, c", 0);
+   pr.st.join(g, o);
+-  toy_rows(pr.st, g, o, std::move(out));
++  toy_rows(pr.st, g, o, std::move(out), pr.ch.get(in.first));
+   return g;
+ }
+ 
+@@ -274,7 +282,7 @@
+   if (!psc_verify<E>(vf.ch, std::move(claim), summand, std::move(fresh), out)) return false;
+   g = vf.st.new_group("a, b, c", 0);
+   vf.st.join(g, o);
+-  toy_rows(vf.st, g, o, std::move(out));
++  toy_rows(vf.st, g, o, std::move(out), vf.ch.get(in.first));
+   return true;
+ }
+ 

@@ -1,0 +1,20 @@
+--- upstream
++++ backend
+@@ -256,7 +256,7 @@
+   const u32 tid = threadIdx.x, g = tid & 15, r = tid >> 4, origin = tile_number << 8;
+   const u32 n_mask = (u32)(((u64)1 << log_n) - 1), mask = (u32)(((u64)1 << real) - 1);
+   factors.load(table, log_n, 7, tile_number, real);
+-  const u64 *row = work + ((size_t)r << log_n);
++  const u64 *row = r < live && !sources ? work + ((size_t)r << log_n) : nullptr;
+   u64 *mine = symbols + r * ROW_ROOM;
+   u64 v[16];
+   if (r < live) {
+@@ -534,7 +534,7 @@
+ // k_strided_pass().
+ ENCODER_FN bool SlabEncoder::upper_layers(const RowSource *sources, int live, int log_n, int real, const u64 *table, cudaStream_t stream) {
+   if (real <= 8 || !live) return false;
+-  work_.resize((size_t)SLAB_ROWS << log_n);
++  work_.resize((size_t)(log_n > 24 ? live : SLAB_ROWS) << log_n);
+   const int count = (log_n - 8 + 7) / 8;
+   bool first = true;
+   for (int k = 0, top = log_n; k < count; k++) {

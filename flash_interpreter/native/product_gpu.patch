@@ -1,0 +1,42 @@
+--- upstream
++++ backend
+@@ -225,12 +225,12 @@
+ // abc: the rows a, b, c. If some a[i] * b[i] != c[i], psc_prove() ends the process, with
+ // overwhelming probability. Returns the group still to be tested. mask: receives the first fold's
+ // fresh mask, if sent.
+-inline GroupId toy_prove_preamble(ProverContext &pr, const ToyPublic &in, const Table &abc, FoldMask &mask) {
++inline GroupId toy_prove_preamble(ProverContext &pr, const ToyPublic &in, const Table &abc, FoldMask &mask, const F *device_abc) {
+   const OracleNotice &notice = pr.ch.get(in.oracle);
+   const std::vector<IoppStage> &stages = pr.ch.get(in.stages);
+   OracleDraft draft;
+   draft.shape = notice.shape, draft.leaf_class = notice.leaf_class;
+-  draft.main = pr.engine.put(abc);
++  draft.main = flash_gpu::adopt(pr.engine, device_abc, abc.len);
+   draft.mask = Send::fresh_mask(pr.st.codes(), draft.shape, pr.coins);
+   std::vector<OracleDraft> drafts;
+   drafts.push_back(std::move(draft));
+@@ -250,12 +250,9 @@
+   }
+   const Summand<E> summand = toy_summand();
+   SumClaim<E> claim = toy_claim(zeta);
+-  std::vector<std::vector<E>> maps(3, std::vector<E>(abc.len));
+-  for (size_t row = 0; row < 3; row++)
+-    for (size_t i = 0; i < abc.len; i++) maps[row][i] = abc.at(row, i);
+-  SumcheckCpu<E> inner(summand, claim.vars, std::move(maps));
++  auto inner = flash_gpu::inner(device_abc, abc.len, zeta);
+   std::vector<MaskSlot> fresh = pr.st.masks(o).take(psc_masks(claim, summand));
+-  PscOutput<E> out = psc_prove<E>(pr.ch, std::move(claim), summand, inner, std::move(fresh),
++  PscOutput<E> out = psc_prove<E>(pr.ch, std::move(claim), summand, *inner, std::move(fresh),
+                                   [&pr](u32 oracle, u32 index) { return pr.behind[oracle].mask.entry(index); });
+   const GroupId g = pr.st.new_group("a, b, c", 0);
+   pr.st.join(g, o);
+@@ -347,7 +344,8 @@
+   ProverRounds ch(binder, random_digest(coins), proof, [&engine](const ChainPrefix &p, unsigned bits) { return engine.search_nonce(p, bits); });
+   ProverContext pr(in.codes, ch, engine, coins);
+   FoldMask mask;
+-  const GroupId g = toy_prove_preamble(pr, in, abc, mask);
++  const auto device_abc = flash_gpu::copy_input(abc);
++  const GroupId g = toy_prove_preamble(pr, in, abc, mask, device_abc.get());
+   iopp_prove(pr, g, in.stages, in.choice, std::move(mask));
+   ch.finish();
+   pr.st.require_all_tested();
