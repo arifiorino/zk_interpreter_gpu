@@ -16,7 +16,7 @@ renamings. Unsupported programs return an error. The older CPU multiplication
 program is in `legacy/mul.protocol`.
 
 FlashProve commits the three rows together and derives the challenge from the
-transcript. CUDA performs the table encoding, Merkle tree construction, product
+transcript. On the H100, CUDA performs the table encoding, Merkle tree construction, product
 sumcheck, and large folds. The host handles the transcript and checks the
 completed proof with FlashProve's verifier. Each proof uses fresh private
 randomness. See [the pinned sources](vendor/flashprove/UPSTREAM.md) and the
@@ -63,6 +63,33 @@ For development on a host without CUDA, build the CPU reference with
 `FLASH_MUL_BIN="$PWD/native/build/flash_mul_cpu"` in the environment of the
 Rust executable. Both builds implement the same proof format. Each trial reports
 which proving engine ran.
+
+## Small multiplication tests on a GTX 1060
+
+The Pascal build runs the multiplication sumcheck and its table folds on the
+GPU. FlashProve's CPU engine handles the encoded commitments, Merkle openings,
+and proximity proof. The proof uses the same public statement and verifier as
+the H100 build. This mode is intended for small correctness tests.
+
+From this directory on a Linux x86-64 machine with a Pascal-capable CUDA 12.x
+toolkit (tested with CUDA 12.6 and 12.8) and a compatible NVIDIA driver, run
+
+```sh
+cargo build --release --locked
+bash native/build.sh pascal
+python3 tests/pascal_mul.py
+```
+
+Check the installed toolkit with `nvcc --version`. The CUDA version shown by
+`nvidia-smi` describes the driver's CUDA support. Set `PASCAL_NVCC` to an
+absolute compiler path if nvcc is outside your PATH. The test first compares
+all ten GPU sumcheck rounds and the final evaluations with the CPU reference.
+It then proves 1,024 products, including products that wrap modulo the Goldilocks
+prime. It then verifies the saved proof using just the expected public
+parameters and checks that changing the first product causes rejection.
+For other inputs, set `FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal"`
+in the Rust executable's environment. The trial JSON identifies this build as
+`cuda_pascal_sumcheck`.
 
 ## Measure products proved per second
 

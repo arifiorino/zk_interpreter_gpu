@@ -8,17 +8,30 @@
 #include <unistd.h>
 
 #include "accelerator.h"
+#ifdef FLASH_PASCAL
+#include "pascal.h"
+#endif
 #include "product.h"
-#ifdef FLASH_CPU_REFERENCE
+#if defined(FLASH_CPU_REFERENCE) || defined(FLASH_PASCAL)
 #include "engine/engine_cpu.h"
-constexpr const char *BACKEND = "cpu_reference";
 namespace runner {
+auto new_engine() { return std::make_unique<blk::EngineCpu>(); }
+auto new_coins(const blk::Digest &digest) { return blk::run_coins_without_a_seed(digest); }
+#ifdef FLASH_PASCAL
+void initialize() { blk::coins_own_test(); flash_pascal::initialize(); }
+using flash_pascal::sync;
+using flash_pascal::check_capacity;
+#else
 void initialize() { blk::coins_own_test(); }
 void sync() {}
 void check_capacity(unsigned) {}
-auto new_engine() { return std::make_unique<blk::EngineCpu>(); }
-auto new_coins(const blk::Digest &digest) { return blk::run_coins_without_a_seed(digest); }
+#endif
 }
+#ifdef FLASH_PASCAL
+constexpr const char *BACKEND = "cuda_pascal_sumcheck";
+#else
+constexpr const char *BACKEND = "cpu_reference";
+#endif
 #else
 constexpr const char *BACKEND = "cuda";
 namespace runner = flash_gpu;
@@ -136,6 +149,38 @@ void save_proof(const char *path, const Writer &proof) {
   }
 }
 
+#ifdef FLASH_PASCAL
+// Compare every unmasked round with the reference before relying on the full
+// protocol's end-to-end test. Non-base challenges also exercise cubic-field folds.
+void self_test_pascal() {
+  constexpr unsigned log_n = 10;
+  runner::initialize();
+  runner::check_capacity(log_n);
+  Table witness = benchmark_witness(log_n);
+  witness.a.back() = F{P - 1};  // nonzero product residual for the comparison
+  std::vector<E> point(log_n);
+  for (unsigned i = 0; i < log_n; ++i)
+    point[i] = E{{F{P - i - 7}, F{i + 2}, F{P - 19 * i - 1}}};
+  auto claim = toy_claim(point);
+  auto summand = toy_summand();
+  std::vector<std::vector<E>> maps(3, std::vector<E>(witness.len));
+  for (size_t row = 0; row < maps.size(); ++row)
+    for (size_t j = 0; j < witness.len; ++j) maps[row][j] = witness.at(row, j);
+  SumcheckCpu<E> cpu(summand, claim.vars, std::move(maps));
+  auto gpu = flash_pascal::inner(witness, point);
+  for (unsigned i = 0; i < log_n; ++i) {
+    if (gpu->round() != cpu.round())
+      throw std::runtime_error("Pascal sumcheck coefficients differ at round " + std::to_string(i));
+    auto challenge = point[(i + 1) % log_n] + E::one();
+    gpu->bind(challenge);
+    cpu.bind(challenge);
+  }
+  if (gpu->end_values() != cpu.end_values())
+    throw std::runtime_error("Pascal final evaluations differ from the CPU reference");
+  std::puts("{\"backend\":\"cuda_pascal_sumcheck\",\"rounds_checked\":10}");
+}
+#endif
+
 double ms(Clock::time_point start, Clock::time_point end) {
   return std::chrono::duration<double, std::milli>(end - start).count();
 }
@@ -183,6 +228,12 @@ void prove(unsigned log_n, F first, const Table &witness, unsigned trials,
 int main(int argc, char **argv) {
   try {
     const std::string command = argc > 1 ? argv[1] : "";
+#ifdef FLASH_PASCAL
+    if (command == "self-test" && argc == 2) {
+      self_test_pascal();
+      return 0;
+    }
+#endif
     const bool benchmark = command == "benchmark" && argc == 4;
     const bool check = command == "verify" && argc == 5;
     const bool make = command == "prove" && (argc == 6 || argc == 7);

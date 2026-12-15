@@ -1,0 +1,17 @@
+--- upstream
++++ backend
+@@ -250,12 +250,9 @@
+   }
+   const Summand<E> summand = toy_summand();
+   SumClaim<E> claim = toy_claim(zeta);
+-  std::vector<std::vector<E>> maps(3, std::vector<E>(abc.len));
+-  for (size_t row = 0; row < 3; row++)
+-    for (size_t i = 0; i < abc.len; i++) maps[row][i] = abc.at(row, i);
+-  SumcheckCpu<E> inner(summand, claim.vars, std::move(maps));
++  auto inner = flash_pascal::inner(abc, zeta);
+   std::vector<MaskSlot> fresh = pr.st.masks(o).take(psc_masks(claim, summand));
+-  PscOutput<E> out = psc_prove<E>(pr.ch, std::move(claim), summand, inner, std::move(fresh),
++  PscOutput<E> out = psc_prove<E>(pr.ch, std::move(claim), summand, *inner, std::move(fresh),
+                                   [&pr](u32 oracle, u32 index) { return pr.behind[oracle].mask.entry(index); });
+   const GroupId g = pr.st.new_group("a, b, c", 0);
+   pr.st.join(g, o);

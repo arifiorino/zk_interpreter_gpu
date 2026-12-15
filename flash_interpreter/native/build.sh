@@ -7,17 +7,35 @@ cxx=${CXX:-g++}
 mode=${1:-cuda}
 case "$mode" in
   cuda) ;;
-  cpu) out=build/cpu ;;
-  *) echo 'usage: build.sh [cuda|cpu]' >&2; exit 2 ;;
+  cpu|pascal) out="build/$mode" ;;
+  *) echo 'usage: build.sh [cuda|cpu|pascal]' >&2; exit 2 ;;
 esac
 mkdir -p "$out"
 flags=(-std=c++17 -O3 -DBLK_FIELD=2 -DBLK_HASH=1 -I"$out" -I"$vendor/prover" -I"$vendor/blocks")
-host_flags=(-fno-ipa-modref -msha -msse4.1 -mssse3)
+host_flags=(-fno-ipa-modref)
+if [[ "$mode" == cuda ]]; then host_flags+=(-msha -msse4.1 -mssse3); fi
 patch --batch -s -o "$out/product_public.h" "$vendor/blocks/toy/product.h" product.patch
 if [[ "$mode" == cpu ]]; then
     mv "$out/product_public.h" "$out/product.h"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_CPU_REFERENCE main.cpp -o "$out/flash_mul_cpu.new"
     mv "$out/flash_mul_cpu.new" build/flash_mul_cpu
+    exit 0
+fi
+if [[ "$mode" == pascal ]]; then
+    # This target uses the portable CPU blocks plus our own CUDA sumcheck.
+    # The original GPU engine retains its separate compiler version check below.
+    nvcc=${PASCAL_NVCC:-nvcc}
+    if ! "$nvcc" --list-gpu-code | grep -Fx sm_61 >/dev/null; then
+        echo 'Pascal requires an sm_61-capable compiler such as CUDA 12.6' >&2
+        exit 2
+    fi
+    patch --batch -s -o "$out/product.h" "$out/product_public.h" product_pascal.patch
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal.cu -o "$out/pascal.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal.cpp -o "$out/bridge.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_PASCAL -c main.cpp -o "$out/host.o"
+    "$nvcc" -arch=sm_61 -ccbin "$cxx" --cudart static -Xcompiler=-static-libstdc++,-static-libgcc \
+        "$out/host.o" "$out/bridge.o" "$out/pascal.o" -o "$out/flash_mul_pascal.new"
+    mv "$out/flash_mul_pascal.new" build/flash_mul_pascal
     exit 0
 fi
 nvcc=${FLASH_NVCC:-nvcc}
