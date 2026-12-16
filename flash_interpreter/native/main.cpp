@@ -10,18 +10,26 @@
 #include "accelerator.h"
 #ifdef FLASH_PASCAL
 #include "pascal.h"
+#include "pascal_commit.h"
+#include "pascal_coins.h"
+#include "phase_timing.h"
 #endif
 #include "product.h"
 #if defined(FLASH_CPU_REFERENCE) || defined(FLASH_PASCAL)
 #include "engine/engine_cpu.h"
 namespace runner {
 auto new_engine() { return std::make_unique<blk::EngineCpu>(); }
-auto new_coins(const blk::Digest &digest) { return blk::run_coins_without_a_seed(digest); }
 #ifdef FLASH_PASCAL
-void initialize() { blk::coins_own_test(); flash_pascal::initialize(); }
+using flash_pascal::new_coins;
+void initialize() {
+  blk::coins_own_test();
+  flash_pascal::initialize();
+  flash_pascal::check_coins_startup();
+}
 using flash_pascal::sync;
 using flash_pascal::check_capacity;
 #else
+auto new_coins(const blk::Digest &digest) { return blk::run_coins_without_a_seed(digest); }
 void initialize() { blk::coins_own_test(); }
 void sync() {}
 void check_capacity(unsigned) {}
@@ -36,6 +44,16 @@ constexpr const char *BACKEND = "cpu_reference";
 constexpr const char *BACKEND = "cuda";
 namespace runner = flash_gpu;
 #endif
+
+const char *commitment_backend() {
+#ifdef FLASH_PASCAL
+  return flash_pascal::gpu_commitments_enabled() ? "cuda_pascal" : "cpu_reference";
+#elif defined(FLASH_CPU_REFERENCE)
+  return "cpu_reference";
+#else
+  return "cuda";
+#endif
+}
 
 namespace {
 using namespace blk;
@@ -200,12 +218,18 @@ void prove(unsigned log_n, F first, const Table &witness, unsigned trials,
     auto engine = runner::new_engine();
     Writer proof;
     runner::sync();
+    #ifdef FLASH_PASCAL
+    flash_timing::reset();
+    #endif
     auto start = Clock::now();
     toy_prove(run, witness, *engine, *coins, proof);
     runner::sync();
     auto proved = Clock::now();
     verify(run, proof.data(), proof.size());
     auto checked = Clock::now();
+    #ifdef FLASH_PASCAL
+    flash_timing::report(trial, commitment_backend(), ms(start, proved));
+    #endif
     if (trial == (warmup ? -1 : 0)) {
       auto wrong = plan(log_n, first + F::one());
       if (toy_verify(wrong, proof.data(), proof.size()))
@@ -217,8 +241,8 @@ void prove(unsigned log_n, F first, const Table &witness, unsigned trials,
     }
     if (trial < 0) continue;
     if (output && trial == int(trials) - 1) save_proof(output, proof);
-    std::printf("{\"backend\":\"%s\",\"trial\":%d,\"prove_ms\":%.6f,\"verify_ms\":%.6f,\"proof_bytes\":%zu,\"verified\":true}\n",
-                BACKEND, trial, ms(start, proved), ms(proved, checked), proof.size());
+    std::printf("{\"backend\":\"%s\",\"commitment_backend\":\"%s\",\"trial\":%d,\"prove_ms\":%.6f,\"verify_ms\":%.6f,\"proof_bytes\":%zu,\"verified\":true}\n",
+                BACKEND, commitment_backend(), trial, ms(start, proved), ms(proved, checked), proof.size());
     std::fflush(stdout);
   }
   wipe(&digest, sizeof(digest));
@@ -229,6 +253,16 @@ int main(int argc, char **argv) {
   try {
     const std::string command = argc > 1 ? argv[1] : "";
 #ifdef FLASH_PASCAL
+    if (command == "coins-self-test" && argc == 2) {
+      runner::initialize();
+      flash_pascal::self_test_coins();
+      return 0;
+    }
+    if (command == "commit-self-test" && argc == 2) {
+      runner::initialize();
+      flash_pascal::self_test_commitments();
+      return 0;
+    }
     if (command == "self-test" && argc == 2) {
       self_test_pascal();
       return 0;

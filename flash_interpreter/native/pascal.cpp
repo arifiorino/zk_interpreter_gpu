@@ -1,5 +1,6 @@
 #include "pascal.h"
 #include "pascal_device.h"
+#include "phase_timing.h"
 
 namespace flash_pascal {
 namespace {
@@ -24,15 +25,22 @@ public:
     for (const E &value : point) coordinates.push_back(encode(value));
     device_ = pascal_device::make_product(witness.a.data(), witness.len, coordinates.data(), point.size());
   }
-  std::vector<E> round() override { return decode(device_->round()); }
-  void bind(const E &challenge) override { device_->bind(encode(challenge)); }
-  std::vector<E> end_values() override { return decode(device_->end_values()); }
+  std::vector<E> round() override { flash_timing::Scope phase(flash_timing::SumcheckRound); return decode(device_->round()); }
+  void bind(const E &challenge) override {
+    flash_timing::Scope phase(flash_timing::SumcheckBind);
+    device_->bind(encode(challenge));
+    // Finish this phase before the next round's blocking download. Otherwise
+    // bind kernel time would be charged to round(), hiding the actual cost.
+    if (flash_timing::enabled()) flash_pascal::sync();
+  }
+  std::vector<E> end_values() override { flash_timing::Scope phase(flash_timing::SumcheckFinish); return decode(device_->end_values()); }
 private:
   std::unique_ptr<pascal_device::Product> device_;
 };
 } // namespace
 
 std::unique_ptr<SumcheckProver<E>> inner(const Table &abc, const std::vector<E> &point) {
+  flash_timing::Scope phase(flash_timing::SumcheckPrepare);
   BLK_REQUIRE(point.size() >= 2 && abc.rows == 3 && abc.deg == 1 &&
               (size_t(1) << point.size()) == abc.len, "invalid product sumcheck input");
   return std::make_unique<Inner>(abc, point);

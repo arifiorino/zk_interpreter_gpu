@@ -1,0 +1,124 @@
+--- upstream
++++ pascal
+@@ -23,6 +23,8 @@
+ 
+ #include "code/short_position.h"
+ #include "engine/engine.h"
++#include "pascal_commit.h"
++#include "phase_timing.h"
+ 
+ namespace blk {
+ 
+@@ -158,6 +160,7 @@
+     return put(s);
+   }
+   E evaluate(TableId id, const Tensor &v) override {
++    flash_timing::Scope phase(flash_timing::Evaluate);
+     mine();
+     const Table &t = table(id);
+     BLK_REQUIRE((u64(1) << v.vars()) == t.entries(), "evaluate: the vector and the table differ in length");
+@@ -169,6 +172,7 @@
+   }
+ 
+   E evaluate(TableId id, const Form &v) override {
++    flash_timing::Scope phase(flash_timing::Evaluate);
+     mine();
+     const Table &t = table(id);
+     BLK_REQUIRE((u64(1) << ceil_log2(t.entries())) == t.entries() && v.fits(ceil_log2(t.entries())),
+@@ -182,6 +186,7 @@
+ 
+   // ---- oracles ----
+   CommitId commit(const std::vector<OraclePart> &parts, const OracleTreeShape &shape, Coins &coins, Digest &root) override {
++    flash_timing::Scope phase(flash_timing::CommitTotal);
+     mine();
+     BLK_REQUIRE(parts.size() == shape.main_symbols.size() && parts.size() == shape.mask_symbols.size(),
+                 "commit: the shape speaks of another number of parts");
+@@ -196,7 +201,7 @@
+         const Table &m = table(p.main);
+         BLK_REQUIRE(m.len == p.code.ell && p.code.log_n == shape.log_n, "commit: a main row does not fit its code or its tree");
+         tail = Table(m.deg, m.rows, p.code.r);
+-        coins.fill(tail.a.data(), tail.a.size());
++        { flash_timing::Scope phase(flash_timing::Randomness); coins.fill(tail.a.data(), tail.a.size()); }
+         main = encode_rows(p.code, m, tail);
+       }
+       if (p.mask.rows) {
+@@ -212,16 +217,27 @@
+       c->tail.push_back(std::move(tail));
+     }
+     c->tree = std::make_unique<OracleTree>(shape, coins);
+-    std::vector<F> col;
+-    for (u64 x = 0; x < (u64(1) << shape.log_n); x++) {
+-      leaf_column(*c, x, col);
+-      c->tree->set_leaf(x, col.data(), col.size());
++    {
++      flash_timing::Scope phase(flash_timing::Leaves);
++      if (flash_pascal::gpu_commitments_enabled()) {
++        std::vector<flash_pascal::EncodedRows> main, mask;
++        for (const auto &w : c->main) main.push_back({w.rows, w.n, w.w.data()});
++        for (const auto &w : c->mask) mask.push_back({w.rows, w.n, w.w.data()});
++        c->tree->set_leaves_accelerated(main, mask);
++      } else {
++        std::vector<F> col;
++        for (u64 x = 0; x < (u64(1) << shape.log_n); x++) {
++          leaf_column(*c, x, col);
++          c->tree->set_leaf(x, col.data(), col.size());
++        }
++      }
+     }
+     root = c->tree->finish();
+     commits_.push_back(std::move(c));
+     return (CommitId)(commits_.size() - 1);
+   }
+   void open(CommitId id, const PositionList &at, Opening &out) override {
++    flash_timing::Scope phase(flash_timing::Open);
+     mine();
+     Committed &c = committed(id);
+     c.tree->open(at, out, [&](u64 x, std::vector<F> &col) { leaf_column(c, x, col); });
+@@ -254,6 +270,7 @@
+   // Not checked: each FoldPart::part exists in its tree; Code::ell is a power of two, which
+   // write_out() needs.
+   FoldId fold_begin(const std::vector<FoldPart> &parts, unsigned k, const Form &c) override {
++    flash_timing::Scope phase(flash_timing::FoldPrepare);
+     mine();
+     BLK_REQUIRE(!parts.empty(), "fold: no rows");
+     auto f = std::make_unique<Folding>();
+@@ -296,6 +313,7 @@
+     return (FoldId)(folds_.size() - 1);
+   }
+   void fold_round(FoldId id, E q[3]) override {
++    flash_timing::Scope phase(flash_timing::FoldRound);
+     mine();
+     const Folding &f = folding(id);
+     BLK_REQUIRE(f.rows >= 2, "fold: no row variable is left");
+@@ -310,6 +328,7 @@
+       }
+   }
+   void fold_bind(FoldId id, const E &gamma) override {
++    flash_timing::Scope phase(flash_timing::FoldBind);
+     mine();
+     Folding &f = folding(id);
+     BLK_REQUIRE(f.rows >= 2, "fold: no row variable is left");
+@@ -319,6 +338,7 @@
+     f.rows /= 2;
+   }
+   TableId fold_end(FoldId id, Table &tail, TableId *c_folded = nullptr) override {
++    flash_timing::Scope phase(flash_timing::FoldFinish);
+     mine();
+     Folding &f = folding(id);
+     BLK_REQUIRE(f.rows == 1, "fold: row variables are left");
+@@ -410,10 +430,15 @@
+   }
+   // Not checked here: the sizes of `msg` and `tail`; commit() makes sure of them.
+   static Words encode_rows(const Code &code, const Table &msg, const Table &tail) {
++    flash_timing::Scope phase(flash_timing::Encode);
+     Words out;
+     out.n = size_t(1) << code.log_n;
+     out.rows = msg.rows * msg.deg;
+     out.w.resize(out.rows * out.n);
++    if (flash_pascal::gpu_commitments_enabled()) {
++      flash_pascal::encode_rows(code, msg, tail, out.w.data());
++      return out;
++    }
+     std::vector<F> m(code.ell), t(code.r);
+     for (size_t b = 0; b < msg.rows; b++)
+       for (unsigned d = 0; d < msg.deg; d++) {

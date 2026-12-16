@@ -16,6 +16,11 @@ def main():
     backend = PROJECT / "native/build/flash_mul_pascal"
     env = dict(os.environ, FLASH_MUL_BIN=str(backend))
     subprocess.run([backend, "self-test"], check=True)
+    # Always exercise the GPU kernels, including when comparing CPU commitments.
+    subprocess.run([backend, "commit-self-test"],
+                   env=dict(env, FLASH_PASCAL_CPU_COMMITMENTS="0"), check=True)
+    subprocess.run([backend, "coins-self-test"],
+                   env=dict(env, FLASH_PASCAL_CPU_COMMITMENTS="0"), check=True)
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         public = work / "public.json"
@@ -35,6 +40,9 @@ def main():
         trial = json.loads(result)
         if trial["backend"] != "cuda_pascal_sumcheck" or trial["verified"] is not True:
             raise RuntimeError(f"Expected a verified Pascal CUDA trial, got {trial}")
+        expected_commitments = "cpu_reference" if env.get("FLASH_PASCAL_CPU_COMMITMENTS") == "1" else "cuda_pascal"
+        if trial.get("commitment_backend") != expected_commitments:
+            raise RuntimeError(f"Unexpected commitment backend: {trial}")
         print(result.strip(), flush=True)
 
         verify = [CLI, "verify", PROTOCOL, public, proof]

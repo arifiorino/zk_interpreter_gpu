@@ -64,15 +64,21 @@ For development on a host without CUDA, build the CPU reference with
 Rust executable. Both builds implement the same proof format. Each trial reports
 which proving engine ran.
 
-## Small multiplication tests on a GTX 1060
+## Multiplication proofs on a GTX 1060
 
-The Pascal build runs the multiplication sumcheck and its table folds on the
-GPU. FlashProve's CPU engine handles the encoded commitments, Merkle openings,
-and proximity proof. The proof uses the same public statement and verifier as
-the H100 build. This mode is intended for small correctness tests.
+The Pascal build runs finite-field encoding, Merkle leaf and tree hashing,
+large commitment-salt byte expansion, the multiplication sumcheck, and its
+table folds on the GPU. Its CUDA kernels use ordinary integer arithmetic
+supported by the GTX 1060 (`sm_61`), including exact Goldilocks butterflies
+in place of newer matrix instructions. Entropy collection, private-key
+derivation, and field-element sampling remain on the CPU, as do
+proximity-proof folds, openings, the transcript, and verification. GPU salt
+expansion reproduces the existing private byte streams; it does not change
+the randomness scheme. The proof format, public statement, and verifier are
+the same as in the CPU and H100 builds.
 
 From this directory on a Linux x86-64 machine with a Pascal-capable CUDA 12.x
-toolkit (tested with CUDA 12.6 and 12.8) and a compatible NVIDIA driver, run
+toolkit (tested here with CUDA 12.6.77) and a compatible NVIDIA driver, run
 
 ```sh
 cargo build --release --locked
@@ -82,14 +88,64 @@ python3 tests/pascal_mul.py
 
 Check the installed toolkit with `nvcc --version`. The CUDA version shown by
 `nvidia-smi` describes the driver's CUDA support. Set `PASCAL_NVCC` to an
-absolute compiler path if nvcc is outside your PATH. The test first compares
-all ten GPU sumcheck rounds and the final evaluations with the CPU reference.
-It then proves 1,024 products, including products that wrap modulo the Goldilocks
-prime. It then verifies the saved proof using just the expected public
-parameters and checks that changing the first product causes rejection.
+absolute compiler path if nvcc is outside your PATH. The test compares all ten
+GPU sumcheck rounds and the final evaluations with the CPU reference, and runs
+`native/build/flash_mul_pascal commit-self-test` to compare GPU encoding,
+Merkle roots, and openings against the CPU engine. The additional
+`native/build/flash_mul_pascal coins-self-test` compares GPU salt-byte
+expansion with the CPU generator. It then proves 1,024 products, including
+products that wrap modulo the Goldilocks prime, verifies the saved proof using just the expected public parameters, and checks that
+changing the first product causes rejection.
+
 For other inputs, set `FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal"`
-in the Rust executable's environment. The trial JSON identifies this build as
-`cuda_pascal_sumcheck`.
+in the Rust executable's environment. The trial JSON keeps
+`"backend":"cuda_pascal_sumcheck"` and reports
+`"commitment_backend":"cuda_pascal"` when GPU commitments are enabled.
+Set `FLASH_PASCAL_CPU_COMMITMENTS=1` for a comparison using the same binary
+with CPU commitments and CPU private-coin generation, retaining GPU sumcheck;
+the commitment field then reads `"cpu_reference"`. The Python test supports
+either setting and always runs the GPU commitment and private-byte self-tests.
+
+On the personal GTX 1060, start with 1,048,576 products (`n=20`):
+
+```sh
+FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal" \
+  target/release/flash_interpreter benchmark mul.protocol 20 --trials 1
+
+FLASH_PASCAL_CPU_COMMITMENTS=1 FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal" \
+  target/release/flash_interpreter benchmark mul.protocol 20 --trials 1
+```
+
+Each command performs one warmup and one measured proof. Calculate products
+proved per second as `1048576 * 1000 / prove_ms` from the measured trial.
+Increase the size only while both GPU and host memory permit it.
+
+By default, the Pascal backend writes a `phase_timing` JSON record to standard
+error for each proof, including the warmup (`trial: -1`). It reports commitment
+randomness, encoding, Merkle leaves and parent nodes, proximity folds,
+openings, and sumcheck phases. Commitment CUDA-event timings distinguish
+uploads, kernels, and downloads, including salt-byte expansion.
+`commit_total_ms` includes its commitment subphases; those subphases and nested GPU timings must not be added to the
+total again. `other_prove_ms` covers proving time outside the measured phases.
+The separate `native_setup_ms` is excluded from `prove_ms`, as are verification
+and witness generation. Set `FLASH_PHASE_TIMING=0` to disable phase timing.
+Timing mode synchronizes sumcheck binds so their GPU work is attributed to
+the correct phase. Encoded rows, salts, and opening trees remain in host
+memory; GPU hashing and salt generation use bounded chunks. Larger runs
+therefore remain subject to host-memory limits as well as GPU memory.
+
+A GTX 1060 6GB with driver 570.133.07 and CUDA 12.6.77 measured the following
+at `n=20`, using three trials after one warmup in each mode:
+
+| Commitments | Median proof time | Products proved per second |
+| --- | ---: | ---: |
+| CPU, with GPU sumcheck | 14.775 s | 70,971 |
+| Pascal GPU, including salt expansion | 4.202 s | 249,557 |
+
+That is a 3.52x improvement. Commitment time fell from 11.50 s to 0.89 s;
+CPU proximity folding remains the largest phase at about 2.86 s. These rates
+measure proof generation, excluding setup and verification. See the
+[raw trials, phase timings and validation](benchmarks/gtx1060_commitments.json).
 
 ## Measure products proved per second
 

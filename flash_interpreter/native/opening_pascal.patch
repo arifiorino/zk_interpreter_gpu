@@ -1,0 +1,26 @@
+--- upstream
++++ pascal
+@@ -220,7 +220,7 @@
+     BLK_REQUIRE(s_.valid(), "oracle tree: not a shape");
+     const size_t n = (size_t)1 << s_.log_n;
+     salt_.resize(n * s_.salt_bytes); // a salt for each leaf
+-    coins.bytes(salt_.data(), salt_.size());
++    { flash_timing::Scope phase(flash_timing::Randomness); coins.bytes(salt_.data(), salt_.size()); }
+     // No verifier can see whether each leaf has a salt of its own, or whether the salts are zeros: a
+     // test must look at the prover's own salts and `coins`, as blocks/tests/hiding/salts_test.cpp does.
+     leaves_.resize(n);
+@@ -232,6 +232,14 @@
+     BLK_REQUIRE((x >> s_.log_n) == 0 && count == s_.width(), "oracle tree: not a leaf of this tree");
+     leaves_[x] = leaf_(x, column, count, salt_.data() + x * s_.salt_bytes);
+     set_[x] = true;
++  }
++  // Pascal computes the same leaf hashes in bounded GPU batches; salts and
++  // encoded rows retain their original CPU ownership for unchanged openings.
++  void set_leaves_accelerated(const std::vector<flash_pascal::EncodedRows> &main,
++                              const std::vector<flash_pascal::EncodedRows> &mask) {
++    BLK_REQUIRE(!tree_, "oracle tree: leaves set after finish");
++    flash_pascal::hash_leaves(s_, main, mask, salt_.data(), leaves_.data());
++    std::fill(set_.begin(), set_.end(), true);
+   }
+   // Returns the root.
+   Digest finish() {

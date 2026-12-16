@@ -11,7 +11,7 @@ case "$mode" in
   *) echo 'usage: build.sh [cuda|cpu|pascal]' >&2; exit 2 ;;
 esac
 mkdir -p "$out"
-flags=(-std=c++17 -O3 -DBLK_FIELD=2 -DBLK_HASH=1 -I"$out" -I"$vendor/prover" -I"$vendor/blocks")
+flags=(-I. -std=c++17 -O3 -DBLK_FIELD=2 -DBLK_HASH=1 -I"$out" -I"$vendor/prover" -I"$vendor/blocks")
 host_flags=(-fno-ipa-modref)
 if [[ "$mode" == cuda ]]; then host_flags+=(-msha -msse4.1 -mssse3); fi
 patch --batch -s -o "$out/product_public.h" "$vendor/blocks/toy/product.h" product.patch
@@ -22,7 +22,7 @@ if [[ "$mode" == cpu ]]; then
     exit 0
 fi
 if [[ "$mode" == pascal ]]; then
-    # This target uses the portable CPU blocks plus our own CUDA sumcheck.
+    # CUDA 12.x kernels stay isolated from the newer upstream GPU engine.
     # The original GPU engine retains its separate compiler version check below.
     nvcc=${PASCAL_NVCC:-nvcc}
     if ! "$nvcc" --list-gpu-code | grep -Fx sm_61 >/dev/null; then
@@ -30,11 +30,23 @@ if [[ "$mode" == pascal ]]; then
         exit 2
     fi
     patch --batch -s -o "$out/product.h" "$out/product_public.h" product_pascal.patch
+    mkdir -p "$out/engine" "$out/tree"
+    patch --batch -s -o "$out/engine/engine_cpu.h" "$vendor/blocks/engine/engine_cpu.h" engine_pascal.patch
+    patch --batch -s -o "$out/tree/tree.h" "$vendor/blocks/tree/tree.h" tree_pascal.patch
+    patch --batch -s -o "$out/tree/opening.h" "$vendor/blocks/tree/opening.h" opening_pascal.patch
     "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal.cu -o "$out/pascal.o"
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_encode.cu -o "$out/encode.o"
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_merkle.cu -o "$out/merkle.o"
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_coins.cu -o "$out/coins_device.o"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal.cpp -o "$out/bridge.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal_commit.cpp -o "$out/commit.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal_coins.cpp -o "$out/coins.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c ../tests/pascal_commitments.cpp -o "$out/commit_tests.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c ../tests/pascal_coins.cpp -o "$out/coin_tests.o"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_PASCAL -c main.cpp -o "$out/host.o"
     "$nvcc" -arch=sm_61 -ccbin "$cxx" --cudart static -Xcompiler=-static-libstdc++,-static-libgcc \
-        "$out/host.o" "$out/bridge.o" "$out/pascal.o" -o "$out/flash_mul_pascal.new"
+        "$out/host.o" "$out/bridge.o" "$out/commit.o" "$out/coins.o" "$out/commit_tests.o" "$out/coin_tests.o" \
+        "$out/pascal.o" "$out/encode.o" "$out/merkle.o" "$out/coins_device.o" -o "$out/flash_mul_pascal.new"
     mv "$out/flash_mul_pascal.new" build/flash_mul_pascal
     exit 0
 fi

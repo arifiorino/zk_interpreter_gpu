@@ -1,0 +1,32 @@
+--- upstream
++++ pascal
+@@ -23,6 +23,8 @@
+ #include "base.h"
+ #include "hash/hash.h"
+ #include "tree/positions.h"
++#include "pascal_commit.h"
++#include "phase_timing.h"
+ 
+ namespace blk {
+ 
+@@ -188,6 +190,7 @@
+ public:
+   // leaves[x]: the digest of the leaf of position x.
+   Tree(const TreeShape &s, std::vector<Digest> leaves) : s_(s) {
++    flash_timing::Scope phase(flash_timing::Nodes);
+     BLK_REQUIRE(s_.valid() && leaves.size() == (size_t)1 << s_.log_n, "tree: not a shape, or not 2^depth leaves");
+     const Tag tag = s_.vertex_tag();
+     value_.resize(s_.log_n + 1);
+@@ -195,7 +198,11 @@
+     for (unsigned d = s_.log_n; d > 0; d--) {
+       std::vector<Digest> &v = value_[d - 1];
+       v.resize((size_t)1 << (d - 1));
+-      for (size_t i = 0; i < v.size(); i++) v[i] = vertex(tag, value_[d][2 * i], value_[d][2 * i + 1]);
++      if (flash_pascal::gpu_commitments_enabled()) {
++        flash_pascal::build_merkle_level(s_, value_[d], v);
++      } else {
++        for (size_t i = 0; i < v.size(); i++) v[i] = vertex(tag, value_[d][2 * i], value_[d][2 * i + 1]);
++      }
+     }
+   }
+ 
