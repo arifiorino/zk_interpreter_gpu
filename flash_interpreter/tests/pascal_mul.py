@@ -21,6 +21,8 @@ def main():
                    env=dict(env, FLASH_PASCAL_CPU_COMMITMENTS="0"), check=True)
     subprocess.run([backend, "coins-self-test"],
                    env=dict(env, FLASH_PASCAL_CPU_COMMITMENTS="0"), check=True)
+    subprocess.run([backend, "fold-self-test"],
+                   env=dict(env, FLASH_PASCAL_CPU_FOLDS="0"), check=True)
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         public = work / "public.json"
@@ -43,6 +45,9 @@ def main():
         expected_commitments = "cpu_reference" if env.get("FLASH_PASCAL_CPU_COMMITMENTS") == "1" else "cuda_pascal"
         if trial.get("commitment_backend") != expected_commitments:
             raise RuntimeError(f"Unexpected commitment backend: {trial}")
+        expected_folds = "cpu_reference" if env.get("FLASH_PASCAL_CPU_FOLDS") == "1" else "cuda_pascal"
+        if trial.get("fold_backend") != expected_folds:
+            raise RuntimeError(f"Unexpected fold backend: {trial}")
         print(result.strip(), flush=True)
 
         verify = [CLI, "verify", PROTOCOL, public, proof]

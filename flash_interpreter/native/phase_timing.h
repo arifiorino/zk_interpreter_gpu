@@ -43,11 +43,11 @@ private:
 };
 // commit_total is inclusive; its subphases and CUDA-event timings must not be
 // added to it. The other engine/sumcheck phases are disjoint from commit_total.
-inline void report(int trial, const char *commitment_backend, double prove_ms) {
+inline void report(int trial, const char *commitment_backend, const char *fold_backend, double prove_ms) {
   if (!enabled()) return;
   double accounted = totals[CommitTotal];
   for (unsigned i = FoldPrepare; i <= SumcheckFinish; ++i) accounted += totals[i];
-  std::fprintf(stderr, "{\"phase_timing\":{\"trial\":%d,\"commitment_backend\":\"%s\",\"prove_ms\":%.6f", trial, commitment_backend, prove_ms);
+  std::fprintf(stderr, "{\"phase_timing\":{\"trial\":%d,\"commitment_backend\":\"%s\",\"fold_backend\":\"%s\",\"prove_ms\":%.6f", trial, commitment_backend, fold_backend, prove_ms);
   for (unsigned i = 0; i < Count; ++i) std::fprintf(stderr, ",\"%s\":%.6f", names[i], totals[i]);
   std::fprintf(stderr, ",\"other_prove_ms\":%.6f}}\n", prove_ms - accounted);
 }

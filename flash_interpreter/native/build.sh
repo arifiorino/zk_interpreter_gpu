@@ -31,13 +31,18 @@ if [[ "$mode" == pascal ]]; then
     fi
     patch --batch -s -o "$out/product.h" "$out/product_public.h" product_pascal.patch
     mkdir -p "$out/engine" "$out/tree"
-    patch --batch -s -o "$out/engine/engine_cpu.h" "$vendor/blocks/engine/engine_cpu.h" engine_pascal.patch
+    patch --batch -s -o "$out/engine/engine_cpu_commit.h" "$vendor/blocks/engine/engine_cpu.h" engine_pascal.patch
+    patch --batch -s -o "$out/engine/engine_cpu.h" "$out/engine/engine_cpu_commit.h" fold_pascal.patch
     patch --batch -s -o "$out/tree/tree.h" "$vendor/blocks/tree/tree.h" tree_pascal.patch
     patch --batch -s -o "$out/tree/opening.h" "$vendor/blocks/tree/opening.h" opening_pascal.patch
     "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal.cu -o "$out/pascal.o"
     "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_encode.cu -o "$out/encode.o"
     "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_merkle.cu -o "$out/merkle.o"
     "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_coins.cu -o "$out/coins_device.o"
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_fold.cu -o "$out/fold_device.o"
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_form.cu -o "$out/form_device.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal_fold.cpp -o "$out/fold.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -c ../tests/pascal_folding.cpp -o "$out/fold_tests.o"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal.cpp -o "$out/bridge.o"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal_commit.cpp -o "$out/commit.o"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -c pascal_coins.cpp -o "$out/coins.o"
@@ -46,7 +51,8 @@ if [[ "$mode" == pascal ]]; then
     "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_PASCAL -c main.cpp -o "$out/host.o"
     "$nvcc" -arch=sm_61 -ccbin "$cxx" --cudart static -Xcompiler=-static-libstdc++,-static-libgcc \
         "$out/host.o" "$out/bridge.o" "$out/commit.o" "$out/coins.o" "$out/commit_tests.o" "$out/coin_tests.o" \
-        "$out/pascal.o" "$out/encode.o" "$out/merkle.o" "$out/coins_device.o" -o "$out/flash_mul_pascal.new"
+        "$out/pascal.o" "$out/encode.o" "$out/merkle.o" "$out/coins_device.o" \
+        "$out/fold.o" "$out/fold_tests.o" "$out/fold_device.o" "$out/form_device.o" -o "$out/flash_mul_pascal.new"
     mv "$out/flash_mul_pascal.new" build/flash_mul_pascal
     exit 0
 fi

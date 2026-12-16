@@ -1,0 +1,121 @@
+--- pascal_commitments
++++ pascal_folds
+@@ -24,6 +24,8 @@
+ #include "code/short_position.h"
+ #include "engine/engine.h"
+ #include "pascal_commit.h"
++#include "pascal_fold.h"
++#include "pascal.h"
+ #include "phase_timing.h"
+ 
+ namespace blk {
+@@ -41,6 +43,10 @@
+   // ---- one thread at a time; loans (engine.h) ----
+   void let_go() override {
+     mine();
++    // A bind can be asynchronous when phase timing is disabled. The engine
++    // handoff contract requires all pending work to finish before release.
++    for (const auto &f : folds_)
++      if (f && f->gpu) { flash_pascal::sync(); break; }
+     holder_.store(0, std::memory_order_release);
+   }
+   void take_over() override {
+@@ -277,8 +283,12 @@
+     const Code &code = committed(parts[0].commit).parts[parts[0].part].code;
+     const size_t rows = size_t(1) << k;
+     f->ell = code.ell, f->r = code.r, f->rows = rows;
+-    f->m.assign(rows * f->ell, E::zero());
+-    f->tail.assign(rows * f->r, E::zero());
++    const bool accelerated = flash_pascal::gpu_folds_enabled();
++    std::vector<flash_pascal::FoldInput> gpu_parts;
++    if (!accelerated) {
++      f->m.assign(rows * f->ell, E::zero());
++      f->tail.assign(rows * f->r, E::zero());
++    }
+     std::vector<bool> taken(rows, false);
+     for (const FoldPart &p : parts) {
+       f->over.push_back(p.commit);
+@@ -293,22 +303,31 @@
+         BLK_REQUIRE(!taken[p.first_row + b], "fold: two parts on the same rows");
+         taken[p.first_row + b] = true;
+       }
+-      for (size_t b = 0; b < m.rows; b++) {
+-        for (size_t i = 0; i < f->ell; i++) f->m[(p.first_row + b) * f->ell + i] = m.at(b, i);
+-        for (size_t i = 0; i < f->r; i++) f->tail[(p.first_row + b) * f->r + i] = cm.tail[p.part].at(b, i);
+-      }
+-    }
+-    std::vector<E> dense(rows * f->ell, E::zero());
+-    const unsigned vars = ceil_log2(dense.size());
++      if (accelerated) gpu_parts.push_back({p.first_row, &m, &cm.tail[p.part]});
++      else {
++        for (size_t b = 0; b < m.rows; b++) {
++          for (size_t i = 0; i < f->ell; i++) f->m[(p.first_row + b) * f->ell + i] = m.at(b, i);
++          for (size_t i = 0; i < f->r; i++) f->tail[(p.first_row + b) * f->r + i] = cm.tail[p.part].at(b, i);
++        }
++      }
++    }
++    const unsigned vars = ceil_log2(rows * f->ell);
+     BLK_REQUIRE(c.fits(vars), "fold: a coefficient vector has not the group's length");
+-    write_out(c, dense, vars);
+-    for (const Held &h : c.held) check_hint(c, h, vars), f->hinted.push_back(h.vector);
++    if (accelerated) {
++      f->gpu = flash_pascal::prepare_folding(gpu_parts, k, f->ell, f->r, c,
++          [this](TableId id) -> const Table & { return table(id); });
++    } else {
++      std::vector<E> dense(rows * f->ell, E::zero());
++      write_out(c, dense, vars);
++      for (const Held &h : c.held) check_hint(c, h, vars);
++      f->c.resize(dense.size());
++      for (size_t b = 0; b < rows; b++)
++        for (size_t i = 0; i < f->ell; i++) f->c[b * f->ell + i] = dense[b + rows * i];
++    }
++    for (const Held &h : c.held) f->hinted.push_back(h.vector);
+     for (const EngineTerm &t : c.engine_terms) f->hinted.push_back(t.vector);
+     for (const Tensor &v : c.tensors)
+       if (v.is_held()) f->hinted.push_back(v.held);  // a dense factor stored in a table
+-    f->c.resize(dense.size());
+-    for (size_t b = 0; b < rows; b++)
+-      for (size_t i = 0; i < f->ell; i++) f->c[b * f->ell + i] = dense[b + rows * i];
+     folds_.push_back(std::move(f));
+     return (FoldId)(folds_.size() - 1);
+   }
+@@ -317,6 +336,7 @@
+     mine();
+     const Folding &f = folding(id);
+     BLK_REQUIRE(f.rows >= 2, "fold: no row variable is left");
++    if (f.gpu) { f.gpu->round(q); return; }
+     q[0] = q[1] = q[2] = E::zero();
+     for (size_t b = 0; b < f.rows; b += 2)
+       for (size_t i = 0; i < f.ell; i++) {
+@@ -332,6 +352,7 @@
+     mine();
+     Folding &f = folding(id);
+     BLK_REQUIRE(f.rows >= 2, "fold: no row variable is left");
++    if (f.gpu) { f.gpu->bind(gamma); f.rows /= 2; return; }
+     halve(f.m, f.rows, f.ell, gamma);
+     halve(f.c, f.rows, f.ell, gamma);
+     halve(f.tail, f.rows, f.r, gamma);
+@@ -342,6 +363,13 @@
+     mine();
+     Folding &f = folding(id);
+     BLK_REQUIRE(f.rows == 1, "fold: row variables are left");
++    if (f.gpu) {
++      Table m, c;
++      f.gpu->finish(m, tail, c_folded ? &c : nullptr);
++      if (c_folded) *c_folded = put(c);
++      folds_[id].reset();
++      return put(m);
++    }
+     Table m(E_DEGREE, 1, f.ell);
+     for (size_t i = 0; i < f.ell; i++) m.set(0, i, f.m[i]);
+     tail = Table(E_DEGREE, 1, f.r);
+@@ -382,7 +410,8 @@
+   // which engines that do not copy need.
+   struct Folding {
+     size_t ell = 0, r = 0, rows = 0;
+-    std::vector<E> m, c, tail; // row by row
++    std::vector<E> m, c, tail; // row by row, for the CPU comparison path
++    std::unique_ptr<flash_pascal::GpuFolding> gpu;
+     std::vector<CommitId> over;   // the trees whose rows are folded
+     std::vector<TableId> hinted;  // the tables named by the `Form` that c was computed from
+   };

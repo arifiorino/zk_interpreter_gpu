@@ -67,12 +67,15 @@ which proving engine ran.
 ## Multiplication proofs on a GTX 1060
 
 The Pascal build runs finite-field encoding, Merkle leaf and tree hashing,
-large commitment-salt byte expansion, the multiplication sumcheck, and its
-table folds on the GPU. Its CUDA kernels use ordinary integer arithmetic
+large commitment-salt byte expansion, the multiplication sumcheck, and
+proximity-proof folding on the GPU. Folding includes structured coefficient
+preparation, exact hint checks, round reductions, and row interpolation;
+the large fold buffers stay on the GPU until the final rows are returned.
+Its CUDA kernels use ordinary integer arithmetic
 supported by the GTX 1060 (`sm_61`), including exact Goldilocks butterflies
 in place of newer matrix instructions. Entropy collection, private-key
 derivation, and field-element sampling remain on the CPU, as do
-proximity-proof folds, openings, the transcript, and verification. GPU salt
+table evaluation, openings, the transcript, and verification. GPU salt
 expansion reproduces the existing private byte streams; it does not change
 the randomness scheme. The proof format, public statement, and verifier are
 the same as in the CPU and H100 builds.
@@ -93,18 +96,25 @@ GPU sumcheck rounds and the final evaluations with the CPU reference, and runs
 `native/build/flash_mul_pascal commit-self-test` to compare GPU encoding,
 Merkle roots, and openings against the CPU engine. The additional
 `native/build/flash_mul_pascal coins-self-test` compares GPU salt-byte
-expansion with the CPU generator. It then proves 1,024 products, including
+expansion with the CPU generator. The `fold-self-test` compares every
+proximity round and final folded message, coefficient, and randomness table
+against the CPU engine. It covers extension-field arithmetic, padded and
+borrowed tables, frozen forms, dense factors, altered hints, and engine
+thread handoffs. The Python test then proves 1,024 products, including
 products that wrap modulo the Goldilocks prime, verifies the saved proof using just the expected public parameters, and checks that
 changing the first product causes rejection.
 
 For other inputs, set `FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal"`
 in the Rust executable's environment. The trial JSON keeps
 `"backend":"cuda_pascal_sumcheck"` and reports
-`"commitment_backend":"cuda_pascal"` when GPU commitments are enabled.
+`"commitment_backend":"cuda_pascal"` and `"fold_backend":"cuda_pascal"`
+when GPU commitments and proximity folding are enabled.
 Set `FLASH_PASCAL_CPU_COMMITMENTS=1` for a comparison using the same binary
 with CPU commitments and CPU private-coin generation, retaining GPU sumcheck;
-the commitment field then reads `"cpu_reference"`. The Python test supports
-either setting and always runs the GPU commitment and private-byte self-tests.
+the commitment field then reads `"cpu_reference"`. Independently, set
+`FLASH_PASCAL_CPU_FOLDS=1` for CPU proximity folding; the fold field then reads
+`"cpu_reference"`. Both switches retain GPU multiplication sumcheck. The Python
+test supports these comparisons and always exercises the GPU self-tests.
 
 On the personal GTX 1060, start with 1,048,576 products (`n=20`):
 
@@ -112,7 +122,7 @@ On the personal GTX 1060, start with 1,048,576 products (`n=20`):
 FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal" \
   target/release/flash_interpreter benchmark mul.protocol 20 --trials 1
 
-FLASH_PASCAL_CPU_COMMITMENTS=1 FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal" \
+FLASH_PASCAL_CPU_FOLDS=1 FLASH_MUL_BIN="$PWD/native/build/flash_mul_pascal" \
   target/release/flash_interpreter benchmark mul.protocol 20 --trials 1
 ```
 
@@ -129,13 +139,16 @@ uploads, kernels, and downloads, including salt-byte expansion.
 total again. `other_prove_ms` covers proving time outside the measured phases.
 The separate `native_setup_ms` is excluded from `prove_ms`, as are verification
 and witness generation. Set `FLASH_PHASE_TIMING=0` to disable phase timing.
-Timing mode synchronizes sumcheck binds so their GPU work is attributed to
-the correct phase. Encoded rows, salts, and opening trees remain in host
+Timing mode synchronizes sumcheck and proximity binds so their GPU work is
+attributed to the correct phase. `fold_prepare_ms` includes coefficient
+materialization and uploads; `fold_finish_ms` includes final downloads and
+host table storage. Encoded rows, salts, and opening trees remain in host
 memory; GPU hashing and salt generation use bounded chunks. Larger runs
 therefore remain subject to host-memory limits as well as GPU memory.
 
-A GTX 1060 6GB with driver 570.133.07 and CUDA 12.6.77 measured the following
-at `n=20`, using three trials after one warmup in each mode:
+Before the proximity-folding port, a GTX 1060 6GB with driver 570.133.07 and
+CUDA 12.6.77 measured the following at `n=20`, using three trials after one
+warmup in each mode:
 
 | Commitments | Median proof time | Products proved per second |
 | --- | ---: | ---: |
@@ -143,9 +156,29 @@ at `n=20`, using three trials after one warmup in each mode:
 | Pascal GPU, including salt expansion | 4.202 s | 249,557 |
 
 That is a 3.52x improvement. Commitment time fell from 11.50 s to 0.89 s;
-CPU proximity folding remains the largest phase at about 2.86 s. These rates
+CPU proximity folding was the largest phase at about 2.86 s. These rates
 measure proof generation, excluding setup and verification. See the
 [raw trials, phase timings and validation](benchmarks/gtx1060_commitments.json).
+
+
+With GPU proximity folding enabled, a new comparison on the same machine
+keeps GPU commitments and sumcheck in both modes:
+
+| Proximity folding | Products | Median proof time | Products proved per second |
+| --- | ---: | ---: | ---: |
+| CPU | 1,048,576 | 4.187 s | 250,447 |
+| Pascal GPU | 1,048,576 | 1.580 s | 663,636 |
+| Pascal GPU | 4,194,304 | 6.466 s | 648,633 |
+
+The matched million-product comparison is **2.65x faster overall**.
+The four folding phases together fall from 2.828 s to
+0.256 s (**11.04x faster**). GPU round reductions take about
+8.5 ms and row interpolation 4.4 ms; coefficient preparation,
+uploads, and final host storage account for most of the remaining fold time.
+Commitment work is now the largest phase (0.90 s), followed by CPU table
+evaluation (0.35 s). The larger batch verifies successfully but has slightly
+lower throughput; these results do not establish the maximum supported size.
+See [raw trials, phase timings, memory samples and validation](benchmarks/gtx1060_folding.json).
 
 ## Measure products proved per second
 

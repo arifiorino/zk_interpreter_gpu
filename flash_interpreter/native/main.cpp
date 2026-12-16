@@ -12,6 +12,7 @@
 #include "pascal.h"
 #include "pascal_commit.h"
 #include "pascal_coins.h"
+#include "pascal_fold.h"
 #include "phase_timing.h"
 #endif
 #include "product.h"
@@ -48,6 +49,16 @@ namespace runner = flash_gpu;
 const char *commitment_backend() {
 #ifdef FLASH_PASCAL
   return flash_pascal::gpu_commitments_enabled() ? "cuda_pascal" : "cpu_reference";
+#elif defined(FLASH_CPU_REFERENCE)
+  return "cpu_reference";
+#else
+  return "cuda";
+#endif
+}
+
+const char *fold_backend() {
+#ifdef FLASH_PASCAL
+  return flash_pascal::gpu_folds_enabled() ? "cuda_pascal" : "cpu_reference";
 #elif defined(FLASH_CPU_REFERENCE)
   return "cpu_reference";
 #else
@@ -228,7 +239,7 @@ void prove(unsigned log_n, F first, const Table &witness, unsigned trials,
     verify(run, proof.data(), proof.size());
     auto checked = Clock::now();
     #ifdef FLASH_PASCAL
-    flash_timing::report(trial, commitment_backend(), ms(start, proved));
+    flash_timing::report(trial, commitment_backend(), fold_backend(), ms(start, proved));
     #endif
     if (trial == (warmup ? -1 : 0)) {
       auto wrong = plan(log_n, first + F::one());
@@ -241,8 +252,8 @@ void prove(unsigned log_n, F first, const Table &witness, unsigned trials,
     }
     if (trial < 0) continue;
     if (output && trial == int(trials) - 1) save_proof(output, proof);
-    std::printf("{\"backend\":\"%s\",\"commitment_backend\":\"%s\",\"trial\":%d,\"prove_ms\":%.6f,\"verify_ms\":%.6f,\"proof_bytes\":%zu,\"verified\":true}\n",
-                BACKEND, commitment_backend(), trial, ms(start, proved), ms(proved, checked), proof.size());
+    std::printf("{\"backend\":\"%s\",\"commitment_backend\":\"%s\",\"fold_backend\":\"%s\",\"trial\":%d,\"prove_ms\":%.6f,\"verify_ms\":%.6f,\"proof_bytes\":%zu,\"verified\":true}\n",
+                BACKEND, commitment_backend(), fold_backend(), trial, ms(start, proved), ms(proved, checked), proof.size());
     std::fflush(stdout);
   }
   wipe(&digest, sizeof(digest));
@@ -253,6 +264,11 @@ int main(int argc, char **argv) {
   try {
     const std::string command = argc > 1 ? argv[1] : "";
 #ifdef FLASH_PASCAL
+    if (command == "fold-self-test" && argc == 2) {
+      runner::initialize();
+      flash_pascal::self_test_folding();
+      return 0;
+    }
     if (command == "coins-self-test" && argc == 2) {
       runner::initialize();
       flash_pascal::self_test_coins();
