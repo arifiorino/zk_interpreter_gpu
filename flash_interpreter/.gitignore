@@ -6,3 +6,5 @@
 xcuserdata/
 /zkgraph_comparison/
 /zkgraph_data/
+
+__pycache__/

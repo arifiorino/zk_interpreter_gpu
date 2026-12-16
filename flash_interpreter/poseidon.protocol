@@ -1,0 +1,47 @@
+# FlashProve-specific Goldilocks Poseidon relation: width 12, x^7 S-box,
+# 8 full + 22 partial rounds, using the Plonky2 Poseidon constants and MDS.
+# Each hash absorbs X0..X7 with four zero capacity words and outputs H0..H3.
+# The builtin proves the complete permutation circuit over committed rows;
+# it is not a host-side assertion that a supplied digest was computed correctly.
+# Only the four digest words for hash zero are public. Batch size is 2^n.
+verifier n = public_uint("n")
+verifier digest0 = public_uint("digest0")
+verifier digest1 = public_uint("digest1")
+verifier digest2 = public_uint("digest2")
+verifier digest3 = public_uint("digest3")
+verifier assert(0 <= n < 15)
+
+prover X0 = input("X0", [n], "field")
+prover X1 = input("X1", [n], "field")
+prover X2 = input("X2", [n], "field")
+prover X3 = input("X3", [n], "field")
+prover X4 = input("X4", [n], "field")
+prover X5 = input("X5", [n], "field")
+prover X6 = input("X6", [n], "field")
+prover X7 = input("X7", [n], "field")
+prover H0 = input("H0", [n], "field")
+prover H1 = input("H1", [n], "field")
+prover H2 = input("H2", [n], "field")
+prover H3 = input("H3", [n], "field")
+commit C_X0 X0
+commit C_X1 X1
+commit C_X2 X2
+commit C_X3 X3
+commit C_X4 X4
+commit C_X5 X5
+commit C_X6 X6
+commit C_X7 X7
+commit C_H0 H0
+commit C_H1 H1
+commit C_H2 H2
+commit C_H3 H3
+
+verifier assert(poseidon_goldilocks8(C_X0,C_X1,C_X2,C_X3,C_X4,C_X5,C_X6,C_X7,C_H0,C_H1,C_H2,C_H3))
+open C_H0(bit_point(0,n)) = opened0
+verifier assert(opened0 == digest0)
+open C_H1(bit_point(0,n)) = opened1
+verifier assert(opened1 == digest1)
+open C_H2(bit_point(0,n)) = opened2
+verifier assert(opened2 == digest2)
+open C_H3(bit_point(0,n)) = opened3
+verifier assert(opened3 == digest3)

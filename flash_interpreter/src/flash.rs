@@ -1,5 +1,6 @@
-//! Rust interpreter entry points for the Goldilocks pointwise-product backend.
+//! Rust interpreter entry points for supported Goldilocks FlashProve relations.
 mod plan;
+mod poseidon;
 
 use plan::Product;
 use serde_json::Value;
@@ -14,7 +15,7 @@ use std::time::Instant;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 const MODULUS: u64 = 0xffff_ffff_0000_0001;
-const USAGE: &str = "usage: flash_interpreter prove <mul.protocol> <input.json> --pcs flash [--witness-bin PATH] [--proof FILE]\n       flash_interpreter verify <mul.protocol> <public.json> <proof>\n       flash_interpreter benchmark <mul.protocol> <log2-length> [--trials N]";
+const USAGE: &str = "usage: flash_interpreter prove <protocol> <input.json> --pcs flash [--witness-bin PATH] [--proof FILE]\n       flash_interpreter verify <protocol> <public.json> <proof>\n       flash_interpreter benchmark <protocol> <log2-length> [--trials N]";
 
 pub(super) fn requested(args: &[OsString]) -> bool {
     match args.first().and_then(|s| s.to_str()) {
@@ -109,8 +110,18 @@ fn field_word(value: &Value) -> Option<u64> {
     (word < MODULUS).then_some(word)
 }
 
+#[cfg(test)]
 fn write_rows(plan: &Product, inputs: &Value, n: u64, writer: &mut impl Write) -> Result<()> {
-    for key in &plan.rows {
+    write_field_rows(&plan.rows, inputs, n, writer)
+}
+
+fn write_field_rows(
+    rows: &[String],
+    inputs: &Value,
+    n: u64,
+    writer: &mut impl Write,
+) -> Result<()> {
+    for key in rows {
         let values = inputs
             .get(key)
             .and_then(Value::as_array)
@@ -138,6 +149,10 @@ impl Drop for Witness {
 
 impl Witness {
     fn create(plan: &Product, inputs: &Value, n: u64) -> Result<Self> {
+        Self::create_rows(&plan.rows, inputs, n)
+    }
+
+    fn create_rows(rows: &[String], inputs: &Value, n: u64) -> Result<Self> {
         let path =
             std::env::temp_dir().join(format!("flash-witness-{:032x}", rand::random::<u128>()));
         let file = OpenOptions::new()
@@ -146,15 +161,23 @@ impl Witness {
             .mode(0o600)
             .open(&path)?;
         let witness = Self(path);
-        write_rows(plan, inputs, n, &mut BufWriter::new(file))?;
+        write_field_rows(rows, inputs, n, &mut BufWriter::new(file))?;
         Ok(witness)
     }
 }
 
 fn native(args: &[&OsStr]) -> Result<()> {
-    let executable = std::env::var_os("FLASH_MUL_BIN")
+    native_backend("FLASH_MUL_BIN", "flash_mul", args)
+}
+
+fn native_backend(variable: &str, binary: &str, args: &[&OsStr]) -> Result<()> {
+    let executable = std::env::var_os(variable)
         .map(PathBuf::from)
-        .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("native/build/flash_mul"));
+        .unwrap_or_else(|| {
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("native/build")
+                .join(binary)
+        });
     let status = Command::new(&executable).args(args).status().map_err(|e| {
         format!(
             "could not launch {}: {e} (build with native/build.sh)",
@@ -172,7 +195,20 @@ pub(super) fn run(args: &[OsString]) -> Result<()> {
     let [action, protocol, input, extra @ ..] = args else {
         return Err(USAGE.into());
     };
-    let plan = plan::lower(&fs::read_to_string(protocol)?)?;
+    let source = fs::read_to_string(protocol)?;
+    let plan = match plan::lower(&source) {
+        Ok(plan) => plan,
+        Err(product_error) => {
+            let poseidon = poseidon::lower(&source)
+                .map_err(|poseidon_error| format!("{product_error}\n{poseidon_error}"))?;
+            run_poseidon(action, input, extra, &poseidon)?;
+            eprintln!(
+                "FlashProve interpreter wall time: {:.6} s",
+                start.elapsed().as_secs_f64()
+            );
+            return Ok(());
+        }
+    };
     match action.to_str() {
         Some("prove") => {
             let options = prove_options(extra)?;
@@ -242,6 +278,103 @@ pub(super) fn run(args: &[OsString]) -> Result<()> {
         start.elapsed().as_secs_f64()
     );
     Ok(())
+}
+
+fn poseidon_exponent(value: u64) -> Result<u64> {
+    if value > 14 {
+        return Err("FlashProve Poseidon requires log2-batch between 0 and 14".into());
+    }
+    Ok(value)
+}
+
+fn poseidon_parameters(plan: &poseidon::Poseidon, inputs: &Value) -> Result<(u64, [u64; 4])> {
+    let uint = |key: &str| {
+        inputs
+            .get(key)
+            .and_then(Value::as_u64)
+            .ok_or_else(|| format!("expected public unsigned integer {key:?}"))
+    };
+    let n = poseidon_exponent(uint(&plan.exponent)?)?;
+    let mut digests = [0; 4];
+    for (value, key) in digests.iter_mut().zip(&plan.digests) {
+        *value = uint(key)?;
+        if *value >= MODULUS {
+            return Err(
+                format!("public digest {key:?} must be a canonical Goldilocks element").into(),
+            );
+        }
+    }
+    Ok((n, digests))
+}
+
+fn run_poseidon(
+    action: &OsStr,
+    input: &OsStr,
+    extra: &[OsString],
+    plan: &poseidon::Poseidon,
+) -> Result<()> {
+    let native = |args: &[OsString]| {
+        let borrowed = args.iter().map(OsString::as_os_str).collect::<Vec<_>>();
+        native_backend("FLASH_POSEIDON_BIN", "flash_poseidon", &borrowed)
+    };
+    match action.to_str() {
+        Some("prove") => {
+            let options = prove_options(extra)?;
+            let preparation = Instant::now();
+            let inputs = read_json(input)?;
+            let (n, digests) = poseidon_parameters(plan, &inputs)?;
+            let staged;
+            let witness_path = if let Some(path) = &options.witness {
+                if plan.rows.iter().any(|row| inputs.get(row).is_some()) {
+                    return Err("--witness-bin expects only public inputs in the JSON file".into());
+                }
+                path
+            } else {
+                staged = Witness::create_rows(&plan.rows, &inputs, n)?;
+                &staged.0
+            };
+            drop(inputs);
+            eprintln!(
+                "FlashProve input preparation: {:.6} s",
+                preparation.elapsed().as_secs_f64()
+            );
+            let mut args = vec![OsString::from("prove"), n.to_string().into()];
+            args.extend(digests.map(|value| OsString::from(value.to_string())));
+            args.push(witness_path.as_os_str().to_owned());
+            args.push("1".into());
+            if let Some(output) = options.output {
+                args.push(output.into_os_string());
+            }
+            native(&args)
+        }
+        Some("verify") => {
+            let [proof] = extra else {
+                return Err(USAGE.into());
+            };
+            let (n, digests) = poseidon_parameters(plan, &read_json(input)?)?;
+            let mut args = vec![OsString::from("verify"), n.to_string().into()];
+            args.extend(digests.map(|value| OsString::from(value.to_string())));
+            args.push(proof.clone());
+            native(&args)
+        }
+        Some("benchmark") => {
+            let trials: u32 = match extra {
+                [] => 3,
+                [flag, count] if flag == "--trials" => count.to_str().ok_or(USAGE)?.parse()?,
+                _ => return Err(USAGE.into()),
+            };
+            if trials == 0 {
+                return Err("--trials must be positive".into());
+            }
+            let n = poseidon_exponent(input.to_str().ok_or(USAGE)?.parse()?)?;
+            native(&[
+                "benchmark".into(),
+                n.to_string().into(),
+                trials.to_string().into(),
+            ])
+        }
+        _ => Err(USAGE.into()),
+    }
 }
 
 #[cfg(test)]
@@ -351,6 +484,66 @@ mod tests {
             assert!(
                 prove_options(&flags.into_iter().map(OsString::from).collect::<Vec<_>>()).is_err()
             );
+        }
+    }
+
+    #[test]
+    fn poseidon_public_parameters_are_canonical_and_batch_is_bounded() {
+        let plan = poseidon::lower(include_str!("../poseidon.protocol")).unwrap();
+        let mut input = json!({"n":0,"digest0":0,"digest1":1,"digest2":2,"digest3":MODULUS - 1});
+        assert_eq!(
+            poseidon_parameters(&plan, &input).unwrap(),
+            (0, [0, 1, 2, MODULUS - 1])
+        );
+        input["n"] = json!(14);
+        assert!(poseidon_parameters(&plan, &input).is_ok());
+        for bad_n in [json!(15), json!(-1), json!(1.5), json!("1")] {
+            input["n"] = bad_n;
+            assert!(poseidon_parameters(&plan, &input).is_err());
+        }
+        input["n"] = json!(1);
+        for key in &plan.digests {
+            let old = input[key].clone();
+            for bad_digest in [
+                json!(MODULUS),
+                json!(-1),
+                json!(1.5),
+                json!("1"),
+                Value::Null,
+            ] {
+                input[key] = bad_digest;
+                assert!(poseidon_parameters(&plan, &input).is_err());
+            }
+            input[key] = old;
+        }
+    }
+
+    #[test]
+    fn poseidon_witness_packs_all_twelve_rows_in_relation_order() {
+        let plan = poseidon::lower(include_str!("../poseidon.protocol")).unwrap();
+        let mut input = json!({});
+        for (i, key) in plan.rows.iter().enumerate() {
+            input[key] = json!([2 * i, (2 * i + 1).to_string()]);
+        }
+        let mut bytes = Vec::new();
+        write_field_rows(&plan.rows, &input, 1, &mut bytes).unwrap();
+        assert_eq!(
+            bytes,
+            (0u64..24).flat_map(u64::to_le_bytes).collect::<Vec<_>>()
+        );
+        for key in &plan.rows {
+            let old = input[key].clone();
+            for invalid in [
+                json!([1]),
+                json!([1, 2, 3]),
+                json!([1, MODULUS]),
+                json!([1, -1]),
+                Value::Null,
+            ] {
+                input[key] = invalid;
+                assert!(write_field_rows(&plan.rows, &input, 1, &mut Vec::new()).is_err());
+            }
+            input[key] = old;
         }
     }
 

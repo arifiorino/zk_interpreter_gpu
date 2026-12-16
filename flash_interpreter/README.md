@@ -1,4 +1,4 @@
-# FlashProve multiplication interpreter
+# FlashProve protocol interpreter
 
 `mul.protocol` proves that three private vectors over Goldilocks satisfy
 `A[i] * B[i] = C[i]` at every index and that `C[0]` equals a verifier-supplied
@@ -10,9 +10,10 @@ separately published dataset would require an additional input commitment.
 The Rust frontend comes from `arifiorino/zk_graphs` at
 `42c82cc56a80b4a5622d30d7ffb4c4ad79cddec5`. It parses the DSL and checks
 the product relation, challenge, table bindings, openings, and public output
-assertion before dispatching to a precompiled backend. This first backend
-accepts the instruction pattern in `mul.protocol`, including consistent
-renamings. Unsupported programs return an error. The older CPU multiplication
+assertion before dispatching to a precompiled backend. The FlashProve backend
+accepts the instruction patterns in `mul.protocol` and `poseidon.protocol`,
+including consistent renamings. It checks every instruction before selecting
+the corresponding native proof. Unsupported programs return an error. The older CPU multiplication
 program is in `legacy/mul.protocol`.
 
 FlashProve commits the three rows together and derives the challenge from the
@@ -63,6 +64,88 @@ For development on a host without CUDA, build the CPU reference with
 `FLASH_MUL_BIN="$PWD/native/build/flash_mul_cpu"` in the environment of the
 Rust executable. Both builds implement the same proof format. Each trial reports
 which proving engine ran.
+
+
+## Poseidon proofs on a GTX 1060
+
+[`poseidon.protocol`](poseidon.protocol) proves a batch of `2^n` independent,
+fixed-length eight-to-four Goldilocks Poseidon hashes. Each input consists of
+eight private field words; the permutation starts with those eight words and
+four zero capacity words, and its first four output words form the digest.
+This matches Plonky2's original `PoseidonHash::hash_no_pad` for exactly eight
+field elements. The profile uses width 12, an `x^7` S-box, four full rounds,
+22 partial rounds, then four full rounds. Constants and known answers are
+pinned to [Plonky2 commit 5d9da5a](https://github.com/0xPolygonZero/plonky2/tree/5d9da5a65bbcba2c66eb29c035090eb2e9ccb05f).
+
+The verifier supplies `n` and `digest0` through `digest3`, the four words of
+hash zero's expected digest. All input and output rows are committed; the
+other hashes remain private. JSON witnesses contain `X0` through `X7` and
+`H0` through `H3`, each with `2^n` canonical Goldilocks integers. Binary
+witnesses contain those twelve rows in that order as little-endian `u64`s.
+The supported batch exponent is `0 <= n <= 14`, subject to memory.
+
+The protocol's `poseidon_goldilocks8` assertion is a FlashProve relation
+builtin. Its lowering checks the full circuit: 472 S-box multiplication gates
+plus twelve input/output identity gates, padded to 512 slots per hash. GPU
+sumcheck proves every multiplication. Two separately challenged affine
+checks enforce both gate inputs, including round constants, matrix mixing,
+and every connection between rounds. Those checks and the four public
+digest openings are tested by FlashProve's proximity proof. The verifier
+therefore checks the permutation relation without receiving the witness.
+
+The Pascal build uses the GPU for trace generation, multiplication sumcheck,
+encoding, Merkle commitments, and proximity folding. Transcript processing,
+opening extraction, and verification retain their existing CPU paths.
+Build both the GPU prover and the independent CPU verifier, then run the
+known-answer and end-to-end tests:
+
+```sh
+cargo build --release --locked
+bash native/build.sh pascal
+bash native/build.sh cpu
+python3 tests/pascal_poseidon.py --output-dir native/build/poseidon-demo
+```
+
+The test saves `public.json`, `rows.bin`, and a verified `poseidon.proof` in
+the output directory. It also checks all four public digest words, altered
+witness inputs and outputs, damaged proofs, and CPU verification. Two further
+checks keep every multiplication valid while separately corrupting the left
+and right wiring arguments, and require the verifier to reject both. Reuse these
+inputs through the interpreter:
+
+```sh
+export FLASH_POSEIDON_BIN="$PWD/native/build/flash_poseidon_pascal"
+target/release/flash_interpreter prove poseidon.protocol \
+  native/build/poseidon-demo/public.json --pcs flash \
+  --witness-bin native/build/poseidon-demo/rows.bin \
+  --proof native/build/poseidon-demo/poseidon.proof
+target/release/flash_interpreter verify poseidon.protocol \
+  native/build/poseidon-demo/public.json native/build/poseidon-demo/poseidon.proof
+target/release/flash_interpreter benchmark poseidon.protocol 10 --trials 3
+```
+
+For CPU verification, set `FLASH_POSEIDON_BIN` to
+`native/build/flash_poseidon_cpu`. The default native executable name is
+`native/build/flash_poseidon`; select the Pascal or CPU build explicitly with
+the environment variable. The new Poseidon target is built by the `pascal`
+and `cpu` modes. The existing Hopper build remains the multiplication target.
+
+Trial JSON reports `protocol: "poseidon"`, the trace/commitment/folding
+backends, the hash count, `prove_ms`, and `hashes_per_second`. Proof time
+includes construction of the internal multiplication trace; `trace_ms` is
+included within it. Input reading, setup, and verification are measured
+separately. A hash means one complete eight-input/four-output Poseidon hash,
+rather than one multiplication gate.
+
+On the personal GTX 1060 6GB (driver 570.133.07, CUDA 12.6.77), the full
+1,024-hash correctness test produced a CPU-verified 347,528-byte proof in
+0.962 seconds. Three further trials after one warmup had a median proof time
+of **0.868 seconds**, or **1,180 complete Poseidon hashes proved per second**.
+Median trace generation was 5.10 ms and verification was 17.26 ms. All four
+public digest changes, altered input/output witnesses, both isolated wiring
+attacks, and damaged proof bytes were rejected. The single-hash boundary
+also passed CUDA memcheck with zero errors. See the
+[raw trials and validation report](benchmarks/gtx1060_poseidon.json).
 
 ## Multiplication proofs on a GTX 1060
 

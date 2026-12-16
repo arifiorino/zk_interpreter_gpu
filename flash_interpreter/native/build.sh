@@ -19,6 +19,8 @@ if [[ "$mode" == cpu ]]; then
     mv "$out/product_public.h" "$out/product.h"
     "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_CPU_REFERENCE main.cpp -o "$out/flash_mul_cpu.new"
     mv "$out/flash_mul_cpu.new" build/flash_mul_cpu
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_CPU_REFERENCE poseidon_main.cpp -o "$out/flash_poseidon_cpu.new"
+    mv "$out/flash_poseidon_cpu.new" build/flash_poseidon_cpu
     exit 0
 fi
 if [[ "$mode" == pascal ]]; then
@@ -54,6 +56,13 @@ if [[ "$mode" == pascal ]]; then
         "$out/pascal.o" "$out/encode.o" "$out/merkle.o" "$out/coins_device.o" \
         "$out/fold.o" "$out/fold_tests.o" "$out/fold_device.o" "$out/form_device.o" -o "$out/flash_mul_pascal.new"
     mv "$out/flash_mul_pascal.new" build/flash_mul_pascal
+    "$nvcc" -O3 -std=c++17 -arch=sm_61 -ccbin "$cxx" -c pascal_poseidon.cu -o "$out/poseidon_device.o"
+    "$cxx" "${flags[@]}" "${host_flags[@]}" -DFLASH_PASCAL -c poseidon_main.cpp -o "$out/poseidon_host.o"
+    "$nvcc" -arch=sm_61 -ccbin "$cxx" --cudart static -Xcompiler=-static-libstdc++,-static-libgcc \
+        "$out/poseidon_host.o" "$out/poseidon_device.o" "$out/bridge.o" "$out/commit.o" "$out/coins.o" \
+        "$out/pascal.o" "$out/encode.o" "$out/merkle.o" "$out/coins_device.o" \
+        "$out/fold.o" "$out/fold_device.o" "$out/form_device.o" -o "$out/flash_poseidon_pascal.new"
+    mv "$out/flash_poseidon_pascal.new" build/flash_poseidon_pascal
     exit 0
 fi
 nvcc=${FLASH_NVCC:-nvcc}
